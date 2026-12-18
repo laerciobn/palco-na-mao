@@ -1,0 +1,3439 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="assets/manifest.webmanifest">
+<meta name="theme-color" content="#21145e">
+<meta name="application-name" content="Palco na Mão">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Palco na Mão">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="description" content="Agenda, cachê, contrato e recibo da sua banda, dupla ou carreira solo.">
+<meta name="author" content="Laércio Nascimento">
+<title>Palco na Mão</title>
+<style>
+:root{
+  --bg:#f4f1fb;--surface:#ffffff;--surface2:#efeafd;--text:#1b1435;--muted:#6d648c;
+  --border:#e2daf5;--deep:#21145e;--purple:#5b21b6;--magenta:#d81b8c;--gold:#d9a441;
+  --gold-soft:#fdf3dd;--ok:#0f7a55;--ok-bg:#e2f5ec;--warn:#9a6206;--warn-bg:#fdf0d5;
+  --bad:#b4233a;--bad-bg:#fde7ec;--info-bg:#e7e2fb;--shadow:0 10px 30px rgba(33,20,94,.10);
+  --nav-bg:rgba(255,255,255,.94);
+}
+html[data-theme="dark"]{
+  --bg:#0d0a20;--surface:#1a1538;--surface2:#241c4d;--text:#f6f2ff;--muted:#b3a9d6;
+  --border:#332a63;--gold-soft:#3a2f14;--ok:#4ade9e;--ok-bg:#123528;--warn:#f5c15c;
+  --warn-bg:#3a2c10;--bad:#fb8fa5;--bad-bg:#3d1622;--info-bg:#2a2160;
+  --shadow:0 10px 30px rgba(0,0,0,.35);--nav-bg:rgba(22,17,48,.96);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  padding-bottom:calc(92px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+h1,h2,h3{margin:0;line-height:1.15}
+p{margin:0}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px}
+/* Header */
+header.top{position:sticky;top:0;z-index:30;color:#fff;
+  background:linear-gradient(120deg,#160b45 0%,#3b1478 55%,#8c1166 100%);
+  padding:calc(10px + env(safe-area-inset-top,0px)) 0 12px;box-shadow:0 6px 24px rgba(22,11,69,.35)}
+.top-row{display:flex;align-items:center;gap:12px}
+.logo{width:46px;height:46px;flex:0 0 46px;border-radius:13px;background:rgba(255,255,255,.10);
+  display:grid;place-items:center;border:1px solid rgba(255,255,255,.22)}
+.brand{min-width:0;flex:1}
+.brand h1{font-size:19px;font-weight:800;letter-spacing:.2px}
+.brand p{font-size:13px;color:#e6dcff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.icon-btn{width:44px;height:44px;flex:0 0 44px;border-radius:12px;border:1px solid rgba(255,255,255,.3);
+  background:rgba(255,255,255,.12);color:#fff;font-size:19px;display:grid;place-items:center}
+.avatar{width:44px;height:44px;flex:0 0 44px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);display:none}
+/* Views */
+main{padding-top:18px}
+.view{display:none}
+.view.active{display:block;animation:fade .18s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.view.active{animation:none}}
+.view-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:2px 0 14px}
+.view-head h2{font-size:24px;font-weight:800}
+.view-head p{color:var(--muted);font-size:14px;margin-top:3px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:18px;
+  padding:16px;box-shadow:var(--shadow);margin-bottom:14px}
+.hero{color:#fff;border:none;background:linear-gradient(125deg,#21145e,#5b21b6 58%,#b01377);
+  position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-46px;top:-46px;width:170px;height:170px;border-radius:50%;
+  background:radial-gradient(circle,rgba(217,164,65,.55),rgba(217,164,65,0) 70%)}
+.hero .label{font-size:13px;color:#e6dcff;text-transform:uppercase;letter-spacing:.08em;font-weight:700}
+.hero .big{font-size:34px;font-weight:800;margin:6px 0 2px}
+.hero .sub{color:#efe9ff;font-size:14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid .card{margin-bottom:0}
+.stat .label{font-size:12.5px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.stat .value{font-size:21px;font-weight:800;margin-top:5px;word-break:break-word}
+.stat .hint{font-size:13px;color:var(--muted);margin-top:3px}
+.section-title{font-size:17px;font-weight:800;margin:20px 0 10px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.action-btn{display:flex;align-items:center;gap:10px;text-align:left;background:var(--surface);
+  border:1px solid var(--border);border-radius:16px;padding:14px;min-height:60px;box-shadow:var(--shadow);
+  font-weight:700;font-size:15px}
+.action-btn .ic{width:38px;height:38px;flex:0 0 38px;border-radius:11px;display:grid;place-items:center;
+  background:var(--surface2);font-size:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;
+  padding:10px 18px;border-radius:14px;border:1px solid transparent;font-weight:700;font-size:15px;text-decoration:none}
+.btn-primary{background:linear-gradient(120deg,var(--purple),var(--magenta));color:#fff}
+.btn-gold{background:var(--gold);color:#2a1c02}
+.btn-soft{background:var(--surface2);color:var(--text);border-color:var(--border)}
+.btn-danger{background:var(--bad-bg);color:var(--bad)}
+.btn-block{width:100%}
+.btn-sm{min-height:44px;padding:8px 14px;font-size:14px;border-radius:12px}
+.empty{border:1.5px dashed var(--border);border-radius:18px;padding:26px 18px;text-align:center;
+  color:var(--muted);background:var(--surface)}
+.empty .big-ic{font-size:34px;display:block;margin-bottom:8px}
+.empty strong{color:var(--text);display:block;font-size:16px;margin-bottom:4px}
+.empty .btn{margin-top:14px}
+/* Lists */
+.item{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:15px 16px;
+  box-shadow:var(--shadow);margin-bottom:12px}
+.item-top{display:flex;gap:12px;align-items:flex-start}
+.date-badge{flex:0 0 56px;text-align:center;background:var(--gold-soft);border:1px solid var(--gold);
+  border-radius:14px;padding:7px 2px}
+.date-badge .d{font-size:20px;font-weight:800;line-height:1}
+.date-badge .m{font-size:11px;font-weight:700;text-transform:uppercase;color:var(--warn);margin-top:2px}
+.item-main{flex:1;min-width:0}
+.item-main h3{font-size:16.5px;font-weight:800;word-break:break-word}
+.meta{color:var(--muted);font-size:13.5px;margin-top:3px;line-height:1.45;word-break:break-word}
+.chip{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;margin-top:7px}
+.chip-ok{background:var(--ok-bg);color:var(--ok)}
+.chip-warn{background:var(--warn-bg);color:var(--warn)}
+.chip-bad{background:var(--bad-bg);color:var(--bad)}
+.chip-info{background:var(--info-bg);color:var(--purple)}
+html[data-theme="dark"] .chip-info{color:#c9b8ff}
+.chip-gold{background:var(--gold-soft);color:var(--warn)}
+.money-row{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font-size:14px}
+.money-row b{font-weight:800}
+.item-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}
+.item-actions .btn{flex:1 1 auto}
+/* Filters / forms */
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.filters select,.filters input{flex:1 1 140px}
+label.field{display:block;margin-bottom:13px}
+label.field>span{display:block;font-size:13.5px;font-weight:700;margin-bottom:6px}
+input[type="text"],input[type="tel"],input[type="number"],input[type="date"],input[type="time"],
+input[type="file"],select,textarea{width:100%;min-height:48px;padding:11px 13px;border-radius:13px;
+  border:1px solid var(--border);background:var(--surface);font-size:16px;outline:none}
+textarea{min-height:84px;resize:vertical;line-height:1.45}
+input:focus,select:focus,textarea:focus{border-color:var(--magenta);box-shadow:0 0 0 3px rgba(216,27,140,.18)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.form-grid .full{grid-column:1/-1}
+.hint-text{font-size:13px;color:var(--muted);line-height:1.5}
+.mp-list{display:grid;gap:9px}
+.mp-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--border);
+  border-radius:14px;padding:10px 12px}
+.mp-row.on{border-color:var(--magenta);background:var(--surface2)}
+.mp-info{flex:1 1 150px;min-width:0}
+.mp-info b{display:block;font-size:15px;word-break:break-word}
+.mp-info small{color:var(--muted);font-size:12.5px}
+.mp-toggle{flex:0 0 auto;min-height:44px;padding:8px 13px;border-radius:999px;border:1px solid var(--border);
+  background:var(--surface);font-weight:700;font-size:13.5px}
+.mp-row.on .mp-toggle{background:linear-gradient(120deg,var(--purple),var(--magenta));color:#fff;border-color:transparent}
+.mp-fee{flex:0 0 118px}
+.mp-fee input{min-height:44px;padding:9px 10px}
+.mp-fee input:disabled{opacity:.45}
+@media(max-width:560px){.mp-fee{flex:1 1 160px}}
+.exp-list{display:grid;gap:9px}
+.exp-row{display:grid;grid-template-columns:minmax(0,1fr) 112px 44px;gap:8px;align-items:center;
+  background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:10px}
+.exp-row input{min-height:44px;padding:9px 10px}
+.exp-row .exp-desc{grid-column:1/3}
+.exp-remove{width:44px;height:44px;border-radius:12px;border:1px solid var(--border);
+  background:var(--bad-bg);color:var(--bad);font-size:16px}
+.exp-add{margin-top:9px}
+@media(max-width:420px){.exp-row{grid-template-columns:minmax(0,1fr) 96px 44px}}
+details.card summary{cursor:pointer;font-weight:800;font-size:16px;min-height:44px;display:flex;align-items:center}
+details.card[open] summary{margin-bottom:12px}
+/* Report rows */
+.rep-row{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid var(--border);font-size:14.5px}
+.rep-row:last-child{border-bottom:none}
+.rep-row .who{min-width:0;word-break:break-word}
+.rep-row .who small{display:block;color:var(--muted);margin-top:2px}
+.rep-row .amt{text-align:right;font-weight:800;white-space:nowrap}
+.rep-row .amt small{display:block;color:var(--muted);font-weight:600;margin-top:2px}
+.menu-list{display:grid;gap:12px}
+.menu-item{display:flex;align-items:center;gap:13px;width:100%;text-align:left;background:var(--surface);
+  border:1px solid var(--border);border-radius:16px;padding:15px;box-shadow:var(--shadow);min-height:64px}
+.menu-item .ic{width:42px;height:42px;flex:0 0 42px;border-radius:12px;background:var(--surface2);
+  display:grid;place-items:center;font-size:20px}
+.menu-item b{display:block;font-size:15.5px}
+.menu-item small{color:var(--muted);font-size:13px}
+.menu-item .chev{margin-left:auto;color:var(--muted);font-size:20px}
+.back-btn{background:none;border:none;color:var(--magenta);font-weight:700;font-size:15px;
+  min-height:44px;padding:6px 4px;margin-bottom:4px}
+.doc-preview{white-space:pre-wrap;word-break:break-word;background:var(--surface);border:1px solid var(--border);
+  border-radius:16px;padding:18px;font-size:14.5px;line-height:1.65;box-shadow:var(--shadow)}
+.doc-logo-head{text-align:center;margin-bottom:16px}
+.doc-logo-head img{max-width:min(240px,80%);max-height:120px;object-fit:contain}
+.doc-logo-foot{text-align:center;margin-top:20px;padding-top:14px;border-top:1px solid var(--border)}
+.doc-logo-foot img{max-width:min(150px,60%);max-height:72px;object-fit:contain}
+/* Pré-visualização do contrato: folha branca igual ao PDF, com marca d'água */
+.contract-preview{position:relative;overflow:hidden;background:#ffffff;color:#1a1a29;
+  white-space:normal;padding:26px 22px 22px;border-radius:16px}
+.contract-preview .doc-watermark{position:absolute;inset:0;display:grid;place-items:center;
+  pointer-events:none;z-index:0}
+.contract-preview .doc-watermark img{width:min(72%,340px);max-height:72%;object-fit:contain;opacity:.07}
+.contract-preview .doc-watermark span{font-size:clamp(30px,9vw,54px);font-weight:800;text-align:center;
+  color:#21145e;opacity:.08;transform:rotate(-18deg);padding:0 12px;word-break:break-word;line-height:1.15}
+.contract-preview .doc-sheet{position:relative;z-index:1}
+.contract-preview .doc-logo-head{margin-bottom:10px;padding-bottom:12px;border-bottom:2px solid #d9a441}
+.contract-preview .doc-logo-head img{max-height:84px}
+.contract-preview .doc-logo-foot{border-top-color:#c9c9dc}
+.contract-preview .doc-title{text-align:center;font-size:17px;font-weight:800;letter-spacing:.02em;
+  color:#171c61;line-height:1.35;margin:4px 0 8px}
+.contract-preview .doc-title-rule{width:46%;height:2px;background:#d9a441;margin:0 auto 18px;border-radius:2px}
+.contract-preview .doc-parties{background:#f5f5fc;border:1px solid #c9c9dc;border-radius:12px;
+  padding:14px 16px;margin-bottom:18px}
+.contract-preview .doc-parties p{font-size:14.5px;line-height:1.6;overflow-wrap:break-word}
+.contract-preview .doc-parties p+p{margin-top:10px}
+.contract-preview .doc-parties b{color:#171c61}
+.contract-preview .doc-clause{margin-bottom:16px}
+.contract-preview .doc-clause h4{font-size:14.5px;font-weight:800;color:#171c61;margin:0 0 5px}
+.contract-preview .doc-clause p,.contract-preview .doc-para{font-size:14.5px;line-height:1.65;
+  text-align:justify;overflow-wrap:break-word;margin-bottom:14px}
+.contract-preview .doc-clause p{margin-bottom:0}
+.contract-preview .doc-date{font-size:14.5px;line-height:1.65;margin:18px 0 8px}
+.contract-preview .doc-sig{margin:34px auto 6px;max-width:420px;text-align:center}
+.contract-preview .doc-sig .line{border-top:1.5px solid #55556e;margin-bottom:7px}
+.contract-preview .doc-sig p{font-size:14.5px;line-height:1.5;overflow-wrap:break-word}
+.contract-preview .doc-witnesses{margin-top:26px}
+.contract-preview .doc-witnesses h4{font-size:14.5px;font-weight:800;color:#171c61;margin:0 0 30px}
+.contract-preview .doc-witnesses .cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.contract-preview .doc-witnesses .line{border-top:1.5px solid #55556e;margin-bottom:7px}
+.contract-preview .doc-witnesses p{font-size:13.5px;line-height:1.55;color:#33334a}
+@media(max-width:460px){
+  .contract-preview{padding:22px 16px 18px}
+  .contract-preview .doc-witnesses .cols{grid-template-columns:1fr;gap:26px}
+}
+/* Pré-visualização do recibo: folha branca profissional, igual ao PDF */
+.receipt-preview .doc-watermark img{border-radius:50%}
+.receipt-preview .rc-group{text-align:center;font-size:16px;font-weight:800;color:#171c61;
+  line-height:1.3;overflow-wrap:break-word;margin-bottom:2px}
+.receipt-preview .rc-group.placeholder{color:#8a8aa3;font-weight:600;font-style:italic;font-size:14px}
+.receipt-preview .doc-title{font-size:24px;letter-spacing:.28em;margin:6px 0 8px}
+.receipt-preview .rc-meta{text-align:center;font-size:13.5px;color:#55556e;margin-bottom:18px;overflow-wrap:break-word}
+.receipt-preview .rc-value-box{background:#f5f5fc;border:1.5px solid #d9a441;border-radius:14px;
+  padding:16px 18px;text-align:center;margin-bottom:18px}
+.receipt-preview .rc-value-label{font-size:12px;font-weight:800;letter-spacing:.14em;color:#9a6206;text-transform:uppercase}
+.receipt-preview .rc-value{font-size:32px;font-weight:800;color:#171c61;line-height:1.15;margin:4px 0 2px;overflow-wrap:break-word}
+.receipt-preview .rc-extenso{font-size:14px;font-style:italic;color:#33334a;line-height:1.5;overflow-wrap:break-word}
+.receipt-preview .rc-details{border:1px solid #c9c9dc;border-radius:12px;padding:6px 16px;margin-bottom:18px}
+.receipt-preview .rc-row{display:grid;grid-template-columns:150px 1fr;gap:6px 14px;
+  padding:10px 0;border-bottom:1px dotted #c9c9dc;font-size:14.5px;line-height:1.5}
+.receipt-preview .rc-row:last-child{border-bottom:none}
+.receipt-preview .rc-row b{color:#171c61}
+.receipt-preview .rc-row span{overflow-wrap:break-word}
+.receipt-preview .rc-declaration{font-size:14.5px;line-height:1.65;text-align:justify;overflow-wrap:break-word;margin-bottom:16px}
+.receipt-preview .rc-date{font-size:14.5px;text-align:right;margin-bottom:8px;overflow-wrap:break-word}
+.receipt-preview .doc-sig p.sig-name{font-weight:800;color:#171c61}
+.receipt-preview .doc-sig p.sig-group{color:#55556e;font-size:13.5px}
+@media(max-width:460px){
+  .receipt-preview .rc-row{grid-template-columns:112px 1fr}
+  .receipt-preview .rc-value{font-size:27px}
+}
+.doc-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.agenda-img-preview{display:block;width:100%;max-height:56dvh;object-fit:contain;
+  background:#160b45;border:1px solid var(--border);border-radius:16px;margin-bottom:12px}
+/* Bottom nav */
+nav.bottom{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--nav-bg);
+  border-top:1px solid var(--border);backdrop-filter:blur(10px);
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+nav.bottom .row{max-width:980px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr)}
+nav.bottom button{background:none;border:none;min-height:62px;padding:8px 2px 6px;color:var(--muted);
+  font-size:11.5px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:3px}
+nav.bottom button .ic{font-size:21px;line-height:1}
+nav.bottom button.active{color:var(--magenta)}
+/* Modal sheet */
+.overlay{position:fixed;inset:0;z-index:60;background:rgba(13,8,38,.55);display:none;align-items:flex-end;justify-content:center}
+.overlay.open{display:flex}
+.sheet{background:var(--bg);width:100%;max-width:640px;max-height:92dvh;overflow-y:auto;border-radius:22px 22px 0 0;
+  padding:18px 18px calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.sheet-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.sheet-head h3{font-size:19px;font-weight:800}
+.close-btn{width:44px;height:44px;border-radius:12px;border:1px solid var(--border);background:var(--surface);font-size:18px}
+.sheet .btn-block{margin-top:6px}
+.toast{position:fixed;left:50%;transform:translateX(-50%) translateY(20px);bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  z-index:80;background:#21145e;color:#fff;padding:12px 18px;border-radius:999px;font-size:14px;font-weight:700;
+  opacity:0;pointer-events:none;transition:.25s;max-width:92vw;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.toast.show{opacity:1;transform:translateX(-50%)}
+.notice{display:flex;gap:10px;background:var(--gold-soft);border:1px solid var(--gold);border-radius:16px;
+  padding:13px 15px;font-size:13.5px;line-height:1.5;margin-bottom:14px}
+.creator-credit{text-align:center;color:var(--muted);font-size:12.5px;line-height:1.5;margin:18px 0 4px}
+.creator-credit b{color:var(--text);font-weight:700}
+footer.creator-footer{padding:4px 16px 18px}
+@media(min-width:760px){
+  .grid{grid-template-columns:repeat(4,1fr)}
+  .actions{grid-template-columns:repeat(4,1fr)}
+  .overlay{align-items:center}
+  .sheet{border-radius:22px}
+  .hero .big{font-size:42px}
+}
+@media(max-width:420px){.form-grid{grid-template-columns:1fr 1fr}.stat .value{font-size:18px}}
+#printArea{display:none}
+@media print{
+  body{padding:0;background:#fff}
+  header.top,nav.bottom,main,.overlay,.toast{display:none!important}
+  #printArea{display:block;color:#000;font-size:13pt;line-height:1.6;white-space:pre-wrap;
+    font-family:Georgia,"Times New Roman",serif;padding:12mm}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-row">
+    <div class="logo" aria-hidden="true">
+      <svg width="34" height="34" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <rect x="6" y="9" width="36" height="33" rx="6" fill="#f4c95d"/>
+        <rect x="6" y="9" width="36" height="10" rx="6" fill="#d9a441"/>
+        <rect x="13" y="5" width="4" height="9" rx="2" fill="#ffe1a1"/>
+        <rect x="31" y="5" width="4" height="9" rx="2" fill="#ffe1a1"/>
+        <rect x="21" y="22" width="7" height="11" rx="3.5" fill="#d81b8c"/>
+        <path d="M17.5 29a7 7 0 0 0 14 0" stroke="#8c1166" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M24.5 36v4M20 40h9" stroke="#8c1166" stroke-width="2.6" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="brand">
+      <h1>Palco na Mão</h1>
+      <p id="brandSub">Agenda, cachê e contrato da sua banda</p>
+    </div>
+    <img class="avatar" id="brandPhoto" alt="Foto do perfil">
+    <button class="icon-btn" id="themeBtn" type="button" aria-label="Alternar tema claro e escuro">🌙</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- INÍCIO -->
+  <section class="view active" id="view-inicio">
+    <div class="card hero">
+      <p class="label" id="heroLabel">Saldo</p>
+      <p class="big" id="heroSaldo">R$ 0,00</p>
+      <p class="sub" id="heroSub">Cadastre seu primeiro evento para começar.</p>
+    </div>
+    <div class="grid">
+      <div class="card stat"><p class="label">Próximo show</p><p class="value" id="statNext">—</p><p class="hint" id="statNextHint">Nenhum evento futuro</p></div>
+      <div class="card stat"><p class="label">A receber</p><p class="value" id="statReceber">R$ 0,00</p><p class="hint">Restante dos próximos eventos</p></div>
+      <div class="card stat"><p class="label">Eventos no ano</p><p class="value" id="statEventos">0</p><p class="hint" id="statEventosHint">Confirmados e realizados</p></div>
+      <div class="card stat"><p class="label">Orçamentos abertos</p><p class="value" id="statOrcamentos">0</p><p class="hint">Aguardando fechamento</p></div>
+    </div>
+    <h3 class="section-title">Ações rápidas</h3>
+    <div class="actions">
+      <button class="action-btn" type="button" data-new="event"><span class="ic">📅</span>Novo evento</button>
+      <button class="action-btn" type="button" data-new="quote"><span class="ic">💬</span>Novo orçamento</button>
+      <button class="action-btn" type="button" data-goto="contrato"><span class="ic">📝</span>Contrato</button>
+      <button class="action-btn" type="button" data-goto="recibo"><span class="ic">🧾</span>Recibo</button>
+      <button class="action-btn" type="button" data-goto="musicos"><span class="ic">👥</span>Músicos e equipe</button>
+    </div>
+    <h3 class="section-title">Próximos eventos</h3>
+    <div id="homeUpcoming"></div>
+    <div class="view-head" style="margin:20px 0 10px">
+      <h3 class="section-title" style="margin:0">Músicos e equipe</h3>
+      <button class="btn btn-primary btn-sm" type="button" data-new="musician">+ Pessoa</button>
+    </div>
+    <div id="homeMusicians"></div>
+    <button class="btn btn-soft btn-block" type="button" data-goto="musicos">Ver toda a equipe</button>
+    <div class="notice" style="margin-top:16px"><span>🔒</span><span>Sem cadastro e sem senha: tudo que você preencher fica salvo <b>só neste navegador</b>, neste aparelho. Para não perder ao trocar de aparelho ou de link, baixe um backup em <b>Mais › Perfil e dados</b>.</span></div>
+  </section>
+
+  <!-- AGENDA -->
+  <section class="view" id="view-agenda">
+    <div class="view-head">
+      <div><h2>Agenda</h2><p>Shows, traje e compartilhamento sem valores</p></div>
+      <button class="btn btn-primary btn-sm" type="button" data-new="event">+ Evento</button>
+    </div>
+    <div class="filters">
+      <select id="agendaYear" aria-label="Filtrar por ano"></select>
+      <select id="agendaStatus" aria-label="Filtrar por status">
+        <option value="">Todos os status</option>
+        <option>Confirmado</option><option>Orçamento</option><option>Realizado</option><option>Cancelado</option>
+      </select>
+    </div>
+    <div id="agendaList"></div>
+    <h3 class="section-title">Compartilhar agenda</h3>
+    <div class="doc-actions" style="margin-top:0">
+      <button class="btn btn-gold" type="button" id="imgWeekBtn">🖼️ Imagem da semana</button>
+      <button class="btn btn-gold" type="button" id="imgMonthBtn">🖼️ Imagem do mês</button>
+      <button class="btn btn-primary" type="button" id="shareWeekBtn">💬 Texto da semana</button>
+      <button class="btn btn-primary" type="button" id="shareMonthBtn">💬 Texto do mês</button>
+      <button class="btn btn-soft" type="button" id="icsAgendaBtn" style="grid-column:1/-1">📆 Baixar calendário (.ics)</button>
+    </div>
+    <p class="hint-text"><b>Semana</b> = próximos 7 dias · <b>Mês</b> = próximos 30 dias, a partir de hoje. A <b>imagem</b> sai <b>sempre com o nome do grupo</b> (no topo e no rodapé — confira em <b>Mais › Perfil e dados</b>) e a foto da banda em destaque, só com os shows <b>confirmados</b>: data, hora, local, tipo de festa, traje e status — <b>sem cachê, sem valores e sem nome ou telefone do contratante</b>. Pronta para mandar à equipe no WhatsApp: você escolhe a conversa ou o grupo.</p>
+  </section>
+
+  <!-- FINANCEIRO -->
+  <section class="view" id="view-financeiro">
+    <div class="view-head">
+      <div><h2>Financeiro</h2><p>Bruto, som, despesas e saldo</p></div>
+    </div>
+    <div class="filters">
+      <select id="finYear" aria-label="Ano do financeiro"></select>
+      <button class="btn btn-soft" type="button" data-goto="relatorios" style="flex:1 1 140px">📊 Relatórios</button>
+    </div>
+    <div class="grid">
+      <div class="card stat"><p class="label">Bruto</p><p class="value" id="finBruto">R$ 0,00</p><p class="hint" id="finBrutoHint">0 eventos</p></div>
+      <div class="card stat"><p class="label">Som</p><p class="value" id="finSom">R$ 0,00</p><p class="hint">Custo de sonorização</p></div>
+      <div class="card stat"><p class="label">Despesas + equipe</p><p class="value" id="finDespesas">R$ 0,00</p><p class="hint" id="finDespesasHint">Outros custos e cachês</p></div>
+      <div class="card stat"><p class="label">Saldo</p><p class="value" id="finBanda">R$ 0,00</p><p class="hint">Bruto − som − despesas</p></div>
+    </div>
+    <h3 class="section-title" id="finListTitle">Eventos do ano</h3>
+    <div id="finList"></div>
+  </section>
+
+  <!-- ORÇAMENTOS -->
+  <section class="view" id="view-orcamentos">
+    <div class="view-head">
+      <div><h2>Orçamentos</h2><p>Contratantes, etiqueta de fechamento e valores</p></div>
+      <button class="btn btn-primary btn-sm" type="button" data-new="quote">+ Novo</button>
+    </div>
+    <div class="filters">
+      <select id="quoteFilter" aria-label="Filtrar por etiqueta">
+        <option value="">Todas as etiquetas</option>
+        <option>Orçamento</option><option>Aprovado</option><option>Contrato fechado</option><option>Confirmado</option>
+      </select>
+      <input type="text" id="quoteSearch" placeholder="Buscar contratante…" aria-label="Buscar contratante">
+    </div>
+    <div id="quoteList"></div>
+  </section>
+
+  <!-- MAIS -->
+  <section class="view" id="view-mais">
+    <div class="view-head"><div><h2>Mais</h2><p>Relatórios, equipe, documentos e perfil</p></div></div>
+    <div class="menu-list">
+      <button class="menu-item" type="button" data-goto="relatorios"><span class="ic">📊</span><span><b>Relatórios</b><small>Por mês, por pessoa da equipe e por contratante</small></span><span class="chev">›</span></button>
+      <button class="menu-item" type="button" data-goto="musicos"><span class="ic">🎸</span><span><b>Músicos e equipe</b><small>Músicos fixos/freelance e staff/roadie</small></span><span class="chev">›</span></button>
+      <button class="menu-item" type="button" data-goto="contrato"><span class="ic">📝</span><span><b>Contrato</b><small>Modelo enxuto e editável, pronto para enviar</small></span><span class="chev">›</span></button>
+      <button class="menu-item" type="button" data-goto="recibo"><span class="ic">🧾</span><span><b>Recibo</b><small>Sinal, restante ou valor total</small></span><span class="chev">›</span></button>
+      <button class="menu-item" type="button" data-goto="perfil"><span class="ic">👤</span><span><b>Perfil e dados</b><small>Nome da banda, foto, tema, backup e apagar dados</small></span><span class="chev">›</span></button>
+    </div>
+    <div class="notice" style="margin-top:16px"><span>📱</span><span><b>Atalho na tela inicial:</b> no iPhone, toque em Compartilhar no Safari e depois em “Adicionar à Tela de Início”; no Android, abra o menu do Chrome e toque em “Adicionar à tela inicial”. Abre como aplicativo, com nome e logo do Palco na Mão.</span></div>
+    <p class="creator-credit">Palco na Mão · Criado por <b>Laércio Nascimento</b></p>
+  </section>
+
+  <!-- RELATÓRIOS -->
+  <section class="view" id="view-relatorios">
+    <button class="back-btn" type="button" data-goto="mais">‹ Voltar</button>
+    <div class="view-head"><div><h2>Relatórios</h2><p>Por mês, por pessoa da equipe e por contratante</p></div></div>
+    <div class="filters">
+      <select id="repYear" aria-label="Ano do relatório"></select>
+      <select id="repStatus" aria-label="Status do relatório">
+        <option value="">Confirmados + realizados</option>
+        <option>Confirmado</option><option>Realizado</option><option>Orçamento</option><option>Cancelado</option>
+      </select>
+    </div>
+    <div class="card"><h3 style="margin-bottom:6px">Por mês</h3><div id="repMonth"></div></div>
+    <div class="card"><h3 style="margin-bottom:6px">Por pessoa / equipe</h3><div id="repMusician"></div>
+      <p class="hint-text" style="margin-top:8px">Soma só as festas em que cada pessoa foi marcada — músico ou staff/roadie — com o cachê informado naquele evento.</p></div>
+    <div class="card"><h3 style="margin-bottom:6px">Despesas por categoria</h3><div id="repExpense"></div>
+      <p class="hint-text" style="margin-top:8px">Soma as despesas detalhadas de cada festa. Lançamentos antigos sem detalhe entram como “Outras / sem detalhe”; o campo Som e os cachês da equipe ficam fora desta soma.</p></div>
+    <div class="card"><h3 style="margin-bottom:6px">Por contratante</h3><div id="repClient"></div></div>
+  </section>
+
+  <!-- MÚSICOS -->
+  <section class="view" id="view-musicos">
+    <button class="back-btn" type="button" data-goto="inicio">‹ Voltar</button>
+    <div class="view-head">
+      <div><h2>Músicos e equipe</h2><p>Músico fixo, músico freelance e staff/roadie: nome, instrumento ou função e telefone</p></div>
+      <button class="btn btn-primary btn-sm" type="button" data-new="musician">+ Pessoa</button>
+    </div>
+    <div class="filters">
+      <select id="musicianCategoryFilter" aria-label="Filtrar por categoria">
+        <option value="">Toda a equipe</option>
+        <option value="Músico">Músicos</option>
+        <option value="Staff/Roadie">Staff/Roadie</option>
+      </select>
+    </div>
+    <div id="musicianList"></div>
+  </section>
+
+  <!-- CONTRATO -->
+  <section class="view" id="view-contrato">
+    <button class="back-btn" type="button" data-goto="mais">‹ Voltar</button>
+    <div class="view-head"><div><h2>Contrato</h2><p>Preencha os campos e gere o documento</p></div></div>
+    <div class="card">
+      <div class="form-grid">
+        <label class="field full"><span>Contratado (banda / dupla / artista)</span><input type="text" id="ctContratado" placeholder="Preencha o nome de quem vai tocar"></label>
+        <label class="field"><span>CPF ou CNPJ do contratado</span><input type="text" id="ctContratadoDoc" inputmode="numeric"></label>
+        <label class="field"><span>Som por conta de</span>
+          <select id="ctSom"><option>Contratado</option><option>Contratante</option></select></label>
+        <label class="field full"><span>Logomarca do contrato (cabeçalho e rodapé)</span><input type="file" id="ctLogoFile" accept="image/*"></label>
+        <label class="field full"><span>Contratante (nome completo)</span><input type="text" id="ctContratante" autocomplete="name"></label>
+        <label class="field"><span>CPF ou CNPJ do contratante</span><input type="text" id="ctDoc" inputmode="numeric"></label>
+        <label class="field"><span>Telefone / WhatsApp</span><input type="tel" id="ctFone"></label>
+        <label class="field full"><span>Endereço do contratante</span><input type="text" id="ctEndereco"></label>
+        <label class="field"><span>Tipo de festa</span>
+          <select id="ctTipo"><option>Aniversário</option><option>Casamento</option><option>Particular</option><option>Privativa</option><option>Corporativo</option><option>Outros</option></select></label>
+        <label class="field"><span>Local da festa</span><input type="text" id="ctLocal"></label>
+        <label class="field"><span>Data do evento</span><input type="date" id="ctData"></label>
+        <label class="field"><span>Hora de início</span><input type="time" id="ctHora"></label>
+        <label class="field"><span>Duração</span><input type="text" id="ctDuracao" placeholder="Ex.: 3 horas"></label>
+        <label class="field"><span>Traje dos músicos</span><input type="text" id="ctTraje" list="trajeList"></label>
+        <label class="field"><span>Valor total (R$)</span><input type="number" id="ctValor" min="0" step="0.01" inputmode="decimal"></label>
+        <label class="field"><span>Adiantamento / sinal (R$)</span><input type="number" id="ctSinal" min="0" step="0.01" inputmode="decimal"></label>
+        <label class="field"><span>Forma de pagamento</span>
+          <select id="ctForma"><option>Pix</option><option>Dinheiro</option><option>Cartão</option><option>Transferência</option></select></label>
+        <label class="field"><span>Conta / chave para pagamento</span><input type="text" id="ctConta" placeholder="Chave Pix ou dados da conta"></label>
+        <label class="field"><span>Cidade da assinatura</span><input type="text" id="ctCidade"></label>
+        <label class="field"><span>Data da assinatura</span><input type="date" id="ctDataAss"></label>
+        <label class="field"><span>Assinatura do contratado</span><input type="text" id="ctAssContratado" placeholder="Nome de quem assina pelo contratado"></label>
+        <label class="field"><span>Assinatura do contratante</span><input type="text" id="ctAssContratante" placeholder="Nome de quem assina"></label>
+        <label class="field full"><span>Observações</span><textarea id="ctObs" placeholder="Deslocamento, condições combinadas…"></textarea></label>
+      </div>
+      <p class="hint-text" id="ctLogoHint">Sem enviar uma logomarca, o contrato usa a foto/logo do perfil. A logo sai no cabeçalho e no rodapé e como marca d'água suave no centro da pré-visualização e de cada página do PDF; sem nenhuma logo, a marca d'água é o nome da banda. No texto e no WhatsApp vai só o texto.</p>
+      <button class="btn btn-soft btn-block" type="button" id="ctLogoRemove" style="margin-top:10px;display:none">Remover logomarca enviada</button>
+      <p class="hint-text" id="ctRestanteHint" style="margin-top:10px"></p>
+    </div>
+    <details class="card">
+      <summary>Editar o modelo do contrato</summary>
+      <p class="hint-text" style="margin-bottom:10px">Use os marcadores entre chaves — eles são trocados pelos campos preenchidos: {{contratado}}, {{documentoContratado}}, {{somResponsavel}}, {{contratante}}, {{documento}}, {{endereco}}, {{telefone}}, {{tipo}}, {{local}}, {{data}}, {{hora}}, {{duracao}}, {{traje}}, {{valor}}, {{sinal}}, {{restante}}, {{forma}}, {{conta}}, {{cidade}}, {{dataAssinatura}}, {{assinaturaContratado}}, {{assinaturaContratante}}, {{observacoes}}.</p>
+      <textarea id="ctTemplate" style="min-height:260px"></textarea>
+      <button class="btn btn-soft btn-block" type="button" id="ctTemplateReset" style="margin-top:10px">Restaurar modelo padrão</button>
+    </details>
+    <p class="hint-text" id="ctEditingHint" style="margin-top:14px"></p>
+    <div class="doc-actions">
+      <button class="btn btn-primary" type="button" id="ctSave">💾 Salvar contrato</button>
+      <button class="btn btn-soft" type="button" id="ctSaveNew" style="display:none">Salvar como novo</button>
+      <button class="btn btn-soft" type="button" id="ctNew" style="grid-column:1/-1">Novo contrato (limpar campos)</button>
+    </div>
+    <h3 class="section-title">Pré-visualização</h3>
+    <div class="doc-preview contract-preview" id="contractPreview">
+      <div class="doc-watermark" id="ctWatermark" aria-hidden="true">
+        <img id="ctWatermarkImg" alt="" style="display:none">
+        <span id="ctWatermarkText" style="display:none"></span>
+      </div>
+      <div class="doc-sheet">
+        <div class="doc-logo-head" id="ctLogoHeadWrap" style="display:none"><img id="ctLogoHead" alt="Logomarca da banda"></div>
+        <div id="contractPreviewText"></div>
+        <div class="doc-logo-foot" id="ctLogoFootWrap" style="display:none"><img id="ctLogoFoot" alt=""></div>
+      </div>
+    </div>
+    <div class="doc-actions">
+      <button class="btn btn-gold" type="button" id="ctPrint">⬇️ Baixar PDF</button>
+      <button class="btn btn-primary" type="button" id="ctSharePdf">📤 Compartilhar PDF</button>
+      <button class="btn btn-soft" type="button" id="ctCopy">📋 Copiar texto</button>
+      <button class="btn btn-soft" type="button" id="ctDownload">⬇️ Baixar texto</button>
+      <button class="btn btn-soft" type="button" id="ctWhats" style="grid-column:1/-1">💬 Enviar texto no WhatsApp</button>
+    </div>
+    <p class="hint-text">Se o download não aparecer no seu celular, toque em <b>Compartilhar PDF</b> e escolha WhatsApp, e-mail ou “Salvar em Arquivos”.</p>
+    <h3 class="section-title">Contratos salvos</h3>
+    <div id="savedContractList"></div>
+    <p class="hint-text">Os contratos salvos ficam só neste navegador, neste aparelho, e entram no backup em <b>Mais › Perfil e dados</b>.</p>
+  </section>
+
+  <!-- RECIBO -->
+  <section class="view" id="view-recibo">
+    <button class="back-btn" type="button" data-goto="mais">‹ Voltar</button>
+    <div class="view-head"><div><h2>Recibo</h2><p>Sinal, restante ou valor total</p></div></div>
+    <div class="card">
+      <div class="form-grid">
+        <label class="field full"><span>Recebi de (nome de quem pagou)</span><input type="text" id="rcPagador"></label>
+        <label class="field"><span>CPF ou CNPJ (opcional)</span><input type="text" id="rcDoc" inputmode="numeric"></label>
+        <label class="field"><span>Valor (R$)</span><input type="number" id="rcValor" min="0" step="0.01" inputmode="decimal"></label>
+        <label class="field"><span>Tipo</span>
+          <select id="rcTipo"><option>Sinal</option><option>Restante</option><option>Total</option></select></label>
+        <label class="field"><span>Forma de pagamento</span>
+          <select id="rcForma"><option>Pix</option><option>Dinheiro</option><option>Cartão</option><option>Transferência</option></select></label>
+        <label class="field full"><span>Referente a</span><input type="text" id="rcReferente" placeholder="Ex.: apresentação musical em aniversário, dia…"></label>
+        <label class="field"><span>Data</span><input type="date" id="rcData"></label>
+        <label class="field"><span>Cidade</span><input type="text" id="rcCidade"></label>
+        <label class="field full"><span>Assinatura (nome de quem recebe)</span><input type="text" id="rcAssinatura"></label>
+      </div>
+    </div>
+    <h3 class="section-title">Pré-visualização</h3>
+    <div class="doc-preview contract-preview receipt-preview" id="receiptPreview">
+      <div class="doc-watermark" aria-hidden="true">
+        <img id="rcWatermarkImg" alt="" style="display:none">
+        <span id="rcWatermarkText" style="display:none"></span>
+      </div>
+      <div class="doc-sheet">
+        <div class="doc-logo-head" id="rcLogoHeadWrap" style="display:none"><img id="rcLogoHead" alt="Logomarca da banda"></div>
+        <p class="rc-group" id="rcGroupName"></p>
+        <p class="doc-title">RECIBO</p>
+        <div class="doc-title-rule"></div>
+        <p class="rc-meta" id="rcMeta"></p>
+        <div class="rc-value-box">
+          <p class="rc-value-label">Valor recebido</p>
+          <p class="rc-value" id="rcValue"></p>
+          <p class="rc-extenso" id="rcExtenso"></p>
+        </div>
+        <div class="rc-details" id="rcDetails"></div>
+        <p class="rc-declaration" id="rcDeclaration"></p>
+        <p class="rc-date" id="rcDateLine"></p>
+        <div class="doc-sig">
+          <div class="line"></div>
+          <p class="sig-name" id="rcSigName"></p>
+          <p class="sig-group" id="rcSigGroup"></p>
+        </div>
+        <div class="doc-logo-foot" id="rcLogoFootWrap" style="display:none"><img id="rcLogoFoot" alt=""></div>
+      </div>
+    </div>
+    <p class="hint-text" style="margin-top:10px">O recibo sai com o nome do grupo, a logomarca (a do contrato ou a foto/logo do perfil) no cabeçalho e no rodapé, marca d'água suave, valor em destaque e por extenso. Sem logomarca, a marca d'água é o nome do grupo.</p>
+    <div class="doc-actions">
+      <button class="btn btn-gold" type="button" id="rcPrint">⬇️ Baixar PDF</button>
+      <button class="btn btn-primary" type="button" id="rcSharePdf">📤 Compartilhar PDF</button>
+      <button class="btn btn-soft" type="button" id="rcCopy">📋 Copiar texto</button>
+      <button class="btn btn-soft" type="button" id="rcDownload">⬇️ Baixar texto</button>
+      <button class="btn btn-soft" type="button" id="rcWhats" style="grid-column:1/-1">💬 Enviar texto no WhatsApp</button>
+    </div>
+    <p class="hint-text">Se o download não aparecer no seu celular, toque em <b>Compartilhar PDF</b> e escolha WhatsApp, e-mail ou “Salvar em Arquivos”.</p>
+  </section>
+
+  <!-- PERFIL -->
+  <section class="view" id="view-perfil">
+    <button class="back-btn" type="button" data-goto="mais">‹ Voltar</button>
+    <div class="view-head"><div><h2>Perfil e dados</h2><p>Identidade da banda e privacidade</p></div></div>
+    <div class="card">
+      <div class="form-grid">
+        <label class="field full"><span>Nome da banda / dupla / artista</span><input type="text" id="pfName" placeholder="Como vocês são conhecidos"></label>
+        <label class="field"><span>Tipo</span>
+          <select id="pfType"><option>Grupo</option><option>Dupla</option><option>Solo</option></select></label>
+        <label class="field"><span>Cidade</span><input type="text" id="pfCity"></label>
+        <label class="field full"><span>Foto ou logo</span><input type="file" id="pfPhoto" accept="image/*"></label>
+      </div>
+      <button class="btn btn-primary btn-block" type="button" id="pfSave">Salvar perfil</button>
+      <button class="btn btn-soft btn-block" type="button" id="pfRemovePhoto" style="margin-top:10px">Remover foto</button>
+    </div>
+    <div class="card">
+      <h3 style="margin-bottom:8px">Aparência</h3>
+      <p class="hint-text" style="margin-bottom:12px">Tema atual: <b id="themeName">claro</b>. A escolha fica salva neste navegador.</p>
+      <button class="btn btn-soft btn-block" type="button" id="themeBtn2">Alternar tema claro / escuro</button>
+    </div>
+    <div class="card">
+      <h3 style="margin-bottom:8px">Seus dados</h3>
+      <p class="hint-text" style="margin-bottom:12px">Agenda, financeiro, orçamentos, equipe e documentos ficam salvos apenas no navegador deste aparelho. Nada é enviado para servidor e não há usuário nem senha.</p>
+      <p class="hint-text" style="margin-bottom:12px"><b>Faça backup antes de trocar de aparelho ou de link.</b> O arquivo leva perfil e foto, tema, eventos, orçamentos, equipe (músicos e staff/roadie) e cachês, despesas, contrato, contratos salvos e recibo. Guarde no seu WhatsApp, e-mail ou nuvem; para voltar, use “Restaurar backup” neste aparelho.</p>
+      <button class="btn btn-gold btn-block" type="button" id="backupBtn">⬇ Baixar backup dos meus dados</button>
+      <label class="field full" style="margin-top:12px"><span>Restaurar backup</span><input type="file" id="restoreFile" accept="application/json,.json"></label>
+      <button class="btn btn-danger btn-block" type="button" id="eraseBtn" style="margin-top:4px">Apagar todos os dados</button>
+    </div>
+    <div class="card">
+      <h3 style="margin-bottom:8px">Sobre</h3>
+      <p class="hint-text">Palco na Mão — agenda, cachê, contrato e recibo da sua banda, dupla ou carreira solo.</p>
+      <p class="creator-credit" style="text-align:left;margin:12px 0 0">Criado por <b>Laércio Nascimento</b></p>
+      <a class="btn btn-primary btn-block" style="margin-top:14px" href="https://wa.me/5586999989999?text=Ol%C3%A1!%20Preciso%20de%20suporte%20no%20Palco%20na%20M%C3%A3o." target="_blank" rel="noopener">💬 Suporte no WhatsApp · 86 9 9998 9999</a>
+      <p class="hint-text" style="margin-top:10px">Dúvida, erro ou sugestão? Toque para abrir a conversa de suporte.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="creator-footer wrap">
+  <p class="creator-credit">Palco na Mão · Criado por <b>Laércio Nascimento</b></p>
+</footer>
+
+<nav class="bottom" aria-label="Navegação principal">
+  <div class="row">
+    <button type="button" data-nav="inicio" class="active"><span class="ic">🏠</span>Início</button>
+    <button type="button" data-nav="agenda"><span class="ic">📅</span>Agenda</button>
+    <button type="button" data-nav="financeiro"><span class="ic">💰</span>Finanças</button>
+    <button type="button" data-nav="orcamentos"><span class="ic">💬</span>Orçamentos</button>
+    <button type="button" data-nav="mais"><span class="ic">☰</span>Mais</button>
+  </div>
+</nav>
+
+<div class="overlay" id="overlay" role="dialog" aria-modal="true">
+  <div class="sheet">
+    <div class="sheet-head"><h3 id="sheetTitle">Novo</h3>
+      <button class="close-btn" type="button" id="sheetClose" aria-label="Fechar">✕</button></div>
+    <form id="sheetForm"></form>
+  </div>
+</div>
+
+<div class="overlay" id="imgOverlay" role="dialog" aria-modal="true" aria-labelledby="imgSheetTitle">
+  <div class="sheet">
+    <div class="sheet-head"><h3 id="imgSheetTitle">Imagem da agenda</h3>
+      <button class="close-btn" type="button" id="imgClose" aria-label="Fechar pré-visualização">✕</button></div>
+    <img class="agenda-img-preview" id="imgPreview" alt="Pré-visualização da imagem da agenda">
+    <p class="hint-text" id="imgHint" style="margin-bottom:12px"></p>
+    <button class="btn btn-primary btn-block" type="button" id="imgShareBtn">📤 Compartilhar imagem</button>
+    <div class="doc-actions">
+      <button class="btn btn-gold" type="button" id="imgDownloadBtn">⬇️ Baixar PNG</button>
+      <button class="btn btn-soft" type="button" id="imgWhatsBtn">💬 WhatsApp (texto)</button>
+    </div>
+    <button class="btn btn-soft btn-block" type="button" id="imgCloseBtn">Fechar</button>
+  </div>
+</div>
+
+<div class="overlay" id="pdfOverlay" role="dialog" aria-modal="true" aria-labelledby="pdfSheetTitle">
+  <div class="sheet">
+    <div class="sheet-head"><h3 id="pdfSheetTitle">PDF pronto</h3>
+      <button class="close-btn" type="button" id="pdfClose" aria-label="Fechar">✕</button></div>
+    <p class="hint-text" id="pdfHint" style="margin-bottom:14px">O arquivo foi gerado. Toque em uma opção:</p>
+    <button class="btn btn-primary btn-block" type="button" id="pdfShareBtn">📤 Compartilhar PDF</button>
+    <div class="doc-actions">
+      <button class="btn btn-gold" type="button" id="pdfDownloadBtn">⬇️ Baixar PDF</button>
+      <a class="btn btn-soft" id="pdfOpenBtn" href="#" target="_blank" rel="noopener">👁️ Abrir PDF</a>
+    </div>
+    <button class="btn btn-soft btn-block" type="button" id="pdfCloseBtn">Fechar</button>
+  </div>
+</div>
+
+<datalist id="despesaCategoriaList">
+  <option value="Gasolina"></option>
+  <option value="Lanche"></option>
+  <option value="Cordas"></option>
+  <option value="Peles"></option>
+  <option value="Som"></option>
+  <option value="Transporte"></option>
+  <option value="Hospedagem"></option>
+  <option value="Outros"></option>
+</datalist>
+<datalist id="trajeList">
+  <option value="Camisa preta"></option>
+  <option value="Social"></option>
+  <option value="Camisa branca"></option>
+  <option value="Preto total"></option>
+  <option value="Camisa da banda"></option>
+  <option value="Esporte fino"></option>
+  <option value="Livre"></option>
+</datalist>
+
+<div class="toast" id="toast" role="status"></div>
+<div id="printArea"></div>
+
+<script>
+"use strict";
+var KEY = "palco-na-mao-v1";
+var TRAJE_SUGGEST = {"Aniversário":"Camisa preta","Casamento":"Social","Particular":"Camisa preta","Privativa":"Esporte fino","Corporativo":"Social","Outros":"Camisa preta"};
+var DEFAULT_TEMPLATE = [
+"CONTRATO DE PRESTAÇÃO DE SERVIÇOS MUSICAIS","",
+"CONTRATANTE: {{contratante}}, CPF/CNPJ {{documento}}, residente em {{endereco}}, telefone {{telefone}}.",
+"CONTRATADO: {{contratado}}, CPF/CNPJ {{documentoContratado}}.","",
+"1. OBJETO — Apresentação musical ao vivo em {{tipo}}, no local {{local}}, no dia {{data}}, com início às {{hora}} e duração de {{duracao}}. Traje dos músicos: {{traje}}.","",
+"2. VALOR — O valor total é de {{valor}}. Será pago um adiantamento de {{sinal}} na assinatura deste contrato, via {{forma}} ({{conta}}), e o restante de {{restante}} no dia do evento, antes do início da apresentação.","",
+"3. SOM E CONDIÇÕES — A sonorização (som) ficará por conta do {{somResponsavel}}, que deverá fornecer os equipamentos necessários para a apresentação. O contratante garante espaço adequado, ponto de energia e acesso da equipe ao local com antecedência para montagem. {{observacoes}}","",
+"4. CANCELAMENTO E REMARCAÇÃO — Em caso de cancelamento pelo contratante, o adiantamento não será devolvido. A remarcação poderá ser combinada entre as partes, conforme disponibilidade de agenda.","",
+"E, por estarem de acordo, as partes assinam o presente contrato.","",
+"{{cidade}}, {{dataAssinatura}}.","","",
+"___________________________________","{{assinaturaContratado}} (contratado)","","",
+"___________________________________","{{assinaturaContratante}} (contratante)"
+].join("\n");
+
+function defaultState(){
+  return {profile:{name:"",type:"Grupo",city:"",photo:""},events:[],quotes:[],musicians:[],
+    theme:"",contract:{},contractLogo:"",receipt:{},template:DEFAULT_TEMPLATE,
+    savedContracts:[],currentSavedContractId:""};
+}
+function load(){
+  try{
+    var raw = localStorage.getItem(KEY);
+    if(!raw) return defaultState();
+    var s = JSON.parse(raw), d = defaultState();
+    for(var k in d){ if(s[k] === undefined) s[k] = d[k]; }
+    if(!Array.isArray(s.savedContracts)) s.savedContracts = [];
+    s.savedContracts = s.savedContracts.filter(function(c){
+      return c && typeof c==="object" && !Array.isArray(c); });
+    if(typeof s.currentSavedContractId !== "string") s.currentSavedContractId = "";
+    if(!Array.isArray(s.musicians)) s.musicians = [];
+    s.musicians.forEach(function(m){
+      if(m && typeof m==="object")
+        m.category = m.category==="Staff/Roadie" ? "Staff/Roadie" : "Músico";
+    });
+    return s;
+  }catch(e){ return defaultState(); }
+}
+var state = load();
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){ toast("Não foi possível salvar (armazenamento cheio)."); } }
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
+function num(v){ var n = parseFloat(String(v==null?"":v).replace(",",".")); return isNaN(n)?0:n; }
+function money(v){ return v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"}); }
+function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,8); }
+function todayISO(){ var d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+var MONTHS = ["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
+var MONTHS_FULL = ["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
+function fmtDate(iso){
+  if(!iso) return "data a definir";
+  var p = iso.split("-"); if(p.length!==3) return iso;
+  return p[2]+"/"+p[1]+"/"+p[0];
+}
+function fmtDateLong(iso){
+  if(!iso) return "____/____/________";
+  var p = iso.split("-"); if(p.length!==3) return iso;
+  return parseInt(p[2],10)+" de "+MONTHS_FULL[parseInt(p[1],10)-1].toLowerCase()+" de "+p[0];
+}
+function toast(msg){
+  var t = $("toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(t._h); t._h = setTimeout(function(){ t.classList.remove("show"); }, 2600);
+}
+/* ---------- theme ---------- */
+function applyTheme(){
+  var dark = state.theme ? state.theme==="dark"
+    : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+  document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+  $("themeBtn").textContent = dark ? "☀️" : "🌙";
+  $("themeName").textContent = dark ? "escuro" : "claro";
+}
+function toggleTheme(){
+  var dark = document.documentElement.getAttribute("data-theme")==="dark";
+  state.theme = dark ? "light" : "dark"; save(); applyTheme();
+}
+$("themeBtn").addEventListener("click", toggleTheme);
+$("themeBtn2").addEventListener("click", toggleTheme);
+
+/* ---------- navigation ---------- */
+var NAV_PARENT = {relatorios:"mais",musicos:"inicio",contrato:"mais",recibo:"mais",perfil:"mais"};
+function showView(name){
+  document.querySelectorAll(".view").forEach(function(v){ v.classList.toggle("active", v.id==="view-"+name); });
+  var nav = NAV_PARENT[name] || name;
+  document.querySelectorAll("nav.bottom button").forEach(function(b){
+    b.classList.toggle("active", b.getAttribute("data-nav")===nav);
+  });
+  window.scrollTo(0,0);
+}
+document.querySelectorAll("nav.bottom button").forEach(function(b){
+  b.addEventListener("click", function(){ showView(b.getAttribute("data-nav")); });
+});
+document.addEventListener("click", function(e){
+  var g = e.target.closest("[data-goto]");
+  if(g){ showView(g.getAttribute("data-goto")); return; }
+  var n = e.target.closest("[data-new]");
+  if(n){ openForm(n.getAttribute("data-new"), null); }
+});
+
+/* ---------- derived data ---------- */
+function parseFees(text){
+  var out = [];
+  String(text||"").split("\n").forEach(function(line){
+    line = line.trim(); if(!line) return;
+    var m = line.match(/^(.*?)[\s:=\-–]+R?\$?\s*([\d.,]+)\s*$/);
+    if(m){ out.push({name:m[1].trim(), value:num(m[2].replace(/\.(?=\d{3})/g,""))}); }
+    else out.push({name:line, value:0});
+  });
+  return out;
+}
+function personCategory(p){ return p && p.category==="Staff/Roadie" ? "Staff/Roadie" : "Músico"; }
+function personKind(p){ return p && p.kind==="Freelance" ? "Freelance" : "Fixo"; }
+function personLabel(p){ return personCategory(p)+" "+personKind(p).toLowerCase(); }
+function personIcon(p){ return personCategory(p)==="Staff/Roadie" ? "🛠️" : "🎵"; }
+function sortPeople(list){
+  return list.slice().sort(function(a,b){
+    var ca = personCategory(a)==="Staff/Roadie" ? 1 : 0;
+    var cb = personCategory(b)==="Staff/Roadie" ? 1 : 0;
+    return ca!==cb ? ca-cb : (a.name||"").localeCompare(b.name||"");
+  });
+}
+function eventEntries(ev){
+  if(Array.isArray(ev.musicianEntries)){
+    return ev.musicianEntries.map(function(en){
+      var m = en.musicianId ? state.musicians.find(function(x){return x.id===en.musicianId;}) : null;
+      return {musicianId:en.musicianId||"", name:(m&&m.name)||en.name||"Pessoa da equipe",
+        category:personCategory(m||en),
+        instrument:(m&&m.instrument)||en.instrument||"",
+        kind:personKind(m||en), fee:num(en.fee)};
+    });
+  }
+  return parseFees(ev.musicianFees).map(function(f){
+    var m = state.musicians.find(function(x){
+      return (x.name||"").trim().toLowerCase()===f.name.trim().toLowerCase(); });
+    return {musicianId:m?m.id:"", name:m?m.name:f.name, category:personCategory(m),
+      instrument:m?(m.instrument||""):"", kind:personKind(m), fee:f.value};
+  });
+}
+function feesTotal(ev){ return eventEntries(ev).reduce(function(a,f){return a+f.fee;},0); }
+function expenseEntries(ev){
+  if(!ev || !Array.isArray(ev.expenseEntries)) return [];
+  return ev.expenseEntries.filter(function(en){ return en && typeof en==="object"; })
+    .map(function(en){
+      return {category:String(en.category||"").trim() || "Outros",
+        description:String(en.description||"").trim(), value:num(en.value)};
+    });
+}
+function expensesTotal(ev){
+  return expenseEntries(ev).reduce(function(a,en){ return a+en.value; },0);
+}
+/* despesas antigas (campo único) + detalhadas por categoria */
+function evDespesas(ev){ return num(ev.despesas) + expensesTotal(ev); }
+function evNet(ev){ return num(ev.cache) - num(ev.som) - evDespesas(ev) - feesTotal(ev); }
+function sortedEvents(list){
+  return list.slice().sort(function(a,b){
+    return (a.date||"9999") < (b.date||"9999") ? -1 : (a.date||"") > (b.date||"") ? 1
+      : (a.time||"") < (b.time||"") ? -1 : 1;
+  });
+}
+function yearsList(){
+  var now = new Date().getFullYear(), set = {};
+  for(var y = now-1; y <= now+5; y++) set[y]=true;
+  state.events.concat(state.quotes).forEach(function(it){
+    if(it.date) set[parseInt(it.date.slice(0,4),10)] = true;
+  });
+  return Object.keys(set).map(Number).sort(function(a,b){return a-b;});
+}
+function fillYears(sel, keep){
+  var cur = keep && sel.value ? sel.value : String(new Date().getFullYear());
+  sel.innerHTML = yearsList().map(function(y){ return '<option value="'+y+'">'+y+"</option>"; }).join("");
+  sel.value = cur;
+  if(sel.value !== cur) sel.value = String(new Date().getFullYear());
+}
+function statusChip(s){
+  var cls = s==="Confirmado"||s==="Contrato fechado" ? "chip-ok"
+    : s==="Cancelado" ? "chip-bad"
+    : s==="Realizado" ? "chip-info"
+    : s==="Aprovado" ? "chip-gold" : "chip-warn";
+  return '<span class="chip '+cls+'">'+esc(s)+"</span>";
+}
+function dateBadge(iso){
+  if(!iso) return '<div class="date-badge"><div class="d">?</div><div class="m">sem data</div></div>';
+  var p = iso.split("-");
+  return '<div class="date-badge"><div class="d">'+parseInt(p[2],10)+'</div><div class="m">'+MONTHS[parseInt(p[1],10)-1]+" "+p[0].slice(2)+"</div></div>";
+}
+function eventCard(ev, showMoney){
+  var title = ev.contratante || ev.type || "Evento";
+  var meta = [fmtDate(ev.date) + (ev.time ? " às "+ev.time : ""), ev.local, ev.type,
+    ev.traje ? "Traje: "+ev.traje : ""].filter(Boolean).join(" · ");
+  var h = '<article class="item"><div class="item-top">'+dateBadge(ev.date)+
+    '<div class="item-main"><h3>'+esc(title)+'</h3><p class="meta">'+esc(meta)+"</p>"+statusChip(ev.status||"Confirmado")+"</div></div>";
+  var lineup = eventEntries(ev);
+  if(lineup.length){
+    h += '<p class="meta" style="margin-top:9px">👥 Equipe: '+lineup.map(function(en){
+      return esc(en.name)+(en.fee?" ("+money(en.fee)+")":"");
+    }).join(" · ")+"</p>";
+  }
+  if(showMoney){
+    h += '<div class="money-row"><span>Cachê <b>'+money(num(ev.cache))+"</b></span>"+
+      (num(ev.som)?"<span>Som <b>"+money(num(ev.som))+"</b></span>":"")+
+      (evDespesas(ev)+feesTotal(ev)?"<span>Despesas <b>"+money(evDespesas(ev)+feesTotal(ev))+"</b></span>":"")+
+      "<span>Saldo <b>"+money(evNet(ev))+"</b></span>"+
+      (num(ev.cache)-num(ev.sinal)>0 && ev.status!=="Realizado" ? "<span>Restante <b>"+money(num(ev.cache)-num(ev.sinal))+"</b></span>":"")+"</div>";
+    var exps = expenseEntries(ev);
+    if(exps.length){
+      h += '<p class="meta" style="margin-top:8px">🧾 Despesas: '+exps.map(function(en){
+        return esc(en.category)+(en.description?" ("+esc(en.description)+")":"")+" "+money(en.value);
+      }).join(" · ")+"</p>";
+    }
+  }
+  h += '<div class="item-actions">'+
+    '<button class="btn btn-soft btn-sm" type="button" data-ev-edit="'+ev.id+'">Editar</button>'+
+    '<button class="btn btn-soft btn-sm" type="button" data-ev-whats="'+ev.id+'">💬 WhatsApp</button>'+
+    '<button class="btn btn-soft btn-sm" type="button" data-ev-ics="'+ev.id+'">📆 Calendário</button>'+
+    '<button class="btn btn-danger btn-sm" type="button" data-ev-del="'+ev.id+'">Excluir</button></div></article>';
+  return h;
+}
+function emptyBox(icon, title, text, btnLabel, kind){
+  return '<div class="empty"><span class="big-ic">'+icon+"</span><strong>"+esc(title)+"</strong>"+esc(text)+
+    (btnLabel ? '<br><button class="btn btn-primary btn-sm" type="button" data-new="'+kind+'">'+esc(btnLabel)+"</button>" : "")+"</div>";
+}
+
+/* ---------- renders ---------- */
+function renderBrand(){
+  var p = state.profile;
+  $("brandSub").textContent = p.name ? (p.name + (p.city ? " · "+p.city : "")) : "Agenda, cachê e contrato da sua banda";
+  var img = $("brandPhoto");
+  if(p.photo){ img.src = p.photo; img.style.display = "block"; } else img.style.display = "none";
+}
+function renderHome(){
+  var year = new Date().getFullYear(), today = todayISO();
+  var yearEvents = state.events.filter(function(e){
+    return e.date && parseInt(e.date.slice(0,4),10)===year && (e.status==="Confirmado"||e.status==="Realizado");
+  });
+  var saldo = yearEvents.reduce(function(a,e){return a+evNet(e);},0);
+  $("heroLabel").textContent = "Saldo de " + year;
+  $("heroSaldo").textContent = money(saldo);
+  var upcoming = sortedEvents(state.events.filter(function(e){
+    return e.date >= today && e.status!=="Cancelado" && e.status!=="Realizado";
+  }));
+  $("heroSub").textContent = upcoming.length
+    ? "Próximo show: " + fmtDate(upcoming[0].date) + (upcoming[0].local ? " · "+upcoming[0].local : "")
+    : "Cadastre seu primeiro evento para começar.";
+  if(upcoming.length){
+    $("statNext").textContent = fmtDate(upcoming[0].date).slice(0,5);
+    $("statNextHint").textContent = (upcoming[0].contratante||upcoming[0].type||"Evento") +
+      (upcoming[0].time ? " às "+upcoming[0].time : "");
+  } else { $("statNext").textContent = "—"; $("statNextHint").textContent = "Nenhum evento futuro"; }
+  $("statReceber").textContent = money(upcoming.reduce(function(a,e){
+    return a + Math.max(0, num(e.cache)-num(e.sinal)); },0));
+  $("statEventos").textContent = yearEvents.length;
+  $("statOrcamentos").textContent = state.quotes.filter(function(q){ return q.status==="Orçamento"; }).length;
+  $("homeUpcoming").innerHTML = upcoming.length
+    ? upcoming.slice(0,3).map(function(e){ return eventCard(e,false); }).join("")
+    : emptyBox("🎤","Nenhum show por aqui ainda","Toque em Novo evento e monte sua agenda.","Novo evento","event");
+}
+function renderAgenda(){
+  fillYears($("agendaYear"), true);
+  var y = $("agendaYear").value, st = $("agendaStatus").value;
+  var list = sortedEvents(state.events.filter(function(e){
+    return (!e.date || e.date.slice(0,4)===y) && (!st || e.status===st);
+  }));
+  $("agendaList").innerHTML = list.length
+    ? list.map(function(e){ return eventCard(e,true); }).join("")
+    : emptyBox("📅","Agenda vazia em "+y,"Cadastre um evento com data, local, tipo de festa e traje.","Novo evento","event");
+}
+function renderFinance(){
+  fillYears($("finYear"), true);
+  var y = $("finYear").value;
+  var list = sortedEvents(state.events.filter(function(e){
+    return e.date && e.date.slice(0,4)===y && (e.status==="Confirmado"||e.status==="Realizado");
+  }));
+  var bruto=0,som=0,desp=0,fees=0;
+  list.forEach(function(e){ bruto+=num(e.cache); som+=num(e.som); desp+=evDespesas(e); fees+=feesTotal(e); });
+  $("finBruto").textContent = money(bruto);
+  $("finBrutoHint").textContent = list.length + (list.length===1?" evento":" eventos") + " em " + y;
+  $("finSom").textContent = money(som);
+  $("finDespesas").textContent = money(desp+fees);
+  $("finDespesasHint").textContent = "Despesas "+money(desp)+" · equipe "+money(fees);
+  $("finBanda").textContent = money(bruto-som-desp-fees);
+  $("finListTitle").textContent = "Eventos de " + y;
+  $("finList").innerHTML = list.length
+    ? list.map(function(e){ return eventCard(e,true); }).join("")
+    : emptyBox("💰","Nada lançado em "+y,"Eventos confirmados ou realizados aparecem aqui com os valores.","Novo evento","event");
+}
+function renderQuotes(){
+  var f = $("quoteFilter").value, q = $("quoteSearch").value.trim().toLowerCase();
+  var list = sortedEvents(state.quotes.filter(function(it){
+    return (!f || it.status===f) && (!q || (it.contratante||"").toLowerCase().indexOf(q)>=0);
+  }));
+  $("quoteList").innerHTML = list.length ? list.map(function(it){
+    var restante = num(it.cache)-num(it.sinal);
+    var meta = [it.date?fmtDate(it.date):"data a definir", it.local, it.type, it.phone].filter(Boolean).join(" · ");
+    return '<article class="item"><div class="item-top">'+dateBadge(it.date)+
+      '<div class="item-main"><h3>'+esc(it.contratante||"Contratante")+'</h3><p class="meta">'+esc(meta)+"</p>"+
+      statusChip(it.status||"Orçamento")+"</div></div>"+
+      '<div class="money-row"><span>Cachê <b>'+money(num(it.cache))+"</b></span>"+
+      "<span>Sinal <b>"+money(num(it.sinal))+"</b></span><span>Restante <b>"+money(restante)+"</b></span>"+
+      (num(it.som)?"<span>Som <b>"+money(num(it.som))+"</b></span>":"")+"</div>"+
+      (it.notes?'<p class="meta" style="margin-top:8px">'+esc(it.notes)+"</p>":"")+
+      '<div class="item-actions">'+
+      '<button class="btn btn-soft btn-sm" type="button" data-q-edit="'+it.id+'">Editar</button>'+
+      '<button class="btn btn-soft btn-sm" type="button" data-q-whats="'+it.id+'">💬 WhatsApp</button>'+
+      '<button class="btn btn-soft btn-sm" type="button" data-q-event="'+it.id+'">📅 Virar evento</button>'+
+      '<button class="btn btn-soft btn-sm" type="button" data-q-contract="'+it.id+'">📝 Contrato</button>'+
+      '<button class="btn btn-danger btn-sm" type="button" data-q-del="'+it.id+'">Excluir</button></div></article>';
+  }).join("") : emptyBox("💬","Nenhum orçamento","Registre quem pediu preço e acompanhe pela etiqueta: orçamento, aprovado, contrato fechado.","Novo orçamento","quote");
+}
+function renderMusicians(){
+  var all = sortPeople(state.musicians);
+  var filterEl = $("musicianCategoryFilter");
+  var filter = filterEl ? filterEl.value : "";
+  var list = filter ? all.filter(function(m){ return personCategory(m)===filter; }) : all;
+  $("musicianList").innerHTML = list.length ? list.map(function(m){
+    var played = state.events.filter(function(e){
+      return e.status!=="Cancelado" && eventEntries(e).some(function(en){ return en.musicianId===m.id; });
+    });
+    var total = played.reduce(function(a,e){
+      return a + eventEntries(e).filter(function(en){return en.musicianId===m.id;})
+        .reduce(function(x,en){return x+en.fee;},0);
+    },0);
+    return '<article class="item"><div class="item-top"><div class="date-badge"><div class="d">'+personIcon(m)+'</div></div>'+
+      '<div class="item-main"><h3>'+esc(m.name)+'</h3><p class="meta">'+
+      esc([m.instrument, m.phone].filter(Boolean).join(" · "))+"</p>"+
+      '<span class="chip '+(personCategory(m)==="Staff/Roadie"?"chip-gold":personKind(m)==="Freelance"?"chip-gold":"chip-info")+'">'+
+      esc(personLabel(m))+"</span>"+
+      (played.length?'<div class="money-row"><span>'+played.length+(played.length===1?" festa marcada":" festas marcadas")+
+        ' · cachês <b>'+money(total)+"</b></span></div>":"")+
+      '</div></div><div class="item-actions">'+
+      '<button class="btn btn-soft btn-sm" type="button" data-m-edit="'+m.id+'">Editar</button>'+
+      '<button class="btn btn-danger btn-sm" type="button" data-m-del="'+m.id+'">Excluir</button></div></article>';
+  }).join("") : (all.length
+    ? emptyBox("👥","Ninguém nesta categoria","Toque em + Pessoa e escolha a categoria "+filter+" no cadastro.","Nova pessoa","musician")
+    : emptyBox("👥","Nenhuma pessoa cadastrada","Cadastre músicos (fixos ou freelance) e staff/roadie com nome, instrumento ou função e telefone. Depois, em cada festa, marque quem trabalhou e o cachê combinado.","Nova pessoa","musician"));
+  var home = $("homeMusicians");
+  if(home){
+    home.innerHTML = all.length
+      ? '<div class="menu-list" style="margin-bottom:12px">' + all.slice(0,6).map(function(m){
+          return '<button class="menu-item" type="button" data-m-edit="'+esc(m.id)+'">' +
+            '<span class="ic">'+personIcon(m)+'</span><span><b>'+esc(m.name)+'</b><small>'+
+            esc([m.instrument, m.phone, personLabel(m)].filter(Boolean).join(" · "))+
+            '</small></span><span class="chev">›</span></button>';
+        }).join("") + "</div>" +
+        (all.length > 6
+          ? '<p class="hint-text" style="margin-bottom:12px">E mais '+(all.length-6)+
+            (all.length-6===1 ? " pessoa" : " pessoas")+' na lista completa.</p>' : "")
+      : emptyBox("👥","Nenhuma pessoa cadastrada",
+          "Cadastre músicos (fixos ou freelance) e staff/roadie com nome, instrumento ou função e telefone. Depois, em cada festa, marque quem trabalhou e o cachê combinado.",
+          "Nova pessoa","musician") + '<div style="height:12px"></div>';
+  }
+}
+function repRows(rows, emptyText){
+  if(!rows.length) return '<p class="hint-text" style="padding:10px 0">'+esc(emptyText)+"</p>";
+  return rows.map(function(r){
+    return '<div class="rep-row"><div class="who">'+esc(r.name)+
+      (r.sub? "<small>"+esc(r.sub)+"</small>":"")+
+      (r.detail? r.detail.map(function(d){return "<small>"+esc(d)+"</small>";}).join(""):"")+
+      '</div><div class="amt">'+money(r.value)+
+      (r.subAmt? "<small>"+esc(r.subAmt)+"</small>":"")+"</div></div>";
+  }).join("");
+}
+function renderReports(){
+  fillYears($("repYear"), true);
+  var y = $("repYear").value, st = $("repStatus").value;
+  var list = state.events.filter(function(e){
+    if(!e.date || e.date.slice(0,4)!==y) return false;
+    return st ? e.status===st : (e.status==="Confirmado"||e.status==="Realizado");
+  });
+  var byMonth = {}, byClient = {}, byMusician = {}, byExpense = {};
+  list.forEach(function(e){
+    var m = parseInt(e.date.slice(5,7),10)-1;
+    byMonth[m] = byMonth[m] || {count:0, bruto:0, net:0};
+    byMonth[m].count++; byMonth[m].bruto += num(e.cache); byMonth[m].net += evNet(e);
+    var c = e.contratante || "(sem contratante)";
+    byClient[c] = byClient[c] || {count:0, bruto:0, net:0};
+    byClient[c].count++; byClient[c].bruto += num(e.cache); byClient[c].net += evNet(e);
+    expenseEntries(e).forEach(function(en){
+      byExpense[en.category] = byExpense[en.category] || {count:0,total:0};
+      byExpense[en.category].count++; byExpense[en.category].total += en.value;
+    });
+    if(num(e.despesas)){
+      var legacy = "Outras / sem detalhe";
+      byExpense[legacy] = byExpense[legacy] || {count:0,total:0};
+      byExpense[legacy].count++; byExpense[legacy].total += num(e.despesas);
+    }
+    eventEntries(e).forEach(function(en){
+      var key = en.musicianId || ("nome:"+en.name.trim().toLowerCase());
+      byMusician[key] = byMusician[key] || {name:en.name, instrument:en.instrument,
+        category:en.category, kind:en.kind, count:0, total:0, detail:[]};
+      byMusician[key].name = en.name;
+      byMusician[key].instrument = en.instrument;
+      byMusician[key].category = en.category;
+      byMusician[key].kind = en.kind;
+      byMusician[key].count++; byMusician[key].total += en.fee;
+      byMusician[key].detail.push(fmtDate(e.date)+" · "+(e.contratante||e.type||"Evento")+" — "+money(en.fee));
+    });
+  });
+  $("repMonth").innerHTML = repRows(Object.keys(byMonth).sort(function(a,b){return a-b;}).map(function(m){
+    var r = byMonth[m];
+    return {name:MONTHS_FULL[m], sub:r.count+(r.count===1?" evento":" eventos")+" · bruto "+money(r.bruto),
+      value:r.net, subAmt:"saldo"};
+  }), "Nenhum evento neste ano com esse filtro.");
+  $("repMusician").innerHTML = repRows(Object.keys(byMusician)
+    .sort(function(a,b){return byMusician[b].total-byMusician[a].total;}).map(function(key){
+      var r = byMusician[key];
+      return {name:r.name,
+        sub:[personLabel(r), r.instrument,
+          r.count+(r.count===1?" festa trabalhada":" festas trabalhadas")].filter(Boolean).join(" · "),
+        detail:r.detail, value:r.total, subAmt:"em cachês"};
+    }), "Marque quem trabalhou em cada festa — músicos e staff/roadie — e informe o cachê para ver este relatório.");
+  $("repExpense").innerHTML = repRows(Object.keys(byExpense)
+    .sort(function(a,b){return byExpense[b].total-byExpense[a].total;}).map(function(cat){
+      var r = byExpense[cat];
+      return {name:cat, sub:r.count+(r.count===1?" lançamento":" lançamentos"),
+        value:r.total, subAmt:"em despesas"};
+    }), "Lance despesas detalhadas em cada festa — gasolina, lanche, cordas, peles, som, transporte, hospedagem ou outra categoria — para ver este relatório.");
+  $("repClient").innerHTML = repRows(Object.keys(byClient)
+    .sort(function(a,b){return byClient[b].bruto-byClient[a].bruto;}).map(function(name){
+      var r = byClient[name];
+      return {name:name, sub:r.count+(r.count===1?" evento":" eventos")+" · saldo "+money(r.net),
+        value:r.bruto, subAmt:"bruto"};
+    }), "Nenhum contratante neste ano com esse filtro.");
+}
+function renderAll(){
+  renderBrand(); renderHome(); renderAgenda(); renderFinance();
+  renderQuotes(); renderMusicians(); renderReports();
+  updateContract(); updateReceipt(); renderSavedContracts();
+}
+["agendaYear","agendaStatus","finYear","quoteFilter","repYear","repStatus","musicianCategoryFilter"].forEach(function(id){
+  $(id).addEventListener("change", renderAll);
+});
+$("quoteSearch").addEventListener("input", renderQuotes);
+
+/* ---------- forms (modal) ---------- */
+var FORMS = {
+  event:{title:"Evento", fields:[
+    {k:"contratante",label:"Contratante / nome da festa",type:"text",full:true},
+    {k:"date",label:"Data",type:"date"},{k:"time",label:"Hora de início",type:"time"},
+    {k:"local",label:"Local",type:"text",full:true},
+    {k:"type",label:"Tipo de festa",type:"select",options:["Aniversário","Casamento","Particular","Privativa","Corporativo","Outros"]},
+    {k:"traje",label:"Traje dos músicos",type:"text",list:"trajeList",hint:"Sugerimos pelo tipo de festa; pode editar."},
+    {k:"status",label:"Status",type:"select",options:["Confirmado","Orçamento","Realizado","Cancelado"]},
+    {k:"cache",label:"Cachê total (R$)",type:"number"},
+    {k:"sinal",label:"Sinal recebido (R$)",type:"number"},
+    {k:"som",label:"Som (R$)",type:"number"},
+    {k:"despesas",label:"Outras despesas sem detalhe (R$)",type:"number"},
+    {k:"expenseEntries",label:"Despesas detalhadas",type:"expenses",full:true,
+      hint:"Escolha a categoria ou escreva outra: gasolina, lanche, cordas, peles, som, transporte, hospedagem… Soma com o campo acima no financeiro. Não repita aqui o som já lançado no campo Som."},
+    {k:"musicianEntries",label:"Quem trabalhou nesta festa?",type:"musicians",full:true,
+      hint:"Toque em “Marcar” em quem trabalhou — músicos e staff/roadie — e informe o cachê combinado de cada um nesta festa."},
+    {k:"notes",label:"Observações",type:"textarea",full:true}
+  ]},
+  quote:{title:"Orçamento", fields:[
+    {k:"contratante",label:"Contratante",type:"text",full:true,required:true},
+    {k:"phone",label:"Telefone / WhatsApp",type:"tel"},
+    {k:"status",label:"Etiqueta",type:"select",options:["Orçamento","Aprovado","Contrato fechado","Confirmado"]},
+    {k:"date",label:"Data da festa",type:"date"},{k:"time",label:"Hora",type:"time"},
+    {k:"local",label:"Local",type:"text",full:true},
+    {k:"type",label:"Tipo de festa",type:"select",options:["Aniversário","Casamento","Particular","Privativa","Corporativo","Outros"]},
+    {k:"traje",label:"Traje dos músicos",type:"text",list:"trajeList"},
+    {k:"cache",label:"Cachê (R$)",type:"number"},
+    {k:"sinal",label:"Sinal (R$)",type:"number"},
+    {k:"som",label:"Som (R$)",type:"number"},
+    {k:"despesas",label:"Outras despesas sem detalhe (R$)",type:"number"},
+    {k:"expenseEntries",label:"Despesas previstas detalhadas",type:"expenses",full:true,
+      hint:"Escolha a categoria ou escreva outra: gasolina, lanche, cordas, peles, som, transporte, hospedagem… Ao virar evento, as despesas vão junto."},
+    {k:"musicianEntries",label:"Equipe prevista",type:"musicians",full:true,
+      hint:"Marque quem vai trabalhar — músicos e staff/roadie — e o cachê combinado de cada um."},
+    {k:"notes",label:"Observações",type:"textarea",full:true}
+  ]},
+  musician:{title:"integrante da equipe", fields:[
+    {k:"category",label:"Categoria",type:"select",options:["Músico","Staff/Roadie"],full:true,
+      hint:"Staff/Roadie é quem monta e desmonta, opera som/luz, carrega equipamento e apoia a banda."},
+    {k:"name",label:"Nome",type:"text",full:true,required:true},
+    {k:"instrument",label:"Instrumento / função",type:"text"},
+    {k:"kind",label:"Vínculo",type:"select",options:["Fixo","Freelance"]},
+    {k:"phone",label:"Telefone / WhatsApp",type:"tel",full:true,
+      hint:"O cachê não fica no cadastro: ele é informado em cada festa que a pessoa trabalhar."}
+  ]}
+};
+var COLLECTIONS = {event:"events", quote:"quotes", musician:"musicians"};
+function expenseRowHTML(en){
+  en = en || {};
+  return '<div class="exp-row">'+
+    '<input type="text" class="exp-cat" list="despesaCategoriaList" placeholder="Categoria"'+
+    ' aria-label="Categoria da despesa (escolha ou escreva outra)" value="'+esc(en.category||"")+'">'+
+    '<input type="number" class="exp-val" min="0" step="0.01" inputmode="decimal" placeholder="R$"'+
+    ' aria-label="Valor da despesa em reais" value="'+(en.value===""||en.value==null?"":esc(en.value))+'">'+
+    '<button class="exp-remove" type="button" aria-label="Remover esta despesa">✕</button>'+
+    '<input type="text" class="exp-desc" placeholder="Descrição (opcional)"'+
+    ' aria-label="Descrição da despesa" value="'+esc(en.description||"")+'"></div>';
+}
+var editing = null;
+function openForm(kind, item){
+  editing = {kind:kind, id:item ? item.id : null};
+  var cfg = FORMS[kind];
+  $("sheetTitle").textContent = (item ? "Editar " : "Novo ") + cfg.title.toLowerCase();
+  var html = '<div class="form-grid">';
+  cfg.fields.forEach(function(f){
+    var val = item && item[f.k] != null ? item[f.k] : "";
+    if(!item && f.k==="date") val = todayISO();
+    if(!item && f.k==="traje") val = TRAJE_SUGGEST["Aniversário"];
+    if(f.type==="expenses"){
+      var exps = item ? expenseEntries(item) : [];
+      if(!exps.length) exps = [{category:"",description:"",value:""}];
+      html += '<div class="field full"><span style="display:block;font-size:13.5px;font-weight:700;margin-bottom:6px">'+
+        esc(f.label)+'</span><div class="exp-list">'+
+        exps.map(function(en){ return expenseRowHTML(en); }).join("")+"</div>"+
+        '<button class="btn btn-soft btn-sm exp-add" type="button">+ Adicionar despesa</button>';
+      if(f.hint) html += '<span class="hint-text" style="display:block;margin-top:6px">'+esc(f.hint)+"</span>";
+      html += "</div>";
+      return;
+    }
+    if(f.type==="musicians"){
+      var selected = item ? eventEntries(item) : [];
+      var rows = sortPeople(state.musicians).map(function(m){
+        var en = selected.find(function(x){ return x.musicianId===m.id; });
+        return {musicianId:m.id, name:m.name, category:personCategory(m),
+          instrument:m.instrument||"", kind:personKind(m), on:!!en, fee:en?en.fee:""};
+      });
+      selected.forEach(function(en){
+        if(!rows.some(function(r){ return r.musicianId && r.musicianId===en.musicianId; }))
+          rows.push({musicianId:en.musicianId||"", name:en.name, category:personCategory(en),
+            instrument:en.instrument||"", kind:personKind(en), on:true, fee:en.fee});
+      });
+      html += '<div class="field full"><span style="display:block;font-size:13.5px;font-weight:700;margin-bottom:6px">'+
+        esc(f.label)+"</span>";
+      if(rows.length){
+        html += '<div class="mp-list">'+rows.map(function(r){
+          return '<div class="mp-row'+(r.on?" on":"")+'" data-mid="'+esc(r.musicianId)+
+            '" data-name="'+esc(r.name)+'" data-instrument="'+esc(r.instrument)+
+            '" data-kind="'+esc(r.kind)+'" data-category="'+esc(r.category)+'">'+
+            '<div class="mp-info"><b>'+personIcon(r)+" "+esc(r.name)+"</b><small>"+
+            esc([r.instrument,personLabel(r)].filter(Boolean).join(" · "))+"</small></div>"+
+            '<button class="mp-toggle" type="button" aria-pressed="'+(r.on?"true":"false")+
+            '" aria-label="Marcar '+esc(r.name)+' nesta festa">'+(r.on?"✓ Marcado":"Marcar")+"</button>"+
+            '<div class="mp-fee"><input type="number" class="mp-fee-input" min="0" step="0.01" inputmode="decimal"'+
+            ' placeholder="Cachê R$" aria-label="Cachê de '+esc(r.name)+' nesta festa, em reais" value="'+
+            (r.fee===""?"":esc(r.fee))+'"'+(r.on?"":" disabled")+"></div></div>";
+        }).join("")+"</div>";
+      } else {
+        html += '<p class="hint-text">Nenhuma pessoa cadastrada ainda. Cadastre em <b>Músicos e equipe</b>, na tela inicial, '+
+          "(músico fixo/freelance ou staff/roadie, com nome, instrumento ou função e telefone) e depois edite esta festa para marcar quem trabalhou.</p>";
+      }
+      if(f.hint) html += '<span class="hint-text" style="display:block;margin-top:6px">'+esc(f.hint)+"</span>";
+      html += "</div>";
+      return;
+    }
+    html += '<label class="field'+(f.full?" full":"")+'"><span>'+esc(f.label)+"</span>";
+    if(f.type==="select"){
+      html += '<select name="'+f.k+'" aria-label="'+esc(f.label)+'">'+f.options.map(function(o){
+        return '<option'+(o===val?" selected":"")+">"+esc(o)+"</option>"; }).join("")+"</select>";
+    } else if(f.type==="textarea"){
+      html += '<textarea name="'+f.k+'" aria-label="'+esc(f.label)+'">'+esc(val)+"</textarea>";
+    } else {
+      html += '<input type="'+f.type+'" name="'+f.k+'" aria-label="'+esc(f.label)+'" value="'+esc(val)+'"'+
+        (f.type==="number"?' min="0" step="0.01" inputmode="decimal"':"")+
+        (f.list?' list="'+f.list+'"':"")+(f.required?" required":"")+">";
+    }
+    if(f.hint) html += '<span class="hint-text" style="font-weight:400;margin-top:5px">'+esc(f.hint)+"</span>";
+    html += "</label>";
+  });
+  html += '</div><button class="btn btn-primary btn-block" type="submit">Salvar</button>';
+  $("sheetForm").innerHTML = html;
+  $("overlay").classList.add("open");
+  if(kind==="musician"){
+    var catSel = $("sheetForm").querySelector('[name="category"]');
+    var roleInp = $("sheetForm").querySelector('[name="instrument"]');
+    var roleLabel = roleInp && roleInp.closest("label") ?
+      roleInp.closest("label").querySelector("span") : null;
+    var syncRoleLabel = function(){
+      if(!roleLabel) return;
+      roleLabel.textContent = catSel && catSel.value==="Staff/Roadie"
+        ? "Função (ex.: roadie, técnico de som, motorista)" : "Instrumento";
+    };
+    if(catSel) catSel.addEventListener("change", syncRoleLabel);
+    syncRoleLabel();
+  }
+  var typeSel = $("sheetForm").querySelector('[name="type"]');
+  var trajeInp = $("sheetForm").querySelector('[name="traje"]');
+  if(typeSel && trajeInp){
+    typeSel.addEventListener("change", function(){
+      var known = Object.keys(TRAJE_SUGGEST).map(function(k){return TRAJE_SUGGEST[k];});
+      if(!trajeInp.value || known.indexOf(trajeInp.value)>=0)
+        trajeInp.value = TRAJE_SUGGEST[typeSel.value] || "";
+    });
+  }
+}
+$("sheetForm").addEventListener("click", function(e){
+  var addBtn = e.target.closest(".exp-add");
+  if(addBtn){
+    var list = addBtn.parentElement.querySelector(".exp-list");
+    if(list){
+      list.insertAdjacentHTML("beforeend", expenseRowHTML(null));
+      var rows = list.querySelectorAll(".exp-row");
+      var cat = rows[rows.length-1].querySelector(".exp-cat");
+      if(cat) cat.focus();
+    }
+    return;
+  }
+  var remBtn = e.target.closest(".exp-remove");
+  if(remBtn){
+    var rowEl = remBtn.closest(".exp-row");
+    if(rowEl) rowEl.remove();
+    return;
+  }
+  var btn = e.target.closest(".mp-toggle");
+  if(!btn) return;
+  var row = btn.closest(".mp-row");
+  var on = !row.classList.contains("on");
+  row.classList.toggle("on", on);
+  btn.setAttribute("aria-pressed", on ? "true" : "false");
+  btn.textContent = on ? "✓ Marcado" : "Marcar";
+  var fee = row.querySelector(".mp-fee-input");
+  if(fee){ fee.disabled = !on; if(on) fee.focus(); }
+});
+function closeForm(){ $("overlay").classList.remove("open"); editing = null; }
+$("sheetClose").addEventListener("click", closeForm);
+$("overlay").addEventListener("click", function(e){ if(e.target===this) closeForm(); });
+$("sheetForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  if(!editing) return;
+  var data = {};
+  FORMS[editing.kind].fields.forEach(function(f){
+    if(f.type==="expenses"){
+      var exps = [];
+      e.target.querySelectorAll(".exp-row").forEach(function(row){
+        var cat = row.querySelector(".exp-cat").value.trim();
+        var desc = row.querySelector(".exp-desc").value.trim();
+        var val = row.querySelector(".exp-val").value.trim();
+        if(cat || desc || val)
+          exps.push({category:cat || "Outros", description:desc, value:val});
+      });
+      data.expenseEntries = exps;
+      return;
+    }
+    if(f.type==="musicians"){
+      var entries = [];
+      e.target.querySelectorAll(".mp-row.on").forEach(function(row){
+        var feeEl = row.querySelector(".mp-fee-input");
+        entries.push({musicianId:row.getAttribute("data-mid")||"",
+          name:row.getAttribute("data-name")||"",
+          category:row.getAttribute("data-category")||"Músico",
+          instrument:row.getAttribute("data-instrument")||"",
+          kind:row.getAttribute("data-kind")||"Fixo",
+          fee:feeEl ? feeEl.value.trim() : ""});
+      });
+      data.musicianEntries = entries;
+      data.musicianFees = entries.map(function(en){
+        return en.name+": "+(en.fee||"0"); }).join("\n");
+      return;
+    }
+    var el = e.target.querySelector('[name="'+f.k+'"]');
+    data[f.k] = el ? el.value.trim() : "";
+  });
+  var coll = state[COLLECTIONS[editing.kind]];
+  if(editing.id){
+    var idx = coll.findIndex(function(it){ return it.id===editing.id; });
+    if(idx>=0){ coll[idx] = Object.assign({}, coll[idx], data);
+      if(editing.kind==="musician") delete coll[idx].fee; }
+  } else {
+    data.id = uid(); coll.push(data);
+  }
+  save(); closeForm(); renderAll(); toast("Salvo neste navegador ✓");
+});
+function confirmAction(text, fn, opts){
+  opts = opts || {};
+  editing = null;
+  $("sheetTitle").textContent = opts.title || "Tem certeza?";
+  $("sheetForm").innerHTML = '<p class="hint-text" style="margin-bottom:16px">'+
+    esc(text).replace(/\n/g,"<br>")+"</p>"+
+    '<button class="btn '+(opts.yesClass||"btn-danger")+' btn-block" type="button" id="confirmYes">'+
+    esc(opts.yesLabel || "Sim, excluir")+'</button>'+
+    '<button class="btn btn-soft btn-block" type="button" id="confirmNo" style="margin-top:10px">Cancelar</button>';
+  $("overlay").classList.add("open");
+  $("confirmYes").addEventListener("click", function(){ closeForm(); fn(); });
+  $("confirmNo").addEventListener("click", closeForm);
+}
+function confirmDelete(text, fn){ confirmAction(text, fn); }
+function findById(coll, id){ return state[coll].find(function(it){ return it.id===id; }); }
+function removeById(coll, id){
+  state[coll] = state[coll].filter(function(it){ return it.id!==id; });
+  save(); renderAll(); toast("Excluído.");
+}
+
+/* ---------- sharing ---------- */
+var WEEKDAYS = ["Domingo","Segunda-feira","Terça-feira","Quarta-feira","Quinta-feira","Sexta-feira","Sábado"];
+function weekdayName(iso){
+  if(!iso) return "";
+  var p = iso.split("-");
+  return WEEKDAYS[new Date(parseInt(p[0],10), parseInt(p[1],10)-1, parseInt(p[2],10)).getDay()];
+}
+/* Texto para os músicos: só data, hora, local, tipo, traje e status.
+   Nunca leva cachê, valores, telefone/nome do contratante nem observações. */
+function eventShareText(ev){
+  var lines = ["📅 *"+(weekdayName(ev.date) ? weekdayName(ev.date)+", " : "")+fmtDate(ev.date)+
+    (ev.time ? " às "+ev.time : "")+"*"];
+  if(ev.local) lines.push("📍 Local: "+ev.local);
+  if(ev.type) lines.push("🎉 Tipo: "+ev.type);
+  if(ev.traje) lines.push("👔 Traje: "+ev.traje);
+  lines.push("✅ Status: "+(ev.status || "Confirmado"));
+  return lines.join("\n");
+}
+function isoPlusDays(iso, days){
+  var p = iso.split("-");
+  var d = new Date(parseInt(p[0],10), parseInt(p[1],10)-1, parseInt(p[2],10)+days);
+  return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+}
+/* Nome do grupo para tudo que é compartilhado (imagem/texto da agenda,
+   recibo): primeiro o perfil; se estiver vazio, o contratado do contrato.
+   Assim a agenda nunca sai sem o nome do grupo nem com "Palco na Mão"
+   no lugar dele. */
+function groupName(){
+  var pf = $("pfName") ? $("pfName").value.trim() : "";
+  var ct = $("ctContratado") ? $("ctContratado").value.trim() : "";
+  return pf || (state.profile.name||"").trim() || ct ||
+    ((state.contract && state.contract.ctContratado) || "").trim();
+}
+function slugText(s){
+  return String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"")
+    .toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,40);
+}
+function shareAgendaPeriod(days, label){
+  var start = todayISO(), end = isoPlusDays(start, days-1);
+  var list = sortedEvents(state.events.filter(function(e){
+    return e.date && e.date>=start && e.date<=end &&
+      e.status!=="Cancelado" && e.status!=="Realizado";
+  }));
+  if(!list.length){
+    toast("Nenhum evento nos próximos "+days+" dias para disparar.");
+    return;
+  }
+  var text = "🎤 *Agenda "+label+(groupName() ? " — "+groupName() : "")+"*\n"+
+    fmtDate(start)+" a "+fmtDate(end)+"\n\n"+
+    list.map(eventShareText).join("\n\n");
+  openWhats(text);
+}
+/* ---------- imagem da agenda (PNG) ----------
+   Só shows confirmados, com data, hora, local, tipo de festa, traje e status.
+   Nunca leva valores, cachês, despesas, observações nem nome/telefone do contratante.
+   A foto do perfil entra grande, como capa; sem foto, entra a logo do Palco na Mão. */
+var agendaImage = null;
+function rrPath(ctx,x,y,w,h,r){
+  r = Math.min(r, w/2, h/2);
+  ctx.beginPath();
+  ctx.moveTo(x+r,y);
+  ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r);
+  ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r);
+  ctx.closePath();
+}
+function wrapLines(ctx, text, maxW){
+  var words = String(text||"").split(/\s+/).filter(Boolean), lines = [], cur = "";
+  words.forEach(function(w){
+    var test = cur ? cur+" "+w : w;
+    if(ctx.measureText(test).width > maxW && cur){ lines.push(cur); cur = w; }
+    else cur = test;
+  });
+  if(cur) lines.push(cur);
+  return lines.length ? lines : [""];
+}
+function fitLines(ctx, text, maxW, maxLines){
+  var lines = wrapLines(ctx, text, maxW);
+  if(lines.length <= maxLines) return lines;
+  lines = lines.slice(0, maxLines);
+  var last = lines[maxLines-1];
+  while(last.length > 1 && ctx.measureText(last+"…").width > maxW)
+    last = last.slice(0, -1).replace(/\s+\S*$/, "");
+  lines[maxLines-1] = last+"…";
+  return lines;
+}
+var IMG_FONT = '-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif';
+function drawAppLogo(ctx, cx, cy, size){
+  var s = size/48;
+  ctx.save();
+  ctx.translate(cx-size/2, cy-size/2); ctx.scale(s,s);
+  ctx.shadowColor = "rgba(0,0,0,.35)"; ctx.shadowBlur = 3; ctx.shadowOffsetY = 1.5;
+  rrPath(ctx,6,9,36,33,6); ctx.fillStyle = "#f4c95d"; ctx.fill();
+  ctx.shadowColor = "transparent";
+  ctx.save(); rrPath(ctx,6,9,36,33,6); ctx.clip();
+  ctx.fillStyle = "#d9a441"; ctx.fillRect(6,9,36,10);
+  ctx.restore();
+  ctx.fillStyle = "#ffe1a1";
+  rrPath(ctx,13,5,4,9,2); ctx.fill();
+  rrPath(ctx,31,5,4,9,2); ctx.fill();
+  rrPath(ctx,21,22,7,11,3.5); ctx.fillStyle = "#d81b8c"; ctx.fill();
+  ctx.strokeStyle = "#8c1166"; ctx.lineWidth = 2.6; ctx.lineCap = "round";
+  ctx.beginPath(); ctx.arc(24.5,29,7,0,Math.PI); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(24.5,36); ctx.lineTo(24.5,40);
+  ctx.moveTo(20,40); ctx.lineTo(29,40); ctx.stroke();
+  ctx.restore();
+}
+function confirmedInPeriod(days){
+  var start = todayISO(), end = isoPlusDays(start, days-1);
+  var list = sortedEvents(state.events.filter(function(e){
+    return e.date && e.date>=start && e.date<=end &&
+      (e.status==="Confirmado" || e.status==="Contrato fechado");
+  }));
+  return {start:start, end:end, list:list};
+}
+function fitNameLines(ctx, text, maxW, baseSize){
+  /* diminui a fonte até o nome inteiro caber em até 2 linhas,
+     sem cortar com reticências */
+  for(var size = baseSize; size >= 38; size -= 4){
+    ctx.font = "800 "+size+"px "+IMG_FONT;
+    var lines = wrapLines(ctx, text, maxW);
+    if(lines.length <= 2) return {size:size, lines:lines};
+  }
+  ctx.font = "800 38px "+IMG_FONT;
+  return {size:38, lines:fitLines(ctx, text, maxW, 2)};
+}
+function drawAgendaCanvas(days, label, period, photoImg){
+  var W = 1080, PAD = 64, CW = W - PAD*2;
+  var bandName = groupName() || "Palco na Mão";
+  var periodText = fmtDate(period.start)+" a "+fmtDate(period.end);
+  var countText = period.list.length === 0 ? "Nenhum show fechado"
+    : period.list.length + (period.list.length===1 ? " show fechado" : " shows fechados");
+  var headerH = photoImg ? 540 : 660;
+
+  /* mede os cards antes de criar o canvas final */
+  var measure = document.createElement("canvas").getContext("2d");
+  var cards = period.list.map(function(ev){
+    var badgeW = 150, gap = 30, cardPad = 30;
+    var textW = CW - cardPad*2 - badgeW - gap;
+    measure.font = "700 30px "+IMG_FONT;
+    var pillW = measure.measureText("✓ Confirmado").width + 44;
+    measure.font = "800 43px "+IMG_FONT;
+    var title = (weekdayName(ev.date) ? weekdayName(ev.date)+", " : "") + fmtDate(ev.date) +
+      (ev.time ? " às "+ev.time : " · horário a combinar");
+    var titleLines = wrapLines(measure, title, textW - pillW - 18);
+    var details = [];
+    if(ev.local) details.push("Local: "+ev.local);
+    if(ev.type) details.push("Tipo: "+ev.type);
+    details.push("Traje: "+(ev.traje || "a combinar"));
+    measure.font = "400 36px "+IMG_FONT;
+    var detailLines = [];
+    details.forEach(function(d){
+      wrapLines(measure, d, textW).forEach(function(l){ detailLines.push(l); });
+    });
+    var textH = titleLines.length*52 + 10 + detailLines.length*47;
+    var h = Math.max(168, textH) + cardPad*2;
+    return {ev:ev, titleLines:titleLines, detailLines:detailLines, pillW:pillW, h:h};
+  });
+  var emptyH = 240;
+  var listH = cards.length
+    ? cards.reduce(function(a,c){ return a+c.h; }, 0) + (cards.length-1)*26
+    : emptyH;
+  var H = headerH + 52 + listH + 156;
+
+  var canvas = document.createElement("canvas");
+  canvas.width = W; canvas.height = H;
+  var ctx = canvas.getContext("2d");
+
+  /* fundo */
+  var bg = ctx.createLinearGradient(0,0,W,H);
+  bg.addColorStop(0,"#160b45"); bg.addColorStop(.55,"#3b1478"); bg.addColorStop(1,"#8c1166");
+  ctx.fillStyle = bg; ctx.fillRect(0,0,W,H);
+  var glow = ctx.createRadialGradient(W-90,headerH+120,10,W-90,headerH+120,420);
+  glow.addColorStop(0,"rgba(217,164,65,.35)"); glow.addColorStop(1,"rgba(217,164,65,0)");
+  ctx.fillStyle = glow; ctx.fillRect(0,headerH,W,H-headerH);
+
+  /* capa: foto grande da banda ou logo do Palco na Mão em destaque */
+  if(photoImg){
+    ctx.save();
+    ctx.beginPath(); ctx.rect(0,0,W,headerH); ctx.clip();
+    var scale = Math.max(W/photoImg.width, headerH/photoImg.height);
+    var dw = photoImg.width*scale, dh = photoImg.height*scale;
+    ctx.drawImage(photoImg, (W-dw)/2, (headerH-dh)*0.32, dw, dh);
+    var shade = ctx.createLinearGradient(0,headerH*0.28,0,headerH);
+    shade.addColorStop(0,"rgba(22,11,69,0)");
+    shade.addColorStop(.62,"rgba(22,11,69,.55)");
+    shade.addColorStop(1,"rgba(22,11,69,.94)");
+    ctx.fillStyle = shade; ctx.fillRect(0,0,W,headerH);
+    ctx.restore();
+
+    ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+    ctx.shadowColor = "rgba(10,4,36,.85)"; ctx.shadowBlur = 14; ctx.shadowOffsetY = 3;
+    var nameFit = fitNameLines(ctx, bandName, CW, 76);
+    var nameLH = Math.round(nameFit.size*1.12);
+    var metaY = headerH - 58;
+    var nameLastY = metaY - 58;
+    var nameFirstY = nameLastY - (nameFit.lines.length-1)*nameLH;
+    ctx.fillStyle = "#f4c95d"; ctx.font = "800 34px "+IMG_FONT;
+    try{ ctx.letterSpacing = "6px"; }catch(e){}
+    ctx.fillText("AGENDA "+label.toUpperCase(), PAD, nameFirstY-nameLH-14);
+    try{ ctx.letterSpacing = "0px"; }catch(e){}
+    ctx.fillStyle = "#ffffff"; ctx.font = "800 "+nameFit.size+"px "+IMG_FONT;
+    nameFit.lines.forEach(function(l,i){ ctx.fillText(l, PAD, nameFirstY+i*nameLH); });
+    ctx.font = "600 37px "+IMG_FONT; ctx.fillStyle = "#efe9ff";
+    ctx.fillText(periodText+"  ·  "+countText, PAD, metaY);
+    ctx.shadowColor = "transparent"; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+  } else {
+    var deco = ctx.createRadialGradient(W/2,300,20,W/2,300,460);
+    deco.addColorStop(0,"rgba(216,27,140,.45)"); deco.addColorStop(1,"rgba(216,27,140,0)");
+    ctx.fillStyle = deco; ctx.fillRect(0,0,W,headerH);
+    ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
+    ctx.fillStyle = "#f4c95d"; ctx.font = "800 34px "+IMG_FONT;
+    try{ ctx.letterSpacing = "6px"; }catch(e){}
+    ctx.fillText("AGENDA "+label.toUpperCase(), W/2, 92);
+    try{ ctx.letterSpacing = "0px"; }catch(e){}
+    drawAppLogo(ctx, W/2, 258, 276);
+    /* sem foto, o nome do grupo vai em destaque logo abaixo da logo */
+    var nameFit2 = fitNameLines(ctx, bandName, CW, 76);
+    var nameLH2 = Math.round(nameFit2.size*1.12);
+    var metaY2 = headerH - 58;
+    var nameLastY2 = metaY2 - 58;
+    var nameFirstY2 = nameLastY2 - (nameFit2.lines.length-1)*nameLH2;
+    ctx.shadowColor = "rgba(10,4,36,.7)"; ctx.shadowBlur = 12; ctx.shadowOffsetY = 3;
+    ctx.fillStyle = "#ffffff"; ctx.font = "800 "+nameFit2.size+"px "+IMG_FONT;
+    nameFit2.lines.forEach(function(l,i){ ctx.fillText(l, W/2, nameFirstY2+i*nameLH2); });
+    ctx.font = "600 37px "+IMG_FONT; ctx.fillStyle = "#efe9ff";
+    ctx.fillText(periodText+"  ·  "+countText, W/2, metaY2);
+    ctx.shadowColor = "transparent"; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+  }
+  ctx.fillStyle = "#d9a441"; ctx.fillRect(0,headerH,W,8);
+
+  /* cards dos shows */
+  var y = headerH + 52;
+  if(!cards.length){
+    rrPath(ctx,PAD,y,CW,emptyH,30);
+    ctx.fillStyle = "rgba(255,255,255,.96)"; ctx.fill();
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#1b1435"; ctx.font = "800 44px "+IMG_FONT;
+    ctx.fillText("Nenhum show fechado neste período", W/2, y+104);
+    ctx.fillStyle = "#6d648c"; ctx.font = "400 35px "+IMG_FONT;
+    ctx.fillText("Quando fechar um show, ele aparece aqui.", W/2, y+162);
+    y += emptyH;
+  }
+  cards.forEach(function(card){
+    var ev = card.ev, cardPad = 30, badgeW = 150, gap = 30;
+    ctx.save();
+    ctx.shadowColor = "rgba(0,0,0,.30)"; ctx.shadowBlur = 24; ctx.shadowOffsetY = 8;
+    rrPath(ctx,PAD,y,CW,card.h,30);
+    ctx.fillStyle = "rgba(255,255,255,.97)"; ctx.fill();
+    ctx.restore();
+
+    /* selo da data */
+    var bx = PAD+cardPad, by = y+cardPad, bh = card.h-cardPad*2;
+    var gold = ctx.createLinearGradient(bx,by,bx,by+bh);
+    gold.addColorStop(0,"#fdf3dd"); gold.addColorStop(1,"#f7dfae");
+    rrPath(ctx,bx,by,badgeW,bh,24); ctx.fillStyle = gold; ctx.fill();
+    ctx.strokeStyle = "#d9a441"; ctx.lineWidth = 2.5; ctx.stroke();
+    var p = ev.date.split("-");
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#1b1435"; ctx.font = "800 66px "+IMG_FONT;
+    ctx.fillText(String(parseInt(p[2],10)), bx+badgeW/2, by+bh/2+8);
+    ctx.fillStyle = "#9a6206"; ctx.font = "800 30px "+IMG_FONT;
+    ctx.fillText(MONTHS[parseInt(p[1],10)-1].toUpperCase()+" "+p[0], bx+badgeW/2, by+bh/2+52);
+
+    var tx = bx+badgeW+gap, ty = y+cardPad+44;
+    ctx.textAlign = "left";
+    ctx.fillStyle = "#1b1435"; ctx.font = "800 43px "+IMG_FONT;
+    card.titleLines.forEach(function(l){ ctx.fillText(l, tx, ty); ty += 52; });
+    ty += 10;
+    ctx.fillStyle = "#4c436e"; ctx.font = "400 36px "+IMG_FONT;
+    card.detailLines.forEach(function(l){ ctx.fillText(l, tx, ty); ty += 47; });
+
+    /* status */
+    var pillX = PAD+CW-cardPad-card.pillW, pillY = y+cardPad-4;
+    rrPath(ctx,pillX,pillY,card.pillW,52,26);
+    ctx.fillStyle = "#e2f5ec"; ctx.fill();
+    ctx.fillStyle = "#0f7a55"; ctx.font = "700 30px "+IMG_FONT; ctx.textAlign = "center";
+    ctx.fillText("✓ Confirmado", pillX+card.pillW/2, pillY+37);
+    ctx.textAlign = "left";
+    y += card.h + 26;
+  });
+
+  /* rodapé: nome do grupo de novo, para a imagem nunca circular sem ele */
+  ctx.textAlign = "center";
+  var footSize = 40;
+  ctx.font = "800 "+footSize+"px "+IMG_FONT;
+  while(footSize > 26 && ctx.measureText(bandName).width > CW){
+    footSize -= 2; ctx.font = "800 "+footSize+"px "+IMG_FONT;
+  }
+  ctx.fillStyle = "#ffffff";
+  ctx.fillText(fitLines(ctx, bandName, CW, 1)[0], W/2, H-84);
+  ctx.fillStyle = "#d9a441"; ctx.font = "800 26px "+IMG_FONT;
+  ctx.fillText("◆", W/2-104, H-36);
+  ctx.fillStyle = "#e6dcff"; ctx.font = "700 26px "+IMG_FONT;
+  ctx.fillText("Palco na Mão", W/2+14, H-36);
+  return canvas;
+}
+function generateAgendaImage(days, label){
+  var period = confirmedInPeriod(days);
+  var bandName = groupName();
+  var text = "🎤 *Agenda "+label+(bandName ? " — "+bandName : "")+"*\n"+
+    fmtDate(period.start)+" a "+fmtDate(period.end)+"\n"+
+    (period.list.length
+      ? "Segue a imagem com os shows fechados. Qualquer mudança, aviso por aqui."
+      : "Nenhum show fechado neste período.");
+  function finish(photoImg){
+    var canvas;
+    try{ canvas = drawAgendaCanvas(days, label, period, photoImg); }
+    catch(e){ toast("Não foi possível gerar a imagem."); return; }
+    canvas.toBlob(function(blob){
+      if(!blob){ toast("Não foi possível gerar a imagem."); return; }
+      if(agendaImage && agendaImage.url) URL.revokeObjectURL(agendaImage.url);
+      agendaImage = {
+        blob: blob, url: URL.createObjectURL(blob), text: text,
+        title: "Agenda "+label+(bandName ? " — "+bandName : ""),
+        filename: "agenda-"+(slugText(bandName) ? slugText(bandName)+"-" : "")+
+          (days===7?"semana":"mes")+"-"+period.start+".png"
+      };
+      $("imgSheetTitle").textContent = "Imagem "+label+(bandName ? " — "+bandName : "");
+      $("imgPreview").src = agendaImage.url;
+      $("imgPreview").alt = "Imagem da agenda "+label+(bandName ? " do "+bandName : "")+
+        ", de "+fmtDate(period.start)+" a "+fmtDate(period.end);
+      $("imgHint").textContent = (bandName
+          ? bandName+" · "
+          : "Nome do grupo não preenchido: preencha em Mais › Perfil e dados para ele sair na imagem. ")+
+        fmtDate(period.start)+" a "+fmtDate(period.end)+" · "+
+        (period.list.length
+          ? period.list.length+(period.list.length===1?" show fechado":" shows fechados")
+          : "nenhum show fechado no período")+
+        ". No celular, você também pode segurar a imagem para salvar.";
+      $("imgOverlay").classList.add("open");
+    }, "image/png");
+  }
+  if(state.profile.photo){
+    var img = new Image();
+    img.onload = function(){ finish(img); };
+    img.onerror = function(){ finish(null); };
+    img.src = state.profile.photo;
+  } else finish(null);
+}
+function downloadAgendaImage(){
+  if(!agendaImage) return;
+  var a = document.createElement("a");
+  a.href = agendaImage.url; a.download = agendaImage.filename;
+  document.body.appendChild(a); a.click();
+  setTimeout(function(){ a.remove(); }, 400);
+}
+function closeAgendaImage(){
+  $("imgOverlay").classList.remove("open");
+}
+$("imgWeekBtn").addEventListener("click", function(){ generateAgendaImage(7, "da semana"); });
+$("imgMonthBtn").addEventListener("click", function(){ generateAgendaImage(30, "do mês"); });
+$("imgClose").addEventListener("click", closeAgendaImage);
+$("imgCloseBtn").addEventListener("click", closeAgendaImage);
+$("imgOverlay").addEventListener("click", function(e){ if(e.target===this) closeAgendaImage(); });
+$("imgDownloadBtn").addEventListener("click", function(){
+  downloadAgendaImage(); toast("Imagem PNG baixada ✓");
+});
+$("imgWhatsBtn").addEventListener("click", function(){
+  if(agendaImage) openWhats(agendaImage.text);
+});
+$("imgShareBtn").addEventListener("click", function(){
+  if(!agendaImage) return;
+  var file = null;
+  try{ file = new File([agendaImage.blob], agendaImage.filename, {type:"image/png"}); }
+  catch(e){ file = null; }
+  if(file && navigator.share && navigator.canShare && navigator.canShare({files:[file]})){
+    navigator.share({files:[file], title:agendaImage.title || "Agenda", text:agendaImage.text})
+      .catch(function(err){
+        if(err && err.name === "AbortError") return;
+        downloadAgendaImage();
+        toast("PNG baixado. Anexe a imagem no WhatsApp.");
+      });
+  } else {
+    downloadAgendaImage();
+    toast("PNG baixado. Anexe a imagem no WhatsApp — ou use o botão WhatsApp (texto).");
+  }
+});
+function whatsLink(text, phone){
+  var digits = String(phone||"").replace(/\D/g,"");
+  if(digits && digits.length<=11) digits = "55"+digits;
+  return "https://wa.me/"+digits+"?text="+encodeURIComponent(text);
+}
+function openWhats(text, phone){ window.open(whatsLink(text, phone), "_blank"); }
+function icsEscape(s){ return String(s||"").replace(/\\/g,"\\\\").replace(/;/g,"\\;").replace(/,/g,"\\,").replace(/\n/g,"\\n"); }
+function icsFor(events){
+  var lines = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Palco na Mao//Agenda//PT-BR"];
+  events.forEach(function(ev){
+    if(!ev.date) return;
+    var d = ev.date.replace(/-/g,"");
+    var t = (ev.time||"20:00").replace(":","")+"00";
+    var endH = String((parseInt((ev.time||"20:00").slice(0,2),10)+3)%24).padStart(2,"0");
+    var end = endH + (ev.time||"20:00").slice(3,5) + "00";
+    lines.push("BEGIN:VEVENT","UID:"+ev.id+"@palconamao",
+      "DTSTAMP:"+d+"T"+t,"DTSTART:"+d+"T"+t,"DTEND:"+d+"T"+end,
+      "SUMMARY:"+icsEscape((groupName()||"Show")+" — "+(ev.contratante||ev.type||"Evento")),
+      "LOCATION:"+icsEscape(ev.local||""),
+      "DESCRIPTION:"+icsEscape([ev.type, ev.traje?"Traje: "+ev.traje:"", ev.notes].filter(Boolean).join("\n")),
+      "END:VEVENT");
+  });
+  lines.push("END:VCALENDAR");
+  return lines.join("\r\n");
+}
+function download(name, content, type){
+  var blob = new Blob([content], {type:type||"text/plain;charset=utf-8"});
+  downloadBlob(name, blob);
+}
+function downloadBlob(name, blob){
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement("a");
+  a.href = url; a.download = name;
+  document.body.appendChild(a); a.click();
+  /* não revogar logo: no celular o download pode demorar a começar
+     e revogar cedo cancela o arquivo silenciosamente */
+  setTimeout(function(){ a.remove(); }, 400);
+  setTimeout(function(){ URL.revokeObjectURL(url); }, 60000);
+}
+$("shareWeekBtn").addEventListener("click", function(){ shareAgendaPeriod(7, "da semana"); });
+$("shareMonthBtn").addEventListener("click", function(){ shareAgendaPeriod(30, "do mês"); });
+$("icsAgendaBtn").addEventListener("click", function(){
+  var today = todayISO();
+  var upcoming = state.events.filter(function(e){ return e.date>=today && e.status!=="Cancelado"; });
+  if(!upcoming.length){ toast("Nenhum evento futuro para baixar."); return; }
+  download("agenda-palco-na-mao.ics", icsFor(upcoming), "text/calendar;charset=utf-8");
+  toast("Calendário baixado ✓");
+});
+
+/* ---------- item actions ---------- */
+document.addEventListener("click", function(e){
+  var b;
+  if((b = e.target.closest("[data-ev-edit]"))) openForm("event", findById("events", b.getAttribute("data-ev-edit")));
+  else if((b = e.target.closest("[data-ev-del]"))){
+    var id1 = b.getAttribute("data-ev-del");
+    confirmDelete("Excluir este evento da agenda e do financeiro?", function(){ removeById("events", id1); });
+  }
+  else if((b = e.target.closest("[data-ev-whats]")))
+    openWhats("🎤 *"+(groupName() || "Show")+"*\n"+
+      eventShareText(findById("events", b.getAttribute("data-ev-whats"))));
+  else if((b = e.target.closest("[data-ev-ics]"))){
+    var ev = findById("events", b.getAttribute("data-ev-ics"));
+    download("evento-"+(ev.date||"show")+".ics", icsFor([ev]), "text/calendar;charset=utf-8");
+    toast("Calendário baixado ✓");
+  }
+  else if((b = e.target.closest("[data-q-edit]"))) openForm("quote", findById("quotes", b.getAttribute("data-q-edit")));
+  else if((b = e.target.closest("[data-q-del]"))){
+    var id2 = b.getAttribute("data-q-del");
+    confirmDelete("Excluir este orçamento?", function(){ removeById("quotes", id2); });
+  }
+  else if((b = e.target.closest("[data-q-whats]"))){
+    var q = findById("quotes", b.getAttribute("data-q-whats"));
+    var txt = "Olá, "+(q.contratante||"")+"! Segue o orçamento"+
+      (state.profile.name?" do "+state.profile.name:"")+
+      (q.date?" para "+fmtDate(q.date):"")+(q.local?" em "+q.local:"")+
+      ":\n💰 Cachê: "+money(num(q.cache))+
+      "\nSinal para reservar a data: "+money(num(q.sinal))+
+      "\nRestante no dia: "+money(num(q.cache)-num(q.sinal))+
+      "\nQualquer dúvida, estou à disposição! 🎤";
+    openWhats(txt, q.phone);
+  }
+  else if((b = e.target.closest("[data-q-event]"))){
+    var q2 = findById("quotes", b.getAttribute("data-q-event"));
+    state.events.push({id:uid(), contratante:q2.contratante, date:q2.date, time:q2.time,
+      local:q2.local, type:q2.type, traje:q2.traje||TRAJE_SUGGEST[q2.type]||"",
+      status:"Confirmado", cache:q2.cache, sinal:q2.sinal, som:q2.som,
+      despesas:q2.despesas, expenseEntries:expenseEntries(q2),
+      musicianEntries:eventEntries(q2),
+      musicianFees:eventEntries(q2).map(function(en){return en.name+": "+en.fee;}).join("\n"),
+      notes:q2.notes});
+    q2.status = "Contrato fechado";
+    save(); renderAll(); showView("agenda"); toast("Evento criado na agenda ✓");
+  }
+  else if((b = e.target.closest("[data-q-contract]"))){
+    var q3 = findById("quotes", b.getAttribute("data-q-contract"));
+    state.contract = Object.assign({}, state.contract, {
+      ctContratante:q3.contratante||"", ctFone:q3.phone||"", ctTipo:q3.type||"Aniversário",
+      ctLocal:q3.local||"", ctData:q3.date||"", ctHora:q3.time||"",
+      ctTraje:q3.traje||"", ctValor:q3.cache||"", ctSinal:q3.sinal||""});
+    state.currentSavedContractId = "";
+    save(); fillContractForm(); updateContract(); renderSavedContracts(); showView("contrato");
+    toast("Contrato preenchido com o orçamento ✓");
+  }
+  else if((b = e.target.closest("[data-m-edit]"))) openForm("musician", findById("musicians", b.getAttribute("data-m-edit")));
+  else if((b = e.target.closest("[data-m-del]"))){
+    var id3 = b.getAttribute("data-m-del");
+    confirmDelete("Excluir esta pessoa do cadastro da equipe?", function(){ removeById("musicians", id3); });
+  }
+});
+
+/* ---------- contract ---------- */
+var CT_FIELDS = ["ctContratado","ctContratadoDoc","ctSom","ctContratante","ctDoc","ctFone","ctEndereco","ctTipo","ctLocal","ctData","ctHora",
+  "ctDuracao","ctTraje","ctValor","ctSinal","ctForma","ctConta","ctCidade","ctDataAss",
+  "ctAssContratado","ctAssContratante","ctObs"];
+function migrateContractTemplate(t){
+  /* modelo padrão antigo: troca o contratado que vinha do perfil e entra a cláusula do som */
+  if(!t || t.indexOf("{{somResponsavel}}") >= 0) return t;
+  if(t.indexOf("3. CONDIÇÕES") < 0) return t;
+  return t
+    .replace("CONTRATADO: {{banda}}.", "CONTRATADO: {{contratado}}, CPF/CNPJ {{documentoContratado}}.")
+    .replace("3. CONDIÇÕES — O contratante garante",
+      "3. SOM E CONDIÇÕES — A sonorização (som) ficará por conta do {{somResponsavel}}, que deverá fornecer os equipamentos necessários para a apresentação. O contratante garante");
+}
+function contractLogoSrc(){
+  return state.contractLogo || state.profile.photo || "";
+}
+function fillContractForm(){
+  CT_FIELDS.forEach(function(id){ if(state.contract[id]!=null) $(id).value = state.contract[id]; });
+  if($("ctSom").value !== "Contratado" && $("ctSom").value !== "Contratante") $("ctSom").value = "Contratado";
+  if(!$("ctDataAss").value) $("ctDataAss").value = todayISO();
+  var migrated = migrateContractTemplate(state.template || DEFAULT_TEMPLATE);
+  if(migrated !== state.template){ state.template = migrated; save(); }
+  $("ctTemplate").value = state.template || DEFAULT_TEMPLATE;
+}
+function currentContractFields(){
+  var c = {};
+  CT_FIELDS.forEach(function(id){ c[id] = $(id).value; });
+  return c;
+}
+function contractText(values, templateText){
+  var c = {};
+  CT_FIELDS.forEach(function(id){
+    c[id] = String(values && values[id] != null ? values[id] : $(id).value).trim();
+  });
+  var valor = num(c.ctValor), sinal = num(c.ctSinal);
+  var somResp = (c.ctSom === "Contratante" ? "contratante" : "contratado");
+  var map = {
+    contratado: c.ctContratado || "____________________",
+    documentoContratado: c.ctContratadoDoc || "____________________",
+    banda: c.ctContratado || "____________________",
+    somResponsavel: somResp,
+    som: somResp,
+    contratante: c.ctContratante || "____________________",
+    documento: c.ctDoc || "____________________",
+    endereco: c.ctEndereco || "____________________",
+    telefone: c.ctFone || "____________________",
+    tipo: (c.ctTipo||"festa").toLowerCase(),
+    local: c.ctLocal || "____________________",
+    data: fmtDateLong(c.ctData),
+    hora: c.ctHora || "__:__",
+    duracao: c.ctDuracao || "____ horas",
+    traje: c.ctTraje || "a combinar",
+    valor: money(valor), sinal: money(sinal), restante: money(valor-sinal),
+    forma: c.ctForma || "Pix",
+    conta: c.ctConta || "a informar",
+    cidade: c.ctCidade || "____________________",
+    dataAssinatura: fmtDateLong(c.ctDataAss || todayISO()),
+    assinaturaContratado: c.ctAssContratado || c.ctContratado || "Contratado",
+    assinaturaContratante: c.ctAssContratante || c.ctContratante || "Contratante",
+    observacoes: c.ctObs || ""
+  };
+  return (templateText || $("ctTemplate").value || DEFAULT_TEMPLATE).replace(/\{\{(\w+)\}\}/g, function(m,k){
+    return map[k] != null ? map[k] : m;
+  });
+}
+function contractWatermarkName(fields){
+  var f = fields || currentContractFields();
+  return (f.ctContratado || "").trim() || (state.profile.name || "").trim() || "Palco na Mão";
+}
+/* Pré-visualização formatada igual ao PDF: título centralizado, bloco das
+   partes, cláusulas com título em negrito e texto justificado, assinaturas
+   com linha e testemunhas. O texto copiado/enviado continua sendo o puro. */
+function renderContractPreview(text){
+  var blocks = [], prevBlank = true;
+  function startsBlock(line){
+    return /^(CONTRATANTE|CONTRATADO)\s*:/i.test(line) ||
+      /^\d{1,2}\.\s+\S/.test(line) || /^_{6,}$/.test(line) ||
+      /^E, por estarem de acordo/i.test(line) ||
+      (blocks.length === 0 && line === line.toUpperCase() && line.length <= 80);
+  }
+  String(text).replace(/\r\n?/g,"\n").split("\n").forEach(function(raw){
+    var line = raw.trim();
+    if(!line){ prevBlank = true; return; }
+    /* só é linha de assinatura se a linha for só traços; traços no meio
+       do texto são campo vazio (ex.: CPF/CNPJ ____________________) */
+    if(/^_{6,}$/.test(line)){ blocks.push({kind:"sigline"}); prevBlank = false; return; }
+    var last = blocks[blocks.length-1];
+    if(last && last.kind === "text" && !prevBlank && !startsBlock(line) &&
+       !/^(CONTRATANTE|CONTRATADO)\s*:/i.test(last.text) &&
+       last.text !== last.text.toUpperCase()){
+      last.text += " " + line;
+    } else blocks.push({kind:"text", text:line});
+    prevBlank = false;
+  });
+  var html = "", parties = [], sigPending = false, titleDone = false;
+  function flushParties(){
+    if(!parties.length) return;
+    html += '<div class="doc-parties">' + parties.map(function(b){
+      var m = b.text.match(/^([^:]{3,30}:)\s*(.*)$/);
+      return m ? "<p><b>"+esc(m[1].toUpperCase())+"</b> "+esc(m[2])+"</p>"
+               : "<p>"+esc(b.text)+"</p>";
+    }).join("") + "</div>";
+    parties = [];
+  }
+  blocks.forEach(function(b, i){
+    if(b.kind === "sigline"){ flushParties(); sigPending = true; return; }
+    var t = b.text;
+    if(!titleDone && i === 0 && t === t.toUpperCase() && t.length <= 80){
+      titleDone = true;
+      html += '<p class="doc-title">'+esc(t)+'</p><div class="doc-title-rule"></div>';
+      return;
+    }
+    if(/^(CONTRATANTE|CONTRATADO)\s*:/i.test(t)){ parties.push(b); return; }
+    flushParties();
+    if(sigPending){
+      html += '<div class="doc-sig"><div class="line"></div><p>'+esc(t)+"</p></div>";
+      sigPending = false;
+      return;
+    }
+    var clause = t.match(/^(\d{1,2})\.\s+(.*)$/);
+    if(clause){
+      var dash = clause[2].search(/\s+[—–-]\s+/);
+      if(dash > 0 && dash <= 46){
+        var head = clause[1]+". "+clause[2].slice(0,dash);
+        var body = clause[2].slice(dash).replace(/^\s+[—–-]\s+/,"");
+        html += '<div class="doc-clause"><h4>'+esc(head.toUpperCase())+"</h4><p>"+esc(body)+"</p></div>";
+      } else {
+        html += '<div class="doc-clause"><p>'+esc(clause[1]+". "+clause[2])+"</p></div>";
+      }
+      return;
+    }
+    if(/^E, por estarem de acordo/i.test(t)){
+      html += '<p class="doc-para">'+esc(t)+"</p>";
+      return;
+    }
+    /* cidade e data da assinatura: linha própria, sem justificar */
+    if(/,\s+\d{1,2} de \S+ de \d{4}\.?$/.test(t) && t.length <= 90){
+      html += '<p class="doc-date">'+esc(t)+"</p>";
+      return;
+    }
+    html += '<p class="doc-para">'+esc(t)+"</p>";
+  });
+  flushParties();
+  if(sigPending) html += '<div class="doc-sig"><div class="line"></div></div>';
+  if(!/testemunha/i.test(text)){
+    html += '<div class="doc-witnesses"><h4>TESTEMUNHAS</h4><div class="cols">'+
+      [1,2].map(function(n){
+        return '<div><div class="line"></div><p>Testemunha '+n+
+          "<br>Nome/CPF: ______________________</p></div>";
+      }).join("")+"</div></div>";
+  }
+  $("contractPreviewText").innerHTML = html;
+}
+function updateContract(){
+  renderContractPreview(contractText());
+  var logo = contractLogoSrc();
+  ["ctLogoHead","ctLogoFoot","ctWatermarkImg"].forEach(function(id){
+    var img = $(id);
+    if(logo){ if(img.getAttribute("src") !== logo) img.src = logo; }
+    else img.removeAttribute("src");
+  });
+  $("ctWatermarkImg").style.display = logo ? "block" : "none";
+  var wmText = $("ctWatermarkText");
+  wmText.textContent = logo ? "" : contractWatermarkName();
+  wmText.style.display = logo ? "none" : "block";
+  $("ctLogoHeadWrap").style.display = logo ? "block" : "none";
+  $("ctLogoFootWrap").style.display = logo ? "block" : "none";
+  $("ctLogoRemove").style.display = state.contractLogo ? "block" : "none";
+  $("ctLogoHint").textContent = state.contractLogo
+    ? "Logomarca enviada: ela sai no cabeçalho, no rodapé e como marca d'água suave no centro da pré-visualização e de cada página do PDF. No texto e no WhatsApp vai só o texto."
+    : (state.profile.photo
+      ? "Usando a foto/logo do perfil no cabeçalho, no rodapé e como marca d'água suave na pré-visualização e no PDF. Envie outra imagem acima se quiser uma logomarca só para o contrato. No texto e no WhatsApp vai só o texto."
+      : "Sem logomarca, a marca d'água da pré-visualização e do PDF é o nome da banda. Envie uma logomarca acima ou a foto/logo no perfil para ela sair também no cabeçalho e no rodapé. No texto e no WhatsApp vai só o texto.");
+  var valor = num($("ctValor").value), sinal = num($("ctSinal").value);
+  $("ctRestanteHint").textContent = valor
+    ? "Restante no dia do evento: " + money(valor-sinal) + "."
+    : "O restante é calculado automaticamente: valor total − adiantamento.";
+  /* deixa a logomarca decodificada antes do toque em Baixar/Compartilhar PDF:
+     gerar o arquivo precisa ser imediato, dentro do toque, senão o
+     Safari/Chrome do celular bloqueia o download/compartilhamento */
+  prepareLogoForPdf(logo);
+  var editingSaved = findSavedContract(state.currentSavedContractId);
+  $("ctEditingHint").textContent = editingSaved
+    ? "Editando o contrato salvo de " + savedContractTitle(editingSaved) +
+      ". “Salvar contrato” atualiza esse item da lista."
+    : "Preencha e toque em “Salvar contrato” para guardar na lista abaixo.";
+  $("ctSaveNew").style.display = editingSaved ? "" : "none";
+}
+CT_FIELDS.concat(["ctTemplate"]).forEach(function(id){
+  $(id).addEventListener("input", function(){
+    if(id==="ctTemplate") state.template = $(id).value;
+    else state.contract[id] = $(id).value;
+    save(); updateContract();
+  });
+});
+$("ctTemplateReset").addEventListener("click", function(){
+  state.template = DEFAULT_TEMPLATE; $("ctTemplate").value = DEFAULT_TEMPLATE;
+  save(); updateContract(); toast("Modelo padrão restaurado.");
+});
+$("ctLogoFile").addEventListener("change", function(){
+  var file = this.files && this.files[0];
+  if(!file) return;
+  var reader = new FileReader();
+  reader.onload = function(){
+    var img = new Image();
+    img.onload = function(){
+      var max = 800, scale = Math.min(1, max / Math.max(img.width, img.height));
+      var canvas = document.createElement("canvas");
+      canvas.width = Math.max(1, Math.round(img.width * scale));
+      canvas.height = Math.max(1, Math.round(img.height * scale));
+      canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+      var data = canvas.toDataURL("image/png");
+      if(data.length > 1000000){
+        var flat = document.createElement("canvas");
+        flat.width = canvas.width; flat.height = canvas.height;
+        var fctx = flat.getContext("2d");
+        fctx.fillStyle = "#ffffff"; fctx.fillRect(0, 0, flat.width, flat.height);
+        fctx.drawImage(canvas, 0, 0);
+        data = flat.toDataURL("image/jpeg", 0.88);
+      }
+      state.contractLogo = data;
+      save(); updateContract(); toast("Logomarca do contrato salva ✓");
+    };
+    img.onerror = function(){ toast("Não foi possível ler essa imagem."); };
+    img.src = reader.result;
+  };
+  reader.readAsDataURL(file);
+});
+$("ctLogoRemove").addEventListener("click", function(){
+  state.contractLogo = ""; $("ctLogoFile").value = "";
+  save(); updateContract(); toast("Logomarca enviada removida.");
+});
+
+/* ---------- receipt ---------- */
+var RC_FIELDS = ["rcPagador","rcDoc","rcValor","rcTipo","rcForma","rcReferente","rcData","rcCidade","rcAssinatura"];
+function fillReceiptForm(){
+  RC_FIELDS.forEach(function(id){ if(state.receipt[id]!=null) $(id).value = state.receipt[id]; });
+  if(!$("rcData").value) $("rcData").value = todayISO();
+  if(!$("rcCidade").value && state.profile.city) $("rcCidade").value = state.profile.city;
+}
+/* Valor por extenso em português (reais e centavos) */
+function inteiroPorExtenso(n){
+  var uni = ["","um","dois","três","quatro","cinco","seis","sete","oito","nove",
+    "dez","onze","doze","treze","quatorze","quinze","dezesseis","dezessete","dezoito","dezenove"];
+  var dez = ["","","vinte","trinta","quarenta","cinquenta","sessenta","setenta","oitenta","noventa"];
+  var cen = ["","cento","duzentos","trezentos","quatrocentos","quinhentos","seiscentos",
+    "setecentos","oitocentos","novecentos"];
+  if(n === 0) return "zero";
+  var scales = [[1000000000,"bilhão","bilhões"],[1000000,"milhão","milhões"],[1000,"mil","mil"]];
+  for(var i=0;i<scales.length;i++){
+    var s = scales[i][0];
+    if(n >= s){
+      var q = Math.floor(n/s), r = n%s;
+      var head = (s === 1000 && q === 1) ? "mil"
+        : inteiroPorExtenso(q)+" "+(q === 1 ? scales[i][1] : scales[i][2]);
+      if(!r) return head;
+      return head + ((r < 100 || r%100 === 0) ? " e " : " ") + inteiroPorExtenso(r);
+    }
+  }
+  if(n === 100) return "cem";
+  var parts = [];
+  if(n >= 100) parts.push(cen[Math.floor(n/100)]);
+  var rest = n%100;
+  if(rest >= 20){
+    parts.push(dez[Math.floor(rest/10)]);
+    if(rest%10) parts.push(uni[rest%10]);
+  } else if(rest > 0) parts.push(uni[rest]);
+  return parts.join(" e ");
+}
+function valorPorExtenso(v){
+  var cents = Math.round(Math.abs(num(v))*100);
+  var reais = Math.floor(cents/100), cent = cents%100, parts = [];
+  if(reais > 0){
+    var t = inteiroPorExtenso(reais);
+    if(reais >= 1000000 && reais%1000000 === 0) t += " de";
+    parts.push(t + (reais === 1 ? " real" : " reais"));
+  }
+  if(cent > 0) parts.push(inteiroPorExtenso(cent) + (cent === 1 ? " centavo" : " centavos"));
+  return parts.length ? parts.join(" e ") : "zero reais";
+}
+function receiptData(){
+  var v = {};
+  RC_FIELDS.forEach(function(id){ v[id] = $(id).value.trim(); });
+  var tipo = v.rcTipo || "Sinal";
+  var tipoFrase = tipo === "Total" ? "valor total" : tipo.toLowerCase();
+  var group = groupName();
+  var d = {
+    group: group,
+    pagador: v.rcPagador || "____________________",
+    doc: v.rcDoc,
+    valor: num(v.rcValor),
+    valorFmt: money(num(v.rcValor)),
+    extenso: valorPorExtenso(v.rcValor),
+    tipo: tipo,
+    forma: v.rcForma || "Pix",
+    referente: v.rcReferente || "apresentação musical",
+    cidade: v.rcCidade || (state.profile.city||"").trim(),
+    data: v.rcData || todayISO(),
+    assinatura: v.rcAssinatura || group || "Assinatura"
+  };
+  d.dataLong = fmtDateLong(d.data);
+  d.declaration = "Recebi de "+d.pagador+
+    (d.doc ? ", CPF/CNPJ "+d.doc : "")+
+    ", a importância de "+d.valorFmt+" ("+d.extenso+")"+
+    ", referente a "+d.referente+
+    ", correspondente ao "+tipoFrase+", pago via "+d.forma+". "+
+    "E, por ser verdade, firmo o presente recibo, dando plena quitação do valor acima recebido.";
+  return d;
+}
+function receiptText(){
+  var d = receiptData(), lines = [];
+  if(d.group) lines.push(d.group.toUpperCase());
+  lines.push("RECIBO — "+d.tipo.toUpperCase(), "",
+    "Valor recebido: "+d.valorFmt+" ("+d.extenso+")", "",
+    "Recebi de: "+d.pagador);
+  if(d.doc) lines.push("CPF/CNPJ: "+d.doc);
+  lines.push("Referente a: "+d.referente,
+    "Tipo: "+d.tipo,
+    "Forma de pagamento: "+d.forma,
+    "Recebido por: "+d.assinatura+(d.group && d.assinatura !== d.group ? " ("+d.group+")" : ""),
+    (d.cidade || "____________________")+", "+d.dataLong+".", "",
+    d.declaration, "", "",
+    "___________________________________",
+    d.assinatura);
+  if(d.group && d.assinatura !== d.group) lines.push(d.group);
+  return lines.join("\n");
+}
+function updateReceipt(){
+  var d = receiptData();
+  var logo = contractLogoSrc();
+  ["rcLogoHead","rcLogoFoot","rcWatermarkImg"].forEach(function(id){
+    var img = $(id);
+    if(logo){ if(img.getAttribute("src") !== logo) img.src = logo; }
+    else img.removeAttribute("src");
+  });
+  $("rcWatermarkImg").style.display = logo ? "block" : "none";
+  var wmText = $("rcWatermarkText");
+  wmText.textContent = logo ? "" : (d.group || d.assinatura || "Palco na Mão");
+  wmText.style.display = logo ? "none" : "block";
+  $("rcLogoHeadWrap").style.display = logo ? "block" : "none";
+  $("rcLogoFootWrap").style.display = logo ? "block" : "none";
+  var groupEl = $("rcGroupName");
+  groupEl.textContent = d.group || "Nome do grupo (preencha no perfil)";
+  groupEl.classList.toggle("placeholder", !d.group);
+  $("rcMeta").textContent = d.tipo+" · "+d.forma+
+    (d.cidade ? " · "+d.cidade : "")+" · "+fmtDate(d.data);
+  $("rcValue").textContent = d.valorFmt;
+  $("rcExtenso").textContent = "("+d.extenso+")";
+  var rows = [["Recebi de", d.pagador]];
+  if(d.doc) rows.push(["CPF/CNPJ", d.doc]);
+  rows.push(["Referente a", d.referente],
+    ["Tipo", d.tipo],
+    ["Forma de pagamento", d.forma],
+    ["Recebido por", d.assinatura+(d.group && d.assinatura !== d.group ? " ("+d.group+")" : "")],
+    ["Data", d.dataLong]);
+  if(d.cidade) rows.push(["Cidade", d.cidade]);
+  $("rcDetails").innerHTML = rows.map(function(r){
+    return '<div class="rc-row"><b>'+esc(r[0])+"</b><span>"+esc(r[1])+"</span></div>";
+  }).join("");
+  $("rcDeclaration").textContent = d.declaration;
+  $("rcDateLine").textContent = (d.cidade || "____________________")+", "+d.dataLong+".";
+  $("rcSigName").textContent = d.assinatura;
+  var sigGroup = $("rcSigGroup");
+  sigGroup.textContent = (d.group && d.assinatura !== d.group) ? d.group : "";
+  sigGroup.style.display = sigGroup.textContent ? "block" : "none";
+  /* logo decodificada antes do toque, igual ao contrato */
+  prepareLogoForPdf(logo);
+}
+RC_FIELDS.forEach(function(id){
+  $(id).addEventListener("input", function(){
+    state.receipt[id] = $(id).value; save(); updateReceipt();
+  });
+});
+
+/* ---------- document actions ---------- */
+function copyText(text){
+  function done(){ toast("Texto copiado ✓"); }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+  } else fallback();
+  function fallback(){
+    var ta = document.createElement("textarea");
+    ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand("copy"); done(); }catch(e){ toast("Não foi possível copiar."); }
+    ta.remove();
+  }
+}
+function pdfBlobLegacy(text, logo){
+  var clean = text.replace(/[\u2013\u2014]/g,"-").replace(/[\u2018\u2019]/g,"'")
+    .replace(/[\u201C\u201D]/g,'"').replace(/\u2026/g,"...");
+  var lines = [];
+  clean.split("\n").forEach(function(par){
+    if(!par){ lines.push(""); return; }
+    var words = par.split(" "), cur = "";
+    words.forEach(function(w){
+      if((cur+" "+w).trim().length > 92){ lines.push(cur.trim()); cur = w; }
+      else cur += " " + w;
+    });
+    if(cur.trim()) lines.push(cur.trim());
+  });
+  var perPage = logo ? 40 : 46, pages = [];
+  for(var i=0;i<lines.length;i+=perPage) pages.push(lines.slice(i,i+perPage));
+  if(!pages.length) pages.push([]);
+  function escPdf(t){
+    return t.replace(/\\/g,"\\\\").replace(/\(/g,"\\(").replace(/\)/g,"\\)");
+  }
+  var objects = [];
+  objects[1] = "<< /Type /Catalog /Pages 2 0 R >>";
+  var kids = pages.map(function(_,i){ return (4+i*2)+" 0 R"; }).join(" ");
+  objects[2] = "<< /Type /Pages /Kids ["+kids+"] /Count "+pages.length+" >>";
+  objects[3] = "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>";
+  var imageId = 4 + pages.length*2;
+  function fitLogo(maxW, maxH){
+    var s = Math.min(maxW/logo.width, maxH/logo.height);
+    return {w: Math.round(logo.width*s), h: Math.round(logo.height*s)};
+  }
+  pages.forEach(function(pageLines, i){
+    var contentId = 5+i*2;
+    objects[4+i*2] = "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] "+
+      "/Resources << /Font << /F1 3 0 R >> " +
+      (logo ? "/XObject << /Im1 "+imageId+" 0 R >> " : "") +
+      ">> /Contents "+contentId+" 0 R >>";
+    var stream = "", textY = 786;
+    if(logo){
+      var head = fitLogo(200, 76), foot = fitLogo(120, 46);
+      var headY = 842 - 34 - head.h;
+      textY = headY - 28;
+      stream += "q "+head.w+" 0 0 "+head.h+" "+Math.round((595-head.w)/2)+" "+headY+" cm /Im1 Do Q ";
+      stream += "q "+foot.w+" 0 0 "+foot.h+" "+Math.round((595-foot.w)/2)+" 30 cm /Im1 Do Q ";
+    }
+    stream += "BT /F1 11 Tf 14.5 TL 56 "+textY+" Td " + pageLines.map(function(l){
+      return "("+escPdf(l)+") Tj T*";
+    }).join(" ") + " ET";
+    objects[contentId] = "<< /Length "+stream.length+" >>\nstream\n"+stream+"\nendstream";
+  });
+  if(logo){
+    objects[imageId] = "<< /Type /XObject /Subtype /Image /Width "+logo.width+
+      " /Height "+logo.height+" /ColorSpace /DeviceRGB /BitsPerComponent 8 "+
+      "/Filter /DCTDecode /Length "+logo.data.length+" >>\nstream\n"+logo.data+"\nendstream";
+  }
+  return assemblePdf(objects);
+}
+function assemblePdf(objects){
+  var pdf = "%PDF-1.4\n", offsets = [0];
+  for(var n=1;n<objects.length;n++){
+    offsets[n] = pdf.length;
+    pdf += n+" 0 obj\n"+objects[n]+"\nendobj\n";
+  }
+  var xref = pdf.length;
+  pdf += "xref\n0 "+objects.length+"\n0000000000 65535 f \n";
+  for(var m=1;m<objects.length;m++)
+    pdf += String(offsets[m]).padStart(10,"0")+" 00000 n \n";
+  pdf += "trailer\n<< /Size "+objects.length+" /Root 1 0 R >>\nstartxref\n"+xref+"\n%%EOF";
+  var bytes = new Uint8Array(pdf.length);
+  for(var b=0;b<pdf.length;b++){ var code = pdf.charCodeAt(b); bytes[b] = code<256?code:63; }
+  return new Blob([bytes], {type:"application/pdf"});
+}
+/* ---------- PDF do contrato: formatação A4 ----------
+   Margens de 64pt nas laterais, título centralizado, bloco das partes
+   destacado, cláusulas com título em negrito e texto justificado,
+   assinaturas e testemunhas em área própria, logomarca no cabeçalho e
+   no rodapé e marca d'água suave da mesma logo no centro de cada
+   página, atrás do texto (opacidade de 5%). Sem logomarca, a marca
+   d'água é o nome da banda em texto translúcido inclinado. */
+function contractPdfBlob(text, logo, watermarkText){
+  var PAGE_W = 595, PAGE_H = 842;
+  var MARGIN = 64, CONTENT_W = PAGE_W - MARGIN*2;
+  var TOP = logo ? 722 : 772, BOTTOM = 76;
+  var clean = text.replace(/[\u2013\u2014]/g,"-").replace(/[\u2018\u2019]/g,"'")
+    .replace(/[\u201C\u201D]/g,'"').replace(/\u2026/g,"...")
+    .replace(/\r\n?/g,"\n");
+  function escPdf(t){
+    return t.replace(/\\/g,"\\\\").replace(/\(/g,"\\(").replace(/\)/g,"\\)");
+  }
+  var WIDTHS = {" ":278,"!":278,'"':355,"#":556,"$":556,"%":889,"&":667,"'":191,
+    "(":333,")":333,"*":389,"+":584,",":278,"-":333,".":278,"/":278,":":278,
+    ";":278,"<":584,"=":584,">":584,"?":556,"@":1015,"[":278,"\\":278,"]":278,
+    "^":469,"_":556,"`":222,"{":334,"|":260,"}":334,"~":584,
+    A:667,B:667,C:722,D:722,E:667,F:611,G:778,H:722,I:278,J:500,K:667,L:556,
+    M:833,N:722,O:778,P:667,Q:778,R:722,S:667,T:611,U:722,V:667,W:944,X:667,
+    Y:667,Z:611,a:556,b:556,c:500,d:556,e:556,f:278,g:556,h:556,i:222,j:222,
+    k:500,l:222,m:833,n:556,o:556,p:556,q:556,r:333,s:500,t:278,u:556,v:500,
+    w:722,x:500,y:500,z:500};
+  function baseChar(ch){
+    var map = {"á":"a","à":"a","â":"a","ã":"a","ä":"a","é":"e","è":"e","ê":"e","ë":"e",
+      "í":"i","ì":"i","î":"i","ï":"i","ó":"o","ò":"o","ô":"o","õ":"o","ö":"o",
+      "ú":"u","ù":"u","û":"u","ü":"u","ç":"c","ñ":"n",
+      "Á":"A","À":"A","Â":"A","Ã":"A","Ä":"A","É":"E","È":"E","Ê":"E","Ë":"E",
+      "Í":"I","Ì":"I","Î":"I","Ï":"I","Ó":"O","Ò":"O","Ô":"O","Õ":"O","Ö":"O",
+      "Ú":"U","Ù":"U","Û":"U","Ü":"U","Ç":"C","Ñ":"N"};
+    return map[ch] || ch;
+  }
+  function textWidth(t, size, bold){
+    var w = 0;
+    for(var i=0;i<t.length;i++){
+      var ch = baseChar(t[i]);
+      w += (ch>="0" && ch<="9") ? 556 : (WIDTHS[ch] || 556);
+    }
+    return w/1000*size*(bold ? 1.03 : 1);
+  }
+  function wrap(t, size, bold, maxW, firstW){
+    var words = String(t).split(/\s+/).filter(Boolean), lines = [], cur = "";
+    var limit = firstW || maxW;
+    function pushCur(){ if(cur){ lines.push(cur); cur = ""; limit = maxW; } }
+    words.forEach(function(word){
+      while(textWidth(word, size, bold) > limit && word.length > 1){
+        var cut = word.length - 1;
+        while(cut > 1 && textWidth(word.slice(0,cut), size, bold) > limit) cut--;
+        if(cur) pushCur();
+        lines.push(word.slice(0,cut)); limit = maxW;
+        word = word.slice(cut);
+      }
+      var trial = cur ? cur+" "+word : word;
+      if(cur && textWidth(trial, size, bold) > limit){ pushCur(); cur = word; }
+      else cur = trial;
+    });
+    pushCur();
+    return lines.length ? lines : [""];
+  }
+  /* desenho: páginas de operações já posicionadas */
+  var pages = [[]], y = TOP;
+  function ops(){ return pages[pages.length-1]; }
+  function newPage(){ pages.push([]); y = TOP; }
+  function ensure(h){ if(y - h < BOTTOM && y < TOP) newPage(); }
+  function drawText(t, x, yy, size, bold, color, wordSpace){
+    ops().push("BT /"+(bold?"F2":"F1")+" "+size+" Tf "+(color||"0.10 0.10 0.16")+" rg "+
+      (wordSpace ? wordSpace.toFixed(2)+" Tw " : "0 Tw ")+
+      "1 0 0 1 "+x.toFixed(1)+" "+yy.toFixed(1)+" Tm ("+escPdf(t)+") Tj ET");
+  }
+  function drawLine(x1, yy, x2, color, width){
+    ops().push("q "+(color||"0.55 0.55 0.62")+" RG "+(width||0.7)+" w "+
+      x1.toFixed(1)+" "+yy.toFixed(1)+" m "+x2.toFixed(1)+" "+yy.toFixed(1)+" l S Q");
+  }
+  function justified(t, size, leading, indent){
+    var maxW = CONTENT_W - (indent||0);
+    var lines = wrap(t, size, false, maxW);
+    lines.forEach(function(line, idx){
+      ensure(leading);
+      var ws = 0;
+      if(idx < lines.length-1){
+        var gaps = line.split(" ").length - 1;
+        if(gaps > 0) ws = Math.min(6, (maxW - textWidth(line, size, false))/gaps);
+        if(ws < 0) ws = 0;
+      }
+      drawText(line, MARGIN+(indent||0), y, size, false, null, ws);
+      y -= leading;
+    });
+  }
+  function centered(t, size, bold, color){
+    drawText(t, (PAGE_W - textWidth(t, size, bold))/2, y, size, bold, color);
+  }
+
+  /* blocos por linha do modelo: título, cada parte e cada cláusula são
+     blocos próprios mesmo sem linha em branco entre eles; linhas de
+     continuação são juntadas ao bloco anterior */
+  var blocks = [];
+  function startsBlock(line){
+    return /^(CONTRATANTE|CONTRATADO)\s*:/i.test(line) ||
+      /^\d{1,2}\.\s+\S/.test(line) || /^_{6,}$/.test(line) ||
+      /^E, por estarem de acordo/i.test(line) ||
+      (blocks.length === 0 && line === line.toUpperCase() && line.length <= 80);
+  }
+  var prevBlank = true;
+  clean.split("\n").forEach(function(raw){
+    var line = raw.trim();
+    if(!line){ prevBlank = true; return; }
+    /* só é linha de assinatura se a linha for só traços; traços no meio
+       do texto são campo vazio (ex.: CPF/CNPJ ____________________) */
+    if(/^_{6,}$/.test(line)){ blocks.push({kind:"sigline"}); prevBlank = false; return; }
+    var last = blocks[blocks.length-1];
+    if(last && last.kind === "text" && !prevBlank && !startsBlock(line) &&
+       !/^(CONTRATANTE|CONTRATADO)\s*:/i.test(last.text) &&
+       last.text !== last.text.toUpperCase()){
+      last.text += " " + line;
+    } else blocks.push({kind:"text", text:line});
+    prevBlank = false;
+  });
+
+  var titleDone = false, parties = [], rest = [];
+  blocks.forEach(function(b, i){
+    if(!titleDone && b.kind==="text" && i===0 &&
+       b.text === b.text.toUpperCase() && b.text.length <= 80){
+      b.kind = "title"; titleDone = true; rest.push(b); return;
+    }
+    if(b.kind==="text" && /^(CONTRATANTE|CONTRATADO)\s*:/i.test(b.text)) parties.push(b);
+    else rest.push(b);
+  });
+  /* título */
+  rest = rest.filter(function(b){
+    if(b.kind !== "title") return true;
+    var lines = wrap(b.text, 15, true, CONTENT_W);
+    lines.forEach(function(line){ ensure(20); centered(line, 15, true, "0.09 0.11 0.38"); y -= 20; });
+    y -= 2;
+    drawLine(MARGIN+90, y, PAGE_W-MARGIN-90, "0.85 0.64 0.25", 1.6);
+    y -= 22;
+    return false;
+  });
+  /* bloco das partes */
+  if(parties.length){
+    var partyLines = parties.map(function(b){
+      var m = b.text.match(/^([^:]{3,30}:)\s*(.*)$/);
+      var label = m ? m[1].toUpperCase() : "";
+      var body = m ? m[2] : b.text;
+      var firstW = CONTENT_W - 28 - (label ? textWidth(label+" ", 11, true) : 0);
+      return {label:label, lines:wrap(body, 11, false, CONTENT_W-28, firstW)};
+    });
+    var boxH = 18 + partyLines.reduce(function(acc, p, idx){
+      return acc + p.lines.length*15 + (idx ? 10 : 0);
+    }, 0);
+    ensure(boxH + 14);
+    ops().push("q 0.96 0.96 0.99 rg 0.78 0.78 0.88 RG 0.8 w "+
+      MARGIN+" "+(y-boxH+14).toFixed(1)+" "+CONTENT_W+" "+boxH.toFixed(1)+" re B Q");
+    y -= 8;
+    partyLines.forEach(function(p, idx){
+      if(idx) y -= 10;
+      p.lines.forEach(function(line, li){
+        if(li===0 && p.label){
+          drawText(p.label, MARGIN+14, y, 11, true, "0.09 0.11 0.38");
+          drawText(line, MARGIN+14+textWidth(p.label+" ", 11, true), y, 11, false);
+        } else drawText(line, MARGIN+14, y, 11, false);
+        y -= 15;
+      });
+    });
+    y -= 24;
+  }
+  /* demais blocos */
+  var hasWitness = /testemunha/i.test(clean);
+  var sigPending = false;
+  rest.forEach(function(b, idx){
+    if(b.kind === "sigline"){ sigPending = true; return; }
+    var t = b.text;
+    var clause = t.match(/^(\d{1,2})\.\s+(.*)$/);
+    if(clause){
+      var dash = clause[2].indexOf(" - ");
+      var head = dash > 0 && dash <= 46 ? clause[1]+". "+clause[2].slice(0,dash) : "";
+      var body = head ? clause[2].slice(dash+3) : clause[2];
+      ensure(head ? 52 : 34);
+      if(head){
+        drawText(head.toUpperCase(), MARGIN, y, 11.5, true, "0.09 0.11 0.38");
+        y -= 17;
+        justified(body, 11, 15.5, 0);
+      } else {
+        justified(clause[1]+". "+body, 11, 15.5, 0);
+      }
+      y -= 9;
+      return;
+    }
+    if(sigPending){
+      /* nome sob a linha de assinatura, bloco mantido junto */
+      ensure(50);
+      y -= 22;
+      drawLine(MARGIN+40, y+12, PAGE_W-MARGIN-40, "0.35 0.35 0.45", 0.9);
+      var nameLines = wrap(t, 11, false, CONTENT_W-80);
+      nameLines.forEach(function(line){
+        centered(line, 11, false);
+        y -= 15;
+      });
+      y -= 10;
+      sigPending = false;
+      return;
+    }
+    if(/^E, por estarem de acordo/i.test(t)){
+      /* fecha o contrato: tenta manter fechamento+assinaturas juntos */
+      if(y - BOTTOM < 218 && y < TOP) newPage();
+      y -= 4;
+      justified(t, 11, 15.5, 0);
+      y -= 10;
+      return;
+    }
+    justified(t, 11, 15.5, 0);
+    y -= 9;
+  });
+  if(sigPending){
+    ensure(50); y -= 22;
+    drawLine(MARGIN+40, y+12, PAGE_W-MARGIN-40, "0.35 0.35 0.45", 0.9);
+    y -= 29;
+  }
+  /* testemunhas */
+  if(!hasWitness){
+    ensure(84);
+    y -= 6;
+    drawText("TESTEMUNHAS", MARGIN, y, 11.5, true, "0.09 0.11 0.38");
+    y -= 34;
+    var colW = (CONTENT_W - 36)/2;
+    [0,1].forEach(function(i){
+      var x = MARGIN + i*(colW+36);
+      drawLine(x, y+14, x+colW, "0.35 0.35 0.45", 0.9);
+      drawText("Testemunha "+(i+1), x, y, 10.5, false);
+      drawText("Nome/CPF: ______________________", x, y-16, 10, false, "0.35 0.35 0.45");
+    });
+    y -= 34;
+  }
+
+  function fitLogo(maxW, maxH){
+    var s = Math.min(maxW/logo.width, maxH/logo.height);
+    return {w:logo.width*s, h:logo.height*s};
+  }
+  var objects = [];
+  var firstPageId = 9;
+  var imageId = 7;
+  objects[1] = "<< /Type /Catalog /Pages 2 0 R >>";
+  objects[2] = "<< /Type /Pages /Kids ["+
+    pages.map(function(_,i){ return (firstPageId+i*2)+" 0 R"; }).join(" ")+
+    "] /Count "+pages.length+" >>";
+  objects[3] = "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>";
+  objects[4] = "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>";
+  objects[5] = "<< /Type /ExtGState /ca 0.05 /CA 0.05 >>";
+  objects[6] = "<< /Type /ExtGState /ca 1 /CA 1 >>";
+  objects[8] = "<< /Type /ExtGState /ca 0.09 /CA 0.09 >>";
+  if(logo){
+    objects[imageId] = "<< /Type /XObject /Subtype /Image /Width "+logo.width+
+      " /Height "+logo.height+" /ColorSpace /DeviceRGB /BitsPerComponent 8 "+
+      "/Filter /DCTDecode /Length "+logo.data.length+" >>\nstream\n"+logo.data+"\nendstream";
+  } else objects[imageId] = "<< >>";
+  pages.forEach(function(pageOps, i){
+    var contentId = firstPageId + i*2 + 1;
+    objects[firstPageId+i*2] = "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] "+
+      "/Resources << /Font << /F1 3 0 R /F2 4 0 R >> "+
+      "/ExtGState << /GSW 5 0 R /GS1 6 0 R /GST 8 0 R >> "+
+      (logo ? "/XObject << /Im1 "+imageId+" 0 R >> " : "")+
+      ">> /Contents "+contentId+" 0 R >>";
+    var stream = "";
+    if(logo){
+      var wm = fitLogo(330, 330);
+      stream += "q /GSW gs "+wm.w.toFixed(1)+" 0 0 "+wm.h.toFixed(1)+" "+
+        ((PAGE_W-wm.w)/2).toFixed(1)+" "+((PAGE_H-wm.h)/2).toFixed(1)+" cm /Im1 Do Q /GS1 gs ";
+      var head = fitLogo(190, 52);
+      stream += "q "+head.w.toFixed(1)+" 0 0 "+head.h.toFixed(1)+" "+
+        ((PAGE_W-head.w)/2).toFixed(1)+" "+(PAGE_H-34-head.h).toFixed(1)+" cm /Im1 Do Q ";
+      stream += "q 0.85 0.64 0.25 RG 1.1 w "+MARGIN+" "+(PAGE_H-96)+" m "+
+        (PAGE_W-MARGIN)+" "+(PAGE_H-96)+" l S Q ";
+    } else if(watermarkText){
+      /* sem logomarca: nome da banda translúcido e inclinado no centro */
+      var wmName = String(watermarkText).trim() || "Palco na Mão";
+      var wmSize = 46;
+      while(wmSize > 20 && textWidth(wmName, wmSize, true) > 470) wmSize -= 2;
+      var wmLines = wrap(wmName, wmSize, true, 470);
+      var cos = 0.9511, sin = -0.3090; /* -18 graus */
+      stream += "q /GST gs ";
+      wmLines.forEach(function(line, li){
+        var lw = textWidth(line, wmSize, true);
+        var dy = ((wmLines.length-1)/2 - li) * wmSize * 1.18;
+        var ex = PAGE_W/2 - (cos*lw/2 - sin*wmSize*0.35) - sin*dy;
+        var fy = PAGE_H/2 - (sin*lw/2 + cos*wmSize*0.35) + cos*dy;
+        stream += "BT /F2 "+wmSize+" Tf 0.13 0.08 0.37 rg 0 Tw "+
+          cos+" "+sin+" "+(-sin)+" "+cos+" "+ex.toFixed(1)+" "+fy.toFixed(1)+
+          " Tm ("+escPdf(line)+") Tj ET ";
+      });
+      stream += "Q /GS1 gs ";
+    }
+    stream += pageOps.join(" ");
+    /* rodapé: linha, logo centralizada e número da página */
+    stream += " q 0.78 0.78 0.88 RG 0.8 w "+MARGIN+" 62 m "+(PAGE_W-MARGIN)+" 62 l S Q";
+    if(logo){
+      var foot = fitLogo(110, 30);
+      stream += " q "+foot.w.toFixed(1)+" 0 0 "+foot.h.toFixed(1)+" "+
+        ((PAGE_W-foot.w)/2).toFixed(1)+" "+(54-foot.h).toFixed(1)+" cm /Im1 Do Q";
+    }
+    var pageLabel = "Página "+(i+1)+" de "+pages.length;
+    stream += " BT /F1 9 Tf 0.45 0.45 0.55 rg 0 Tw 1 0 0 1 "+
+      (PAGE_W-MARGIN-textWidth(pageLabel, 9, false)).toFixed(1)+
+      " 40 Tm ("+escPdf(pageLabel)+") Tj ET";
+    objects[contentId] = "<< /Length "+stream.length+" >>\nstream\n"+stream+"\nendstream";
+  });
+  return assemblePdf(objects);
+}
+/* ---------- PDF do recibo: folha A4 profissional ----------
+   Logomarca no cabeçalho e no rodapé, marca d'água suave (logo ou nome
+   do grupo), nome do grupo, título, valor em destaque com extenso,
+   quadro de dados, declaração justificada e assinatura. */
+function receiptPdfBlob(d, logo){
+  var PAGE_W = 595, PAGE_H = 842;
+  var MARGIN = 64, CONTENT_W = PAGE_W - MARGIN*2;
+  var TOP = logo ? 714 : 764, BOTTOM = 84;
+  var NAVY = "0.09 0.11 0.38", GOLD = "0.85 0.64 0.25", GRAY = "0.33 0.33 0.45";
+  function clean(t){
+    return String(t||"").replace(/[\u2013\u2014]/g,"-").replace(/[\u2018\u2019]/g,"'")
+      .replace(/[\u201C\u201D]/g,'"').replace(/\u2026/g,"...");
+  }
+  function escPdf(t){
+    return clean(t).replace(/\\/g,"\\\\").replace(/\(/g,"\\(").replace(/\)/g,"\\)");
+  }
+  var WIDTHS = {" ":278,"!":278,'"':355,"#":556,"$":556,"%":889,"&":667,"'":191,
+    "(":333,")":333,"*":389,"+":584,",":278,"-":333,".":278,"/":278,":":278,
+    ";":278,"<":584,"=":584,">":584,"?":556,"@":1015,"[":278,"\\":278,"]":278,
+    "^":469,"_":556,"`":222,"{":334,"|":260,"}":334,"~":584,
+    A:667,B:667,C:722,D:722,E:667,F:611,G:778,H:722,I:278,J:500,K:667,L:556,
+    M:833,N:722,O:778,P:667,Q:778,R:722,S:667,T:611,U:722,V:667,W:944,X:667,
+    Y:667,Z:611,a:556,b:556,c:500,d:556,e:556,f:278,g:556,h:556,i:222,j:222,
+    k:500,l:222,m:833,n:556,o:556,p:556,q:556,r:333,s:500,t:278,u:556,v:500,
+    w:722,x:500,y:500,z:500};
+  function baseChar(ch){
+    var map = {"á":"a","à":"a","â":"a","ã":"a","ä":"a","é":"e","è":"e","ê":"e","ë":"e",
+      "í":"i","ì":"i","î":"i","ï":"i","ó":"o","ò":"o","ô":"o","õ":"o","ö":"o",
+      "ú":"u","ù":"u","û":"u","ü":"u","ç":"c","ñ":"n",
+      "Á":"A","À":"A","Â":"A","Ã":"A","Ä":"A","É":"E","È":"E","Ê":"E","Ë":"E",
+      "Í":"I","Ì":"I","Î":"I","Ï":"I","Ó":"O","Ò":"O","Ô":"O","Õ":"O","Ö":"O",
+      "Ú":"U","Ù":"U","Û":"U","Ü":"U","Ç":"C","Ñ":"N"};
+    return map[ch] || ch;
+  }
+  function textWidth(t, size, bold){
+    var w = 0, s = clean(t);
+    for(var i=0;i<s.length;i++){
+      var ch = baseChar(s[i]);
+      w += (ch>="0" && ch<="9") ? 556 : (WIDTHS[ch] || 556);
+    }
+    return w/1000*size*(bold ? 1.03 : 1);
+  }
+  function wrap(t, size, bold, maxW){
+    var words = clean(t).split(/\s+/).filter(Boolean), lines = [], cur = "";
+    words.forEach(function(word){
+      while(textWidth(word, size, bold) > maxW && word.length > 1){
+        var cut = word.length - 1;
+        while(cut > 1 && textWidth(word.slice(0,cut), size, bold) > maxW) cut--;
+        if(cur){ lines.push(cur); cur = ""; }
+        lines.push(word.slice(0,cut));
+        word = word.slice(cut);
+      }
+      var trial = cur ? cur+" "+word : word;
+      if(cur && textWidth(trial, size, bold) > maxW){ lines.push(cur); cur = word; }
+      else cur = trial;
+    });
+    if(cur) lines.push(cur);
+    return lines.length ? lines : [""];
+  }
+  var pages = [[]], y = TOP;
+  function ops(){ return pages[pages.length-1]; }
+  function newPage(){ pages.push([]); y = TOP; }
+  function ensure(h){ if(y - h < BOTTOM && y < TOP) newPage(); }
+  function drawText(t, x, yy, size, font, color, wordSpace, charSpace){
+    ops().push("BT /"+font+" "+size+" Tf "+(color||"0.10 0.10 0.16")+" rg "+
+      (wordSpace ? wordSpace.toFixed(2) : "0")+" Tw "+
+      (charSpace ? charSpace.toFixed(2) : "0")+" Tc "+
+      "1 0 0 1 "+x.toFixed(1)+" "+yy.toFixed(1)+" Tm ("+escPdf(t)+") Tj ET");
+  }
+  function drawLine(x1, yy, x2, color, width){
+    ops().push("q "+(color||"0.55 0.55 0.62")+" RG "+(width||0.7)+" w "+
+      x1.toFixed(1)+" "+yy.toFixed(1)+" m "+x2.toFixed(1)+" "+yy.toFixed(1)+" l S Q");
+  }
+  function centered(t, size, font, color, charSpace){
+    var w = textWidth(t, size, font === "F2") +
+      (charSpace ? charSpace*(clean(t).length-1) : 0);
+    drawText(t, (PAGE_W-w)/2, y, size, font, color, 0, charSpace);
+  }
+  function centeredWrapped(t, size, font, color, leading, maxW){
+    wrap(t, size, font === "F2", maxW || CONTENT_W).forEach(function(line){
+      ensure(leading);
+      centered(line, size, font, color);
+      y -= leading;
+    });
+  }
+  function justified(t, size, leading){
+    var lines = wrap(t, size, false, CONTENT_W);
+    lines.forEach(function(line, idx){
+      ensure(leading);
+      var ws = 0;
+      if(idx < lines.length-1){
+        var gaps = line.split(" ").length - 1;
+        if(gaps > 0) ws = Math.max(0, Math.min(6, (CONTENT_W-textWidth(line,size,false))/gaps));
+      }
+      drawText(line, MARGIN, y, size, "F1", null, ws);
+      y -= leading;
+    });
+  }
+
+  /* cabeçalho do documento: grupo, título e resumo */
+  if(d.group){
+    centeredWrapped(d.group, 15, "F2", NAVY, 19);
+    y -= 14;
+  }
+  ensure(30);
+  centered("RECIBO", 24, "F2", NAVY, 7);
+  y -= 14;
+  drawLine(MARGIN+90, y, PAGE_W-MARGIN-90, GOLD, 1.8);
+  y -= 24;
+  centeredWrapped(d.tipo+"  ·  "+d.forma+(d.cidade ? "  ·  "+d.cidade : "")+"  ·  "+fmtDate(d.data),
+    10.5, "F1", GRAY, 15);
+  y -= 16;
+
+  /* valor em destaque, com extenso */
+  var extLines = wrap("("+d.extenso+")", 10.5, false, CONTENT_W-48);
+  var valueBoxH = 34 + 34 + extLines.length*15 + 14;
+  ensure(valueBoxH + 18);
+  ops().push("q 0.96 0.96 0.99 rg "+GOLD+" RG 1.1 w "+
+    MARGIN+" "+(y-valueBoxH+22).toFixed(1)+" "+CONTENT_W+" "+valueBoxH.toFixed(1)+" re B Q");
+  y -= 4;
+  centered("VALOR RECEBIDO", 9.5, "F2", "0.60 0.38 0.02", 2);
+  y -= 34;
+  centered(d.valorFmt, 27, "F2", NAVY);
+  y -= 22;
+  extLines.forEach(function(line){
+    centered(line, 10.5, "F3", "0.20 0.20 0.29");
+    y -= 15;
+  });
+  y -= 26;
+
+  /* quadro de dados */
+  var rows = [["Recebi de", d.pagador]];
+  if(d.doc) rows.push(["CPF/CNPJ", d.doc]);
+  rows.push(["Referente a", d.referente],
+    ["Tipo", d.tipo],
+    ["Forma de pagamento", d.forma],
+    ["Recebido por", d.assinatura+(d.group && d.assinatura !== d.group ? " ("+d.group+")" : "")],
+    ["Data", d.dataLong]);
+  if(d.cidade) rows.push(["Cidade", d.cidade]);
+  var labelW = 138, valueW = CONTENT_W - 32 - labelW;
+  var rowData = rows.map(function(r){
+    var lines = wrap(r[1], 11, false, valueW);
+    return {label:r[0], lines:lines, h:lines.length*15 + 16};
+  });
+  var detailsH = rowData.reduce(function(a,r){ return a+r.h; }, 0) + 8;
+  ensure(Math.min(detailsH, 220) + 16);
+  var detailsTop = y + 8;
+  /* fundo do quadro só quando cabe inteiro na página; senão, linha a linha */
+  var boxFits = detailsTop - detailsH >= BOTTOM - 8;
+  if(boxFits){
+    ops().push("q 1 1 1 rg 0.78 0.78 0.88 RG 0.8 w "+
+      MARGIN+" "+(detailsTop-detailsH).toFixed(1)+" "+CONTENT_W+" "+detailsH.toFixed(1)+" re B Q");
+  }
+  rowData.forEach(function(r, idx){
+    if(boxFits){
+      drawText(r.label, MARGIN+16, y-11, 11, "F2", NAVY);
+      r.lines.forEach(function(line, li){
+        drawText(line, MARGIN+16+labelW, y-11-li*15, 11, "F1");
+      });
+      y -= r.h;
+    } else {
+      /* quadro maior que a página: flui linha a linha, sem cortar */
+      r.lines.forEach(function(line, li){
+        ensure(30);
+        if(li === 0) drawText(r.label, MARGIN+16, y-11, 11, "F2", NAVY);
+        drawText(line, MARGIN+16+labelW, y-11, 11, "F1");
+        y -= 15;
+      });
+      y -= 12;
+    }
+    if(idx < rowData.length-1)
+      drawLine(MARGIN+16, y+5, PAGE_W-MARGIN-16, "0.85 0.85 0.92", 0.6);
+  });
+  y -= 26;
+
+  /* declaração, cidade/data e assinatura */
+  justified(d.declaration, 11.5, 16.5);
+  y -= 18;
+  ensure(96);
+  var dateLine = (d.cidade || "____________________")+", "+d.dataLong+".";
+  drawText(dateLine, PAGE_W-MARGIN-textWidth(dateLine, 11.5, false), y, 11.5, "F1");
+  y -= 58;
+  drawLine(MARGIN+50, y+14, PAGE_W-MARGIN-50, "0.35 0.35 0.45", 0.9);
+  centeredWrapped(d.assinatura, 11.5, "F2", NAVY, 15, CONTENT_W-100);
+  if(d.group && d.assinatura !== d.group)
+    centeredWrapped(d.group, 10.5, "F1", GRAY, 14, CONTENT_W-100);
+
+  function fitLogo(maxW, maxH){
+    var s = Math.min(maxW/logo.width, maxH/logo.height);
+    return {w:logo.width*s, h:logo.height*s};
+  }
+  var objects = [];
+  var firstPageId = 10, imageId = 7;
+  objects[1] = "<< /Type /Catalog /Pages 2 0 R >>";
+  objects[2] = "<< /Type /Pages /Kids ["+
+    pages.map(function(_,i){ return (firstPageId+i*2)+" 0 R"; }).join(" ")+
+    "] /Count "+pages.length+" >>";
+  objects[3] = "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>";
+  objects[4] = "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>";
+  objects[5] = "<< /Type /ExtGState /ca 0.05 /CA 0.05 >>";
+  objects[6] = "<< /Type /ExtGState /ca 1 /CA 1 >>";
+  objects[8] = "<< /Type /ExtGState /ca 0.09 /CA 0.09 >>";
+  objects[9] = "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Oblique /Encoding /WinAnsiEncoding >>";
+  if(logo){
+    objects[imageId] = "<< /Type /XObject /Subtype /Image /Width "+logo.width+
+      " /Height "+logo.height+" /ColorSpace /DeviceRGB /BitsPerComponent 8 "+
+      "/Filter /DCTDecode /Length "+logo.data.length+" >>\nstream\n"+logo.data+"\nendstream";
+  } else objects[imageId] = "<< >>";
+  pages.forEach(function(pageOps, i){
+    var contentId = firstPageId + i*2 + 1;
+    objects[firstPageId+i*2] = "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] "+
+      "/Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 9 0 R >> "+
+      "/ExtGState << /GSW 5 0 R /GS1 6 0 R /GST 8 0 R >> "+
+      (logo ? "/XObject << /Im1 "+imageId+" 0 R >> " : "")+
+      ">> /Contents "+contentId+" 0 R >>";
+    var stream = "", watermark = "";
+    if(logo){
+      var wm = fitLogo(330, 330);
+      /* recorte oval suave: foto/logo opaca não vira um retângulo na folha */
+      var cx = PAGE_W/2, cy = PAGE_H/2, rx = wm.w/2, ry = wm.h/2, k = 0.5523;
+      watermark = " q "+(cx+rx).toFixed(1)+" "+cy.toFixed(1)+" m "+
+        (cx+rx).toFixed(1)+" "+(cy+k*ry).toFixed(1)+" "+(cx+k*rx).toFixed(1)+" "+(cy+ry).toFixed(1)+" "+cx.toFixed(1)+" "+(cy+ry).toFixed(1)+" c "+
+        (cx-k*rx).toFixed(1)+" "+(cy+ry).toFixed(1)+" "+(cx-rx).toFixed(1)+" "+(cy+k*ry).toFixed(1)+" "+(cx-rx).toFixed(1)+" "+cy.toFixed(1)+" c "+
+        (cx-rx).toFixed(1)+" "+(cy-k*ry).toFixed(1)+" "+(cx-k*rx).toFixed(1)+" "+(cy-ry).toFixed(1)+" "+cx.toFixed(1)+" "+(cy-ry).toFixed(1)+" c "+
+        (cx+k*rx).toFixed(1)+" "+(cy-ry).toFixed(1)+" "+(cx+rx).toFixed(1)+" "+(cy-k*ry).toFixed(1)+" "+(cx+rx).toFixed(1)+" "+cy.toFixed(1)+" c "+
+        "h W n /GSW gs "+wm.w.toFixed(1)+" 0 0 "+wm.h.toFixed(1)+" "+
+        ((PAGE_W-wm.w)/2).toFixed(1)+" "+((PAGE_H-wm.h)/2).toFixed(1)+" cm /Im1 Do Q /GS1 gs";
+      var head = fitLogo(190, 52);
+      stream += "q "+head.w.toFixed(1)+" 0 0 "+head.h.toFixed(1)+" "+
+        ((PAGE_W-head.w)/2).toFixed(1)+" "+(PAGE_H-34-head.h).toFixed(1)+" cm /Im1 Do Q ";
+      stream += "q "+GOLD+" RG 1.1 w "+MARGIN+" "+(PAGE_H-96)+" m "+
+        (PAGE_W-MARGIN)+" "+(PAGE_H-96)+" l S Q ";
+    } else {
+      var wmName = (d.group || d.assinatura || "Palco na Mão").trim();
+      var wmSize = 46;
+      while(wmSize > 20 && textWidth(wmName, wmSize, true) > 470) wmSize -= 2;
+      var wmLines = wrap(wmName, wmSize, true, 470);
+      var cos = 0.9511, sin = -0.3090;
+      watermark = " q /GST gs ";
+      wmLines.forEach(function(line, li){
+        var lw = textWidth(line, wmSize, true);
+        var dy = ((wmLines.length-1)/2 - li) * wmSize * 1.18;
+        var ex = PAGE_W/2 - (cos*lw/2 - sin*wmSize*0.35) - sin*dy;
+        var fy = PAGE_H/2 - (sin*lw/2 + cos*wmSize*0.35) + cos*dy;
+        watermark += "BT /F2 "+wmSize+" Tf 0.13 0.08 0.37 rg 0 Tw 0 Tc "+
+          cos+" "+sin+" "+(-sin)+" "+cos+" "+ex.toFixed(1)+" "+fy.toFixed(1)+
+          " Tm ("+escPdf(line)+") Tj ET ";
+      });
+      watermark += "Q /GS1 gs";
+    }
+    stream += pageOps.join(" ");
+    /* marca d'água por cima dos quadros, bem suave, para aparecer na folha */
+    stream += watermark;
+    /* rodapé: linha, nome do grupo, logo e página */
+    stream += " q 0.78 0.78 0.88 RG 0.8 w "+MARGIN+" 62 m "+(PAGE_W-MARGIN)+" 62 l S Q";
+    if(d.group){
+      var footName = d.group;
+      while(footName.length > 4 && textWidth(footName, 9.5, true) > 168)
+        footName = footName.slice(0,-2).replace(/\s+\S*$/,"");
+      if(footName !== d.group) footName += "...";
+      stream += " BT /F2 9.5 Tf "+NAVY+" rg 0 Tw 0 Tc 1 0 0 1 "+MARGIN+
+        " 44 Tm ("+escPdf(footName)+") Tj ET";
+    }
+    if(logo){
+      var foot = fitLogo(110, 30);
+      stream += " q "+foot.w.toFixed(1)+" 0 0 "+foot.h.toFixed(1)+" "+
+        ((PAGE_W-foot.w)/2).toFixed(1)+" "+(54-foot.h).toFixed(1)+" cm /Im1 Do Q";
+    }
+    var pageLabel = "Página "+(i+1)+" de "+pages.length;
+    stream += " BT /F1 9 Tf 0.45 0.45 0.55 rg 0 Tw 0 Tc 1 0 0 1 "+
+      (PAGE_W-MARGIN-textWidth(pageLabel, 9, false)).toFixed(1)+
+      " 44 Tm ("+escPdf(pageLabel)+") Tj ET";
+    objects[contentId] = "<< /Length "+stream.length+" >>\nstream\n"+stream+"\nendstream";
+  });
+  return assemblePdf(objects);
+}
+function pdfBlob(text, logo, options){
+  if(options && options.contract)
+    return contractPdfBlob(text, logo, options.watermarkText || "");
+  if(options && options.receipt)
+    return receiptPdfBlob(options.data, logo);
+  return pdfBlobLegacy(text, logo);
+}
+/* ---------- PDF: gerar, baixar e compartilhar ----------
+   O arquivo é gerado aqui mesmo, sem biblioteca externa.
+   A logomarca é decodificada ANTES do toque (prepareLogoForPdf, chamado
+   ao abrir/editar o contrato) para o clique gerar e entregar o PDF de
+   imediato, dentro do gesto do usuário: no iPhone Safari e no Android
+   Chrome, download/compartilhamento disparado depois de uma espera
+   assíncrona é bloqueado silenciosamente. Se a logo ainda não estiver
+   pronta, abre a folha "PDF pronto" para o próximo toque entregar. */
+var logoPdfCache = {}; /* src -> {status:"loading"|"ready"|"error", logo, waiters:[]} */
+function prepareLogoForPdf(src){
+  if(!src) return;
+  var entry = logoPdfCache[src];
+  if(entry) return;
+  entry = logoPdfCache[src] = {status:"loading", logo:null, waiters:[]};
+  var img = new Image();
+  img.onload = function(){
+    try{
+      var max = 720, scale = Math.min(1, max / Math.max(img.width, img.height));
+      var canvas = document.createElement("canvas");
+      canvas.width = Math.max(1, Math.round(img.width * scale));
+      canvas.height = Math.max(1, Math.round(img.height * scale));
+      var ctx = canvas.getContext("2d");
+      ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      var b64 = canvas.toDataURL("image/jpeg", 0.88).split(",")[1] || "";
+      var bin = atob(b64), data = "";
+      for(var i=0;i<bin.length;i+=8192) data += bin.slice(i, i+8192);
+      entry.logo = {data:data, width:canvas.width, height:canvas.height};
+      entry.status = "ready";
+    }catch(e){ entry.status = "error"; }
+    entry.waiters.splice(0).forEach(function(fn){ fn(entry.logo); });
+  };
+  img.onerror = function(){
+    entry.status = "error";
+    entry.waiters.splice(0).forEach(function(fn){ fn(null); });
+  };
+  img.src = src;
+}
+function readyLogoForPdf(src){
+  /* {ready:true, logo} se já dá para gerar no toque; senão {ready:false} */
+  if(!src) return {ready:true, logo:null};
+  var entry = logoPdfCache[src];
+  if(entry && entry.status !== "loading") return {ready:true, logo:entry.logo};
+  prepareLogoForPdf(src);
+  return {ready:false, logo:null};
+}
+function whenLogoReady(src, fn){
+  if(!src){ fn(null); return; }
+  prepareLogoForPdf(src);
+  var entry = logoPdfCache[src];
+  if(entry.status !== "loading") fn(entry.logo);
+  else entry.waiters.push(fn);
+}
+function pdfFileName(base, who, dateISO){
+  var slug = String(who||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"")
+    .toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,40);
+  return base + (slug ? "-"+slug : "") + (dateISO ? "-"+dateISO : "") + ".pdf";
+}
+var pdfReady = null; /* {blob, url, filename, title} da folha "PDF pronto" */
+function makePdfFile(blob, filename){
+  try{ return new File([blob], filename, {type:"application/pdf"}); }
+  catch(e){ return null; }
+}
+function canSharePdfFile(file){
+  return !!(file && navigator.share && navigator.canShare &&
+    navigator.canShare({files:[file]}));
+}
+function sharePdfBlob(blob, filename, title, onFallback){
+  var file = makePdfFile(blob, filename);
+  if(canSharePdfFile(file)){
+    navigator.share({files:[file], title:title}).then(function(){
+      toast("PDF compartilhado ✓");
+    }, function(err){
+      if(err && err.name === "AbortError") return;
+      if(onFallback) onFallback();
+    });
+    return true;
+  }
+  return false;
+}
+function openPdfSheet(blob, filename, title){
+  if(pdfReady && pdfReady.url) URL.revokeObjectURL(pdfReady.url);
+  pdfReady = {blob:blob, url:URL.createObjectURL(blob), filename:filename, title:title};
+  $("pdfSheetTitle").textContent = title + " pronto";
+  $("pdfHint").textContent = "Arquivo " + filename + " gerado (" +
+    Math.max(1, Math.round(blob.size/1024)) + " KB). Toque em uma opção:";
+  $("pdfOpenBtn").href = pdfReady.url;
+  $("pdfOverlay").classList.add("open");
+}
+function closePdfSheet(){ $("pdfOverlay").classList.remove("open"); }
+$("pdfClose").addEventListener("click", closePdfSheet);
+$("pdfCloseBtn").addEventListener("click", closePdfSheet);
+$("pdfOverlay").addEventListener("click", function(e){ if(e.target===this) closePdfSheet(); });
+$("pdfDownloadBtn").addEventListener("click", function(){
+  if(!pdfReady) return;
+  downloadBlob(pdfReady.filename, pdfReady.blob);
+  toast("PDF gerado — confira em Downloads/Arquivos. Se não baixar, use Compartilhar.");
+});
+$("pdfShareBtn").addEventListener("click", function(){
+  if(!pdfReady) return;
+  var ready = pdfReady;
+  if(!sharePdfBlob(ready.blob, ready.filename, ready.title, function(){
+    downloadBlob(ready.filename, ready.blob);
+    toast("Compartilhar não abriu: PDF baixado. Anexe o arquivo onde quiser.");
+  })){
+    downloadBlob(ready.filename, ready.blob);
+    toast("Este aparelho não compartilha arquivo por aqui: PDF baixado. Anexe onde quiser.");
+  }
+});
+/* mode: "download" | "share". text/logoSrc/filename/title já resolvidos. */
+function deliverPdf(mode, text, logoSrc, filename, title, options){
+  var stateLogo = readyLogoForPdf(logoSrc);
+  if(!stateLogo.ready){
+    toast("Gerando o PDF…");
+    whenLogoReady(logoSrc, function(logo){
+      var blob;
+      try{ blob = pdfBlob(text, logo, options); }
+      catch(e){ toast("Não foi possível gerar o PDF."); return; }
+      openPdfSheet(blob, filename, title);
+    });
+    return;
+  }
+  var blob;
+  try{ blob = pdfBlob(text, stateLogo.logo, options); }
+  catch(e){ toast("Não foi possível gerar o PDF."); return; }
+  if(!blob || !blob.size){ toast("Não foi possível gerar o PDF."); return; }
+  if(mode === "share"){
+    if(sharePdfBlob(blob, filename, title, function(){
+      openPdfSheet(blob, filename, title);
+    })) return;
+    /* sem Web Share de arquivo (ex.: computador): folha com baixar/abrir */
+    openPdfSheet(blob, filename, title);
+    return;
+  }
+  downloadBlob(filename, blob);
+  toast(title + " gerado" + (stateLogo.logo ? ", com a logomarca" : "") +
+    " — confira em Downloads/Arquivos. Se não baixar, toque em Compartilhar PDF.");
+}
+function currentContractPdf(mode){
+  var fields = currentContractFields();
+  deliverPdf(mode, contractText(), contractLogoSrc(),
+    pdfFileName("contrato", fields.ctContratante || fields.ctContratado, fields.ctData),
+    "PDF do contrato", {contract:true, watermarkText:contractWatermarkName(fields)});
+}
+$("ctCopy").addEventListener("click", function(){ copyText(contractText()); });
+$("ctPrint").addEventListener("click", function(){ currentContractPdf("download"); });
+$("ctSharePdf").addEventListener("click", function(){ currentContractPdf("share"); });
+$("ctDownload").addEventListener("click", function(){
+  download("contrato.txt", contractText()); toast("Contrato baixado ✓");
+});
+$("ctWhats").addEventListener("click", function(){
+  openWhats(contractText(), $("ctFone").value);
+});
+function currentReceiptPdf(mode){
+  deliverPdf(mode, receiptText(), contractLogoSrc(),
+    pdfFileName("recibo", $("rcPagador").value, $("rcData").value), "PDF do recibo",
+    {receipt:true, data:receiptData()});
+}
+$("rcCopy").addEventListener("click", function(){ copyText(receiptText()); });
+$("rcPrint").addEventListener("click", function(){ currentReceiptPdf("download"); });
+$("rcSharePdf").addEventListener("click", function(){ currentReceiptPdf("share"); });
+$("rcDownload").addEventListener("click", function(){
+  download("recibo.txt", receiptText()); toast("Recibo baixado ✓");
+});
+$("rcWhats").addEventListener("click", function(){ openWhats(receiptText()); });
+
+/* ---------- contratos salvos ---------- */
+function findSavedContract(id){
+  if(!id) return null;
+  return state.savedContracts.find(function(c){ return c.id === id; }) || null;
+}
+function savedContractTitle(c){
+  var f = (c && c.fields) || {};
+  return (c && c.title) || f.ctContratante || f.ctContratado || "Contrato sem nome";
+}
+function snapshotContract(existing){
+  var fields = currentContractFields();
+  var now = new Date().toISOString();
+  return {
+    id: existing ? existing.id : uid(),
+    title: (fields.ctContratante || fields.ctContratado || "Contrato sem nome").trim(),
+    fields: fields,
+    template: $("ctTemplate").value || DEFAULT_TEMPLATE,
+    logo: contractLogoSrc() || "",
+    createdAt: existing && existing.createdAt ? existing.createdAt : now,
+    updatedAt: now
+  };
+}
+function saveCurrentContract(forceNew){
+  var existing = forceNew ? null : findSavedContract(state.currentSavedContractId);
+  var snap = snapshotContract(existing);
+  if(existing){
+    var idx = state.savedContracts.findIndex(function(c){ return c.id === existing.id; });
+    state.savedContracts[idx] = snap;
+  } else {
+    state.savedContracts.unshift(snap);
+  }
+  state.currentSavedContractId = snap.id;
+  save(); renderSavedContracts(); updateContract();
+  toast(existing ? "Contrato salvo atualizado ✓" : "Contrato salvo na lista ✓");
+}
+function renderSavedContracts(){
+  var box = $("savedContractList");
+  if(!box) return;
+  if(!state.savedContracts.length){
+    box.innerHTML = emptyBox("📝","Nenhum contrato salvo ainda",
+      "Preencha o contrato acima e toque em Salvar contrato.",null,null);
+    return;
+  }
+  box.innerHTML = state.savedContracts.map(function(c){
+    var f = c.fields || {};
+    prepareLogoForPdf(c.logo || "");
+    var meta = [
+      f.ctData ? "Evento em " + fmtDate(f.ctData) + (f.ctHora ? " às " + f.ctHora : "") : "Data a definir",
+      f.ctLocal, f.ctTipo,
+      "Som: " + (f.ctSom === "Contratante" ? "contratante" : "contratado"),
+      num(f.ctValor) ? money(num(f.ctValor)) : ""
+    ].filter(Boolean).join(" · ");
+    var savedWhen = c.updatedAt ? new Date(c.updatedAt) : null;
+    var savedText = savedWhen && !isNaN(savedWhen.getTime())
+      ? "Salvo em " + savedWhen.toLocaleDateString("pt-BR") : "";
+    return '<article class="item"><div class="item-top">'+dateBadge(f.ctData)+
+      '<div class="item-main"><h3>'+esc(savedContractTitle(c))+'</h3>'+
+      '<p class="meta">'+esc(meta)+"</p>"+
+      (savedText ? '<p class="meta">'+esc(savedText)+"</p>" : "")+
+      (state.currentSavedContractId === c.id
+        ? '<span class="chip chip-info">Aberto no formulário</span>' : "")+
+      "</div></div>"+
+      '<div class="item-actions">'+
+      '<button class="btn btn-soft btn-sm" type="button" data-sc-open="'+esc(c.id)+'">Abrir / editar</button>'+
+      '<button class="btn btn-gold btn-sm" type="button" data-sc-pdf="'+esc(c.id)+'">⬇️ PDF</button>'+
+      '<button class="btn btn-primary btn-sm" type="button" data-sc-share="'+esc(c.id)+'">📤 Compartilhar PDF</button>'+
+      '<button class="btn btn-danger btn-sm" type="button" data-sc-del="'+esc(c.id)+'">Excluir</button>'+
+      "</div></article>";
+  }).join("");
+}
+function openSavedContract(c){
+  if(!c) return;
+  var fields = {};
+  CT_FIELDS.forEach(function(id){
+    fields[id] = c.fields && c.fields[id] != null ? String(c.fields[id]) : "";
+  });
+  state.contract = fields;
+  state.template = c.template || DEFAULT_TEMPLATE;
+  state.contractLogo = (typeof c.logo === "string" &&
+    c.logo.indexOf("data:image/") === 0) ? c.logo : "";
+  state.currentSavedContractId = c.id;
+  $("ctLogoFile").value = "";
+  fillContractForm();
+  save(); updateContract(); renderSavedContracts();
+  showView("contrato");
+  toast("Contrato de " + savedContractTitle(c) + " aberto para editar.");
+}
+function savedContractPdf(c, mode){
+  if(!c) return;
+  var f = c.fields || {};
+  deliverPdf(mode, contractText(f, c.template || DEFAULT_TEMPLATE), c.logo || "",
+    pdfFileName("contrato", f.ctContratante || f.ctContratado, f.ctData),
+    "PDF do contrato", {contract:true, watermarkText:contractWatermarkName(f)});
+}
+$("ctSave").addEventListener("click", function(){ saveCurrentContract(false); });
+$("ctSaveNew").addEventListener("click", function(){ saveCurrentContract(true); });
+$("ctNew").addEventListener("click", function(){
+  confirmAction("Limpar os campos do formulário para um novo contrato?\n" +
+    "Os contratos da lista de salvos não são apagados. Se o contrato atual ainda não foi salvo, salve antes.",
+    function(){
+      CT_FIELDS.forEach(function(id){ $(id).value = ""; });
+      $("ctSom").value = "Contratado";
+      $("ctTipo").value = "Aniversário";
+      $("ctForma").value = "Pix";
+      state.contract = {};
+      state.currentSavedContractId = "";
+      fillContractForm();
+      save(); updateContract(); renderSavedContracts();
+      toast("Formulário limpo para um novo contrato.");
+    },
+    {title:"Novo contrato?", yesLabel:"Sim, limpar campos", yesClass:"btn-primary"});
+});
+document.addEventListener("click", function(e){
+  var b;
+  if((b = e.target.closest("[data-sc-open]")))
+    openSavedContract(findSavedContract(b.getAttribute("data-sc-open")));
+  else if((b = e.target.closest("[data-sc-pdf]")))
+    savedContractPdf(findSavedContract(b.getAttribute("data-sc-pdf")), "download");
+  else if((b = e.target.closest("[data-sc-share]")))
+    savedContractPdf(findSavedContract(b.getAttribute("data-sc-share")), "share");
+  else if((b = e.target.closest("[data-sc-del]"))){
+    var id = b.getAttribute("data-sc-del");
+    var c = findSavedContract(id);
+    confirmDelete("Excluir o contrato salvo de " + savedContractTitle(c) +
+      "? Isso apaga só esse item da lista.", function(){
+        state.savedContracts = state.savedContracts.filter(function(x){ return x.id !== id; });
+        if(state.currentSavedContractId === id) state.currentSavedContractId = "";
+        save(); renderSavedContracts(); updateContract();
+        toast("Contrato salvo excluído.");
+      });
+  }
+});
+
+/* ---------- profile ---------- */
+function fillProfileForm(){
+  $("pfName").value = state.profile.name || "";
+  $("pfType").value = state.profile.type || "Grupo";
+  $("pfCity").value = state.profile.city || "";
+}
+$("pfSave").addEventListener("click", function(){
+  state.profile.name = $("pfName").value.trim();
+  state.profile.type = $("pfType").value;
+  state.profile.city = $("pfCity").value.trim();
+  save(); renderAll(); toast("Perfil salvo ✓");
+});
+$("pfPhoto").addEventListener("change", function(){
+  var file = this.files && this.files[0];
+  if(!file) return;
+  var reader = new FileReader();
+  reader.onload = function(){
+    var img = new Image();
+    img.onload = function(){
+      var size = 320, canvas = document.createElement("canvas");
+      canvas.width = size; canvas.height = size;
+      var ctx = canvas.getContext("2d");
+      var side = Math.min(img.width, img.height);
+      ctx.drawImage(img, (img.width-side)/2, (img.height-side)/2, side, side, 0, 0, size, size);
+      state.profile.photo = canvas.toDataURL("image/jpeg", 0.85);
+      save(); renderBrand(); updateContract(); toast("Foto salva ✓");
+    };
+    img.src = reader.result;
+  };
+  reader.readAsDataURL(file);
+});
+$("pfRemovePhoto").addEventListener("click", function(){
+  state.profile.photo = ""; $("pfPhoto").value = "";
+  save(); renderBrand(); updateContract(); toast("Foto removida.");
+});
+$("eraseBtn").addEventListener("click", function(){
+  confirmDelete("Apagar TODOS os dados salvos neste navegador (agenda, financeiro, orçamentos, equipe, perfil e documentos)? Não tem volta.", function(){
+    try{ localStorage.removeItem(KEY); }catch(e){}
+    state = defaultState();
+    resetDocForms();
+    fillProfileForm(); fillContractForm(); fillReceiptForm();
+    applyTheme(); renderAll(); showView("inicio");
+    toast("Dados apagados. Começando do zero.");
+  });
+});
+
+/* ---------- backup ---------- */
+function resetDocForms(){
+  CT_FIELDS.concat(RC_FIELDS).forEach(function(id){ $(id).value = ""; });
+  $("ctTemplate").value = "";
+  $("pfPhoto").value = "";
+  $("ctLogoFile").value = "";
+}
+function syncFormsToState(){
+  /* captura também o que foi digitado e ainda não salvo (perfil, contrato, recibo) */
+  state.profile.name = $("pfName").value.trim();
+  state.profile.type = $("pfType").value;
+  state.profile.city = $("pfCity").value.trim();
+  CT_FIELDS.forEach(function(id){ state.contract[id] = $(id).value; });
+  RC_FIELDS.forEach(function(id){ state.receipt[id] = $(id).value; });
+  state.template = $("ctTemplate").value || DEFAULT_TEMPLATE;
+}
+$("backupBtn").addEventListener("click", function(){
+  syncFormsToState(); save(); renderAll();
+  var payload = {app:"palco-na-mao", version:1, exportedAt:new Date().toISOString(),
+    data:JSON.parse(JSON.stringify(state))};
+  download("palco-na-mao-backup-" + todayISO() + ".json",
+    JSON.stringify(payload, null, 2), "application/json;charset=utf-8");
+  toast("Backup baixado ✓ Guarde esse arquivo.");
+});
+function isPlainObject(v){ return !!v && typeof v==="object" && !Array.isArray(v); }
+function validateBackup(parsed){
+  if(!isPlainObject(parsed)) throw new Error("formato");
+  if(parsed.app !== undefined && parsed.app !== "palco-na-mao") throw new Error("formato");
+  var incoming = parsed.data !== undefined ? parsed.data : parsed;
+  if(!isPlainObject(incoming) || !isPlainObject(incoming.profile) ||
+     !Array.isArray(incoming.events) || !Array.isArray(incoming.musicians) ||
+     (incoming.quotes !== undefined && !Array.isArray(incoming.quotes)) ||
+     (incoming.contract !== undefined && !isPlainObject(incoming.contract)) ||
+     (incoming.savedContracts !== undefined && !Array.isArray(incoming.savedContracts)) ||
+     (incoming.receipt !== undefined && !isPlainObject(incoming.receipt)) ||
+     (incoming.template !== undefined && typeof incoming.template !== "string") ||
+     (incoming.theme !== undefined && typeof incoming.theme !== "string"))
+    throw new Error("formato");
+  ["events","quotes","musicians"].forEach(function(k){
+    (incoming[k]||[]).forEach(function(it){
+      if(!isPlainObject(it)) throw new Error("formato");
+      if(typeof it.id !== "string" || !it.id) it.id = uid();
+    });
+  });
+  var clean = defaultState();
+  clean.profile = {
+    name: typeof incoming.profile.name==="string" ? incoming.profile.name : "",
+    type: typeof incoming.profile.type==="string" ? incoming.profile.type : "Grupo",
+    city: typeof incoming.profile.city==="string" ? incoming.profile.city : "",
+    photo: (typeof incoming.profile.photo==="string" &&
+      incoming.profile.photo.indexOf("data:image/")===0) ? incoming.profile.photo : ""
+  };
+  clean.events = incoming.events;
+  clean.quotes = incoming.quotes || [];
+  clean.musicians = incoming.musicians;
+  clean.musicians.forEach(function(m){
+    m.category = m.category==="Staff/Roadie" ? "Staff/Roadie" : "Músico";
+  });
+  clean.theme = (incoming.theme==="dark" || incoming.theme==="light") ? incoming.theme : "";
+  clean.contract = incoming.contract || {};
+  clean.contractLogo = (typeof incoming.contractLogo==="string" &&
+    incoming.contractLogo.indexOf("data:image/")===0) ? incoming.contractLogo : "";
+  clean.receipt = incoming.receipt || {};
+  clean.template = incoming.template || DEFAULT_TEMPLATE;
+  clean.savedContracts = (incoming.savedContracts || [])
+    .filter(function(c){ return isPlainObject(c); })
+    .map(function(c){
+      var fields = {};
+      if(isPlainObject(c.fields)){
+        Object.keys(c.fields).forEach(function(k){
+          if(typeof c.fields[k] === "string" || typeof c.fields[k] === "number")
+            fields[k] = String(c.fields[k]);
+        });
+      }
+      return {
+        id: (typeof c.id === "string" && c.id) ? c.id : uid(),
+        title: typeof c.title === "string" ? c.title : "",
+        fields: fields,
+        template: typeof c.template === "string" && c.template ? c.template : DEFAULT_TEMPLATE,
+        logo: (typeof c.logo === "string" && c.logo.indexOf("data:image/")===0) ? c.logo : "",
+        createdAt: typeof c.createdAt === "string" ? c.createdAt : "",
+        updatedAt: typeof c.updatedAt === "string" ? c.updatedAt : ""
+      };
+    });
+  clean.currentSavedContractId =
+    clean.savedContracts.some(function(c){ return c.id === incoming.currentSavedContractId; })
+      ? incoming.currentSavedContractId : "";
+  return clean;
+}
+$("restoreFile").addEventListener("change", function(){
+  var file = this.files && this.files[0];
+  this.value = "";
+  if(!file) return; /* cancelou: nada muda */
+  if(file.size > 15*1024*1024){
+    toast("Arquivo muito grande para um backup. Nada foi alterado.");
+    return;
+  }
+  var reader = new FileReader();
+  reader.onerror = function(){
+    toast("Não foi possível ler o arquivo. Nada foi alterado.");
+  };
+  reader.onload = function(){
+    var restored, exportedAt = "";
+    try{
+      var parsed = JSON.parse(reader.result);
+      if(isPlainObject(parsed) && typeof parsed.exportedAt==="string")
+        exportedAt = parsed.exportedAt;
+      restored = validateBackup(parsed);
+    }catch(e){
+      toast("Esse arquivo não é um backup válido do Palco na Mão. Nada foi alterado.");
+      return;
+    }
+    var when = "";
+    if(exportedAt){
+      var d = new Date(exportedAt);
+      if(!isNaN(d.getTime()))
+        when = "\nBackup de " + d.toLocaleDateString("pt-BR") + ".";
+    }
+    confirmAction(
+      "Restaurar o backup de “" + (restored.profile.name || "perfil sem nome") + "”?" + when +
+      "\n" + restored.events.length + " evento(s), " + restored.quotes.length +
+      " orçamento(s), " + restored.musicians.length + " pessoa(s) da equipe e " +
+      restored.savedContracts.length + " contrato(s) salvo(s)." +
+      "\n\nOs dados atuais deste aparelho serão substituídos. Se quiser guardar os atuais, cancele e baixe um backup antes.",
+      function(){
+        var previous = state;
+        try{
+          localStorage.setItem(KEY, JSON.stringify(restored));
+          JSON.parse(localStorage.getItem(KEY));
+        }catch(e){
+          state = previous;
+          toast("Não foi possível restaurar (armazenamento cheio). Seus dados atuais foram mantidos.");
+          return;
+        }
+        state = restored;
+        resetDocForms();
+        fillProfileForm(); fillContractForm(); fillReceiptForm();
+        applyTheme(); renderAll(); showView("inicio");
+        toast("Backup restaurado ✓");
+      },
+      {title:"Restaurar backup?", yesLabel:"Sim, restaurar", yesClass:"btn-primary"});
+  };
+  reader.readAsText(file);
+});
+
+/* accessible names for static labelled fields */
+document.querySelectorAll("label.field").forEach(function(l){
+  var span = l.querySelector("span");
+  var control = l.querySelector("input,select,textarea");
+  if(span && control && !control.getAttribute("aria-label"))
+    control.setAttribute("aria-label", span.textContent.trim());
+});
+
+/* ---------- init ---------- */
+applyTheme();
+fillProfileForm();
+fillContractForm();
+fillReceiptForm();
+renderAll();
+</script>
+<script>
+if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+  window.addEventListener("load", function(){ navigator.serviceWorker.register("sw.js").catch(function(){}); });
+}
+</script>
+</body>
+</html>
