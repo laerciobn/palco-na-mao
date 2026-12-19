@@ -186,6 +186,13 @@ details.card[open] summary{margin-bottom:12px}
 .rep-row .who small{display:block;color:var(--muted);margin-top:2px}
 .rep-row .amt{text-align:right;font-weight:800;white-space:nowrap}
 .rep-row .amt small{display:block;color:var(--muted);font-weight:600;margin-top:2px}
+.rep-group{display:flex;justify-content:space-between;gap:14px;margin:14px 0 2px;padding:8px 10px;border-radius:10px;background:var(--surface2,rgba(127,127,127,.12));font-weight:800;font-size:14px}
+.rep-group:first-child{margin-top:4px}
+.rep-group .amt{white-space:nowrap}
+.rep-total{display:flex;justify-content:space-between;gap:14px;margin-top:12px;padding-top:12px;border-top:2px solid var(--border);font-weight:900;font-size:16px}
+.rep-total .amt{white-space:nowrap}
+.rep-person-tools{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 4px}
+.rep-person-tools select{flex:1 1 150px}
 .menu-list{display:grid;gap:12px}
 .menu-item{display:flex;align-items:center;gap:13px;width:100%;text-align:left;background:var(--surface);
   border:1px solid var(--border);border-radius:16px;padding:15px;box-shadow:var(--shadow);min-height:64px}
@@ -451,14 +458,32 @@ footer.creator-footer{padding:4px 16px 18px}
     <div class="view-head"><div><h2>Relatórios</h2><p>Por mês, por pessoa da equipe e por contratante</p></div></div>
     <div class="filters">
       <select id="repYear" aria-label="Ano do relatório"></select>
+      <select id="repMonthFilter" aria-label="Mês do relatório">
+        <option value="">Ano todo</option>
+        <option value="01">Janeiro</option><option value="02">Fevereiro</option>
+        <option value="03">Março</option><option value="04">Abril</option>
+        <option value="05">Maio</option><option value="06">Junho</option>
+        <option value="07">Julho</option><option value="08">Agosto</option>
+        <option value="09">Setembro</option><option value="10">Outubro</option>
+        <option value="11">Novembro</option><option value="12">Dezembro</option>
+      </select>
       <select id="repStatus" aria-label="Status do relatório">
         <option value="">Confirmados + realizados</option>
         <option>Confirmado</option><option>Realizado</option><option>Orçamento</option><option>Cancelado</option>
       </select>
     </div>
     <div class="card"><h3 style="margin-bottom:6px">Por mês</h3><div id="repMonth"></div></div>
-    <div class="card"><h3 style="margin-bottom:6px">Por pessoa / equipe</h3><div id="repMusician"></div>
-      <p class="hint-text" style="margin-top:8px">Soma só as festas em que cada pessoa foi marcada — músico ou staff/roadie — com o cachê informado naquele evento.</p></div>
+    <div class="card"><h3 style="margin-bottom:6px">Por músico e staff/roadie</h3>
+      <div class="rep-person-tools">
+        <select id="repPersonCategory" aria-label="Categoria do relatório por pessoa">
+          <option value="">Músicos + staff/roadie</option>
+          <option value="Músico">Só músicos</option>
+          <option value="Staff/Roadie">Só staff/roadie</option>
+        </select>
+        <button class="btn btn-soft" type="button" id="repCopyPerson">Copiar resumo</button>
+      </div>
+      <div id="repMusician"></div>
+      <p class="hint-text" style="margin-top:8px">Valor de cada pessoa no período escolhido acima (mês/ano): soma só as festas em que ela foi marcada, com o cachê informado naquela festa. Quem foi retirado da festa não entra.</p></div>
     <div class="card"><h3 style="margin-bottom:6px">Despesas por categoria</h3><div id="repExpense"></div>
       <p class="hint-text" style="margin-top:8px">Soma as despesas detalhadas de cada festa. Lançamentos antigos sem detalhe entram como “Outras / sem detalhe”; o campo Som e os cachês da equipe ficam fora desta soma.</p></div>
     <div class="card"><h3 style="margin-bottom:6px">Por contratante</h3><div id="repClient"></div></div>
@@ -1105,8 +1130,10 @@ function repRows(rows, emptyText){
 function renderReports(){
   fillYears($("repYear"), true);
   var y = $("repYear").value, st = $("repStatus").value;
+  var mo = $("repMonthFilter") ? $("repMonthFilter").value : "";
   var list = state.events.filter(function(e){
     if(!e.date || e.date.slice(0,4)!==y) return false;
+    if(mo && e.date.slice(5,7)!==mo) return false;
     return st ? e.status===st : (e.status==="Confirmado"||e.status==="Realizado");
   });
   var byMonth = {}, byClient = {}, byMusician = {}, byExpense = {};
@@ -1135,7 +1162,8 @@ function renderReports(){
       byMusician[key].category = en.category;
       byMusician[key].kind = en.kind;
       byMusician[key].count++; byMusician[key].total += en.fee;
-      byMusician[key].detail.push(fmtDate(e.date)+" · "+(e.contratante||e.type||"Evento")+" — "+money(en.fee));
+      byMusician[key].detail.push({date:e.date,
+        text:fmtDate(e.date)+" · "+(e.contratante||e.type||"Evento")+" — "+money(en.fee)});
     });
   });
   $("repMonth").innerHTML = repRows(Object.keys(byMonth).sort(function(a,b){return a-b;}).map(function(m){
@@ -1143,14 +1171,44 @@ function renderReports(){
     return {name:MONTHS_FULL[m], sub:r.count+(r.count===1?" evento":" eventos")+" · bruto "+money(r.bruto),
       value:r.net, subAmt:"saldo"};
   }), "Nenhum evento neste ano com esse filtro.");
-  $("repMusician").innerHTML = repRows(Object.keys(byMusician)
-    .sort(function(a,b){return byMusician[b].total-byMusician[a].total;}).map(function(key){
-      var r = byMusician[key];
-      return {name:r.name,
-        sub:[personLabel(r), r.instrument,
-          r.count+(r.count===1?" festa trabalhada":" festas trabalhadas")].filter(Boolean).join(" · "),
-        detail:r.detail, value:r.total, subAmt:"em cachês"};
-    }), "Marque quem trabalhou em cada festa — músicos e staff/roadie — e informe o cachê para ver este relatório.");
+  var catFilter = $("repPersonCategory") ? $("repPersonCategory").value : "";
+  var people = Object.keys(byMusician).map(function(k){return byMusician[k];})
+    .filter(function(r){ return !catFilter || r.category===catFilter; });
+  var periodLabel = (mo ? MONTHS_FULL[parseInt(mo,10)-1]+" de " : "Ano de ") + y;
+  var repTextLines = ["Relatório por músico e staff/roadie — "+periodLabel];
+  if(!people.length){
+    $("repMusician").innerHTML = repRows([], catFilter
+      ? "Ninguém de "+catFilter+" marcado em festa neste período."
+      : "Marque quem trabalhou em cada festa — músicos e staff/roadie — e informe o cachê para ver este relatório.");
+  } else {
+    var html = "", grandTotal = 0, grandCount = 0;
+    ["Músico","Staff/Roadie"].forEach(function(cat){
+      var group = people.filter(function(r){return r.category===cat;})
+        .sort(function(a,b){return b.total-a.total;});
+      if(!group.length) return;
+      var subTotal = group.reduce(function(a,r){return a+r.total;},0);
+      var subCount = group.reduce(function(a,r){return a+r.count;},0);
+      grandTotal += subTotal; grandCount += subCount;
+      var groupName = cat==="Staff/Roadie" ? "🛠️ Staff/Roadie" : "🎵 Músicos";
+      html += '<div class="rep-group"><span>'+groupName+'</span><span class="amt">'+money(subTotal)+"</span></div>";
+      repTextLines.push("", groupName+" — "+money(subTotal));
+      html += repRows(group.map(function(r){
+        var detail = r.detail.slice().sort(function(a,b){
+          return a.date<b.date?-1:(a.date>b.date?1:0); }).map(function(d){return d.text;});
+        repTextLines.push(r.name+" ("+[personLabel(r),r.instrument].filter(Boolean).join(" · ")+"): "+
+          r.count+(r.count===1?" festa":" festas")+" — "+money(r.total));
+        return {name:r.name,
+          sub:[personLabel(r), r.instrument,
+            r.count+(r.count===1?" festa trabalhada":" festas trabalhadas"),
+            "média "+money(r.count?r.total/r.count:0)+" por festa"].filter(Boolean).join(" · "),
+          detail:detail, value:r.total, subAmt:"em cachês"};
+      }), "");
+    });
+    html += '<div class="rep-total"><span>Total da equipe no período</span><span class="amt">'+money(grandTotal)+"</span></div>";
+    repTextLines.push("", "Total da equipe no período: "+money(grandTotal));
+    $("repMusician").innerHTML = html;
+  }
+  window.__repPersonText = repTextLines.join("\n");
   $("repExpense").innerHTML = repRows(Object.keys(byExpense)
     .sort(function(a,b){return byExpense[b].total-byExpense[a].total;}).map(function(cat){
       var r = byExpense[cat];
@@ -1169,10 +1227,13 @@ function renderAll(){
   renderQuotes(); renderMusicians(); renderReports();
   updateContract(); updateReceipt(); renderSavedContracts();
 }
-["agendaYear","agendaStatus","finYear","quoteFilter","repYear","repStatus","musicianCategoryFilter"].forEach(function(id){
+["agendaYear","agendaStatus","finYear","quoteFilter","repYear","repMonthFilter","repStatus","repPersonCategory","musicianCategoryFilter"].forEach(function(id){
   $(id).addEventListener("change", renderAll);
 });
 $("quoteSearch").addEventListener("input", renderQuotes);
+if($("repCopyPerson")) $("repCopyPerson").addEventListener("click", function(){
+  copyText(window.__repPersonText || "Relatório por músico e staff/roadie");
+});
 
 /* ---------- forms (modal) ---------- */
 var FORMS = {
