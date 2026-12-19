@@ -398,9 +398,10 @@ footer.creator-footer{padding:4px 16px 18px}
       <button class="btn btn-gold" type="button" id="imgMonthBtn">🖼️ Imagem do mês</button>
       <button class="btn btn-primary" type="button" id="shareWeekBtn">💬 Texto da semana</button>
       <button class="btn btn-primary" type="button" id="shareMonthBtn">💬 Texto do mês</button>
-      <button class="btn btn-soft" type="button" id="icsAgendaBtn" style="grid-column:1/-1">📆 Baixar calendário (.ics)</button>
+      <button class="btn btn-soft" type="button" id="icsAgendaBtn">📆 Calendário com alerta 1h antes (.ics)</button>
+      <button class="btn btn-soft" type="button" id="notifyBtn">⏰ Ativar aviso neste aparelho</button>
     </div>
-    <p class="hint-text"><b>Semana</b> = próximos 7 dias · <b>Mês</b> = próximos 30 dias, a partir de hoje. A <b>imagem</b> sai <b>sempre com o nome do grupo</b> (no topo e no rodapé — confira em <b>Mais › Perfil e dados</b>) e a foto da banda em destaque, só com os shows <b>confirmados</b>: data, hora, local, tipo de festa, traje e status — <b>sem cachê, sem valores e sem nome ou telefone do contratante</b>. Pronta para mandar à equipe no WhatsApp: você escolhe a conversa ou o grupo.</p>
+    <p class="hint-text"><b>Semana</b> = próximos 7 dias · <b>Mês</b> = próximos 30 dias, a partir de hoje. A <b>imagem</b> sai <b>sempre com o nome do grupo</b> (no topo e no rodapé — confira em <b>Mais › Perfil e dados</b>) e a foto da banda em destaque, só com os shows <b>confirmados</b>: data, hora, local, <b>link do Google Maps</b>, tipo de festa, traje e status — <b>sem cachê, sem valores e sem nome ou telefone do contratante</b>. Pronta para mandar à equipe no WhatsApp: você escolhe a conversa ou o grupo. O calendário (.ics) já leva <b>alerta 1h antes</b> para quem importar; sem login/nuvem, o Guig Music não consegue disparar push sozinho para o celular dos músicos — use também o botão <b>⏰ Lembrete equipe</b> em cada evento para mandar o aviso direto no WhatsApp de quem está marcado.</p>
   </section>
 
   <!-- FINANCEIRO -->
@@ -493,7 +494,7 @@ footer.creator-footer{padding:4px 16px 18px}
   <section class="view" id="view-musicos">
     <button class="back-btn" type="button" data-goto="inicio">‹ Voltar</button>
     <div class="view-head">
-      <div><h2>Músicos e equipe</h2><p>Músico fixo, músico freelance e staff/roadie: nome, instrumento ou função e telefone</p></div>
+      <div><h2>Músicos e equipe</h2><p>Músico fixo, músico freelance e staff/roadie: nome, instrumento ou função, telefone e chave Pix</p></div>
       <button class="btn btn-primary btn-sm" type="button" data-new="musician">+ Pessoa</button>
     </div>
     <div class="filters">
@@ -670,7 +671,7 @@ footer.creator-footer{padding:4px 16px 18px}
       <h3 style="margin-bottom:8px">Sobre</h3>
       <p class="hint-text">Guig Music — agenda, cachê, contrato e recibo da sua banda, dupla ou carreira solo.</p>
       <p class="creator-credit" style="text-align:left;margin:12px 0 0">Criado por <b>Laércio Nascimento</b></p>
-      <a class="btn btn-primary btn-block" style="margin-top:14px" href="https://wa.me/5586999989999?text=Ol%C3%A1!%20Preciso%20de%20suporte%20no%20Palco%20na%20M%C3%A3o." target="_blank" rel="noopener">💬 Suporte no WhatsApp · 86 9 9998 9999</a>
+      <a class="btn btn-primary btn-block" style="margin-top:14px" href="https://wa.me/5586999989999?text=Ol%C3%A1!%20Preciso%20de%20suporte%20no%20Guig%20Music." target="_blank" rel="noopener">💬 Suporte no WhatsApp · 86 9 9998 9999</a>
       <p class="hint-text" style="margin-top:10px">Dúvida, erro ou sugestão? Toque para abrir a conversa de suporte.</p>
     </div>
   </section>
@@ -975,7 +976,9 @@ function eventCard(ev, showMoney){
   h += '<div class="item-actions">'+
     '<button class="btn btn-soft btn-sm" type="button" data-ev-edit="'+ev.id+'">Editar</button>'+
     '<button class="btn btn-soft btn-sm" type="button" data-ev-whats="'+ev.id+'">💬 WhatsApp</button>'+
-    '<button class="btn btn-soft btn-sm" type="button" data-ev-ics="'+ev.id+'">📆 Calendário</button>'+
+    (mapsUrl(ev) ? '<button class="btn btn-soft btn-sm" type="button" data-ev-maps="'+ev.id+'">🗺️ Maps</button>' : '')+
+    '<button class="btn btn-soft btn-sm" type="button" data-ev-remind="'+ev.id+'">⏰ Lembrete equipe</button>'+
+    '<button class="btn btn-soft btn-sm" type="button" data-ev-ics="'+ev.id+'">📆 Calendário 1h</button>'+
     '<button class="btn btn-danger btn-sm" type="button" data-ev-del="'+ev.id+'">Excluir</button></div></article>';
   return h;
 }
@@ -1085,7 +1088,7 @@ function renderMusicians(){
     },0);
     return '<article class="item"><div class="item-top"><div class="date-badge"><div class="d">'+personIcon(m)+'</div></div>'+
       '<div class="item-main"><h3>'+esc(m.name)+'</h3><p class="meta">'+
-      esc([m.instrument, m.phone].filter(Boolean).join(" · "))+"</p>"+
+      esc([m.instrument, m.phone, m.pixKey ? "Pix: "+m.pixKey : ""].filter(Boolean).join(" · "))+"</p>"+
       '<span class="chip '+(personCategory(m)==="Staff/Roadie"?"chip-gold":personKind(m)==="Freelance"?"chip-gold":"chip-info")+'">'+
       esc(personLabel(m))+"</span>"+
       (played.length?'<div class="money-row"><span>'+played.length+(played.length===1?" festa marcada":" festas marcadas")+
@@ -1095,25 +1098,26 @@ function renderMusicians(){
         ? '<button class="btn btn-primary btn-sm" type="button" data-m-agenda-week="'+m.id+'">💬 Agenda da semana</button>'+
           '<button class="btn btn-soft btn-sm" type="button" data-m-agenda-month="'+m.id+'">💬 Agenda do mês</button>'
         : '<span class="hint-text">Cadastre o telefone para disparar a agenda direto no WhatsApp.</span>')+
+      (m.pixKey ? '<button class="btn btn-soft btn-sm" type="button" data-m-pix="'+m.id+'">🔑 Copiar Pix</button>' : '')+
       '<button class="btn btn-soft btn-sm" type="button" data-m-edit="'+m.id+'">Editar</button>'+
       '<button class="btn btn-danger btn-sm" type="button" data-m-del="'+m.id+'">Excluir</button></div></article>';
   }).join("") : (all.length
     ? emptyBox("👥","Ninguém nesta categoria","Toque em + Pessoa e escolha a categoria "+filter+" no cadastro.","Nova pessoa","musician")
-    : emptyBox("👥","Nenhuma pessoa cadastrada","Cadastre músicos (fixos ou freelance) e staff/roadie com nome, instrumento ou função e telefone. Na festa nova os fixos já entram marcados; o cachê é de cada festa e pode variar.","Nova pessoa","musician"));
+    : emptyBox("👥","Nenhuma pessoa cadastrada","Cadastre músicos (fixos ou freelance) e staff/roadie com nome, instrumento ou função, telefone e chave Pix. Na festa nova os fixos já entram marcados; o cachê é de cada festa e pode variar.","Nova pessoa","musician"));
   var home = $("homeMusicians");
   if(home){
     home.innerHTML = all.length
       ? '<div class="menu-list" style="margin-bottom:12px">' + all.slice(0,6).map(function(m){
           return '<button class="menu-item" type="button" data-m-edit="'+esc(m.id)+'">' +
             '<span class="ic">'+personIcon(m)+'</span><span><b>'+esc(m.name)+'</b><small>'+
-            esc([m.instrument, m.phone, personLabel(m)].filter(Boolean).join(" · "))+
+            esc([m.instrument, m.phone, m.pixKey ? "Pix: "+m.pixKey : "", personLabel(m)].filter(Boolean).join(" · "))+
             '</small></span><span class="chev">›</span></button>';
         }).join("") + "</div>" +
         (all.length > 6
           ? '<p class="hint-text" style="margin-bottom:12px">E mais '+(all.length-6)+
             (all.length-6===1 ? " pessoa" : " pessoas")+' na lista completa.</p>' : "")
       : emptyBox("👥","Nenhuma pessoa cadastrada",
-          "Cadastre músicos (fixos ou freelance) e staff/roadie com nome, instrumento ou função e telefone. Na festa nova os fixos já entram marcados; o cachê é de cada festa e pode variar.",
+          "Cadastre músicos (fixos ou freelance) e staff/roadie com nome, instrumento ou função, telefone e chave Pix. Na festa nova os fixos já entram marcados; o cachê é de cada festa e pode variar.",
           "Nova pessoa","musician") + '<div style="height:12px"></div>';
   }
 }
@@ -1155,8 +1159,10 @@ function renderReports(){
     }
     eventEntries(e).forEach(function(en){
       var key = en.musicianId || ("nome:"+en.name.trim().toLowerCase());
+      var reg = en.musicianId ? state.musicians.find(function(x){return x.id===en.musicianId;}) : null;
       byMusician[key] = byMusician[key] || {name:en.name, instrument:en.instrument,
-        category:en.category, kind:en.kind, count:0, total:0, detail:[]};
+        category:en.category, kind:en.kind, pixKey:(reg&&reg.pixKey)||"", count:0, total:0, detail:[]};
+      if(reg && reg.pixKey) byMusician[key].pixKey = reg.pixKey;
       byMusician[key].name = en.name;
       byMusician[key].instrument = en.instrument;
       byMusician[key].category = en.category;
@@ -1196,11 +1202,13 @@ function renderReports(){
         var detail = r.detail.slice().sort(function(a,b){
           return a.date<b.date?-1:(a.date>b.date?1:0); }).map(function(d){return d.text;});
         repTextLines.push(r.name+" ("+[personLabel(r),r.instrument].filter(Boolean).join(" · ")+"): "+
-          r.count+(r.count===1?" festa":" festas")+" — "+money(r.total));
+          r.count+(r.count===1?" festa":" festas")+" — "+money(r.total)+
+          (r.pixKey ? " · Pix: "+r.pixKey : ""));
         return {name:r.name,
           sub:[personLabel(r), r.instrument,
             r.count+(r.count===1?" festa trabalhada":" festas trabalhadas"),
-            "média "+money(r.count?r.total/r.count:0)+" por festa"].filter(Boolean).join(" · "),
+            "média "+money(r.count?r.total/r.count:0)+" por festa",
+            r.pixKey ? "Pix: "+r.pixKey : ""].filter(Boolean).join(" · "),
           detail:detail, value:r.total, subAmt:"em cachês"};
       }), "");
     });
@@ -1240,7 +1248,8 @@ var FORMS = {
   event:{title:"Evento", fields:[
     {k:"contratante",label:"Contratante / nome da festa",type:"text",full:true},
     {k:"date",label:"Data",type:"date"},{k:"time",label:"Hora de início",type:"time"},
-    {k:"local",label:"Local",type:"text",full:true},
+    {k:"local",label:"Local / endereço",type:"text",full:true,hint:"O link do Google Maps é gerado automaticamente a partir deste endereço e vai na agenda, no WhatsApp e na imagem."},
+    {k:"mapsUrl",label:"Link do Google Maps (opcional)",type:"url",full:true,hint:"Cole aqui o link exato do local se tiver; sem preencher, o Guig Music gera pelo endereço acima."},
     {k:"type",label:"Tipo de festa",type:"select",options:["Aniversário","Casamento","Particular","Privativa","Corporativo","Outros"]},
     {k:"traje",label:"Traje dos músicos",type:"text",list:"trajeList",hint:"Sugerimos pelo tipo de festa; pode editar."},
     {k:"status",label:"Status",type:"select",options:["Confirmado","Orçamento","Realizado","Cancelado"]},
@@ -1259,7 +1268,8 @@ var FORMS = {
     {k:"phone",label:"Telefone / WhatsApp",type:"tel"},
     {k:"status",label:"Etiqueta",type:"select",options:["Orçamento","Aprovado","Contrato fechado","Confirmado"]},
     {k:"date",label:"Data da festa",type:"date"},{k:"time",label:"Hora",type:"time"},
-    {k:"local",label:"Local",type:"text",full:true},
+    {k:"local",label:"Local / endereço",type:"text",full:true,hint:"O link do Google Maps é gerado automaticamente a partir deste endereço e vai na agenda, no WhatsApp e na imagem."},
+    {k:"mapsUrl",label:"Link do Google Maps (opcional)",type:"url",full:true,hint:"Cole aqui o link exato do local se tiver; sem preencher, o Guig Music gera pelo endereço acima."},
     {k:"type",label:"Tipo de festa",type:"select",options:["Aniversário","Casamento","Particular","Privativa","Corporativo","Outros"]},
     {k:"traje",label:"Traje dos músicos",type:"text",list:"trajeList"},
     {k:"cache",label:"Cachê (R$)",type:"number"},
@@ -1278,8 +1288,9 @@ var FORMS = {
     {k:"name",label:"Nome",type:"text",full:true,required:true},
     {k:"instrument",label:"Instrumento / função",type:"text"},
     {k:"kind",label:"Vínculo",type:"select",options:["Fixo","Freelance"]},
-    {k:"phone",label:"Telefone / WhatsApp",type:"tel",full:true,
-      hint:"O cachê não fica no cadastro: ele é informado em cada festa e pode variar de festa para festa."}
+    {k:"phone",label:"Telefone / WhatsApp",type:"tel",full:true},
+    {k:"pixKey",label:"Chave Pix",type:"text",full:true,
+      hint:"Para pagar o cachê: CPF, celular, e-mail ou chave aleatória. Aparece na lista da equipe e no relatório por pessoa, com botão para copiar. O cachê não fica no cadastro: ele é informado em cada festa e pode variar."}
   ]}
 };
 var COLLECTIONS = {event:"events", quote:"quotes", musician:"musicians"};
@@ -1700,12 +1711,87 @@ function weekdayName(iso){
   var p = iso.split("-");
   return WEEKDAYS[new Date(parseInt(p[0],10), parseInt(p[1],10)-1, parseInt(p[2],10)).getDay()];
 }
+/* Localização: link exato colado no evento ou gerado pelo endereço. */
+function mapsUrl(ev){
+  if(!ev) return "";
+  var u = String(ev.mapsUrl||"").trim();
+  if(/^https?:\/\//i.test(u)) return u;
+  var local = String(ev.local||"").trim();
+  if(!local) return "";
+  if(/^https?:\/\//i.test(local)) return local;
+  return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(local);
+}
+function reminderText(ev, person){
+  var firstName = person && person.name ? String(person.name).trim().split(/\s+/)[0] : "";
+  var lines = [(firstName ? "Olá, "+firstName+"! " : "")+"⏰ *Lembrete de show"+(groupName() ? " — "+groupName() : "")+"*",
+    "Falta 1 hora para o evento de hoje. Não esquece! 🎤", "", eventShareText(ev)];
+  return lines.join("\n");
+}
+/* Aviso neste aparelho (só com o app aberto/recente e permissão dada).
+   Sem login/nuvem não há push para os músicos: para eles vale o
+   calendário .ics com alerta e o WhatsApp direto do botão do evento. */
+function checkEventReminders(){
+  if(!("Notification" in window) || Notification.permission!=="granted") return;
+  var now = Date.now(), seen = {};
+  try{ seen = JSON.parse(localStorage.getItem("guig-music-avisos-1h")||"{}"); }catch(e){}
+  var changed = false;
+  state.events.forEach(function(ev){
+    if(!ev.date || !ev.time || ev.status==="Cancelado" || ev.status==="Realizado") return;
+    var start = new Date(ev.date+"T"+ev.time+":00").getTime();
+    var diffMin = (start-now)/60000;
+    if(diffMin>0 && diffMin<=60 && !seen[ev.id]){
+      seen[ev.id] = 1; changed = true;
+      try{ new Notification("⏰ Show em 1 hora"+(groupName()?" — "+groupName():""),
+        {body:(ev.time+" · "+(ev.local||ev.type||"Evento"))}); }catch(e){}
+      toast("⏰ Show em 1 hora: "+ev.time+(ev.local?" · "+ev.local:""));
+    }
+  });
+  if(changed){ try{ localStorage.setItem("guig-music-avisos-1h", JSON.stringify(seen)); }catch(e){} }
+}
+function openReminderSheet(ev){
+  if(!ev) return;
+  var entries = eventEntries(ev);
+  var people = entries.map(function(en){
+    var reg = en.musicianId ? state.musicians.find(function(x){return x.id===en.musicianId;}) : null;
+    return {name:en.name, phone:(reg&&reg.phone)||"", category:en.category};
+  });
+  editing = null;
+  $("sheetTitle").textContent = "⏰ Lembrete 1h antes — equipe";
+  var html = '<p class="hint-text" style="margin-bottom:12px">Sem login/nuvem, o app não dispara push sozinho para os músicos. '+
+    'Aqui você manda o lembrete <b>direto no WhatsApp</b> de quem está marcado nesta festa (com endereço e link do Maps), '+
+    'ou baixa o <b>calendário .ics com alerta 1h antes</b> para a equipe importar uma vez e ser avisada pelo próprio celular.</p>';
+  if(!people.length) html += '<p class="hint-text" style="margin-bottom:12px">Ninguém marcado nesta festa ainda. Edite o evento e marque a equipe.</p>';
+  html += people.map(function(pp,i){
+    var digits = String(pp.phone||"").replace(/\D/g,"");
+    var ok = digits.length===10 || digits.length===11 || ((digits.length===12||digits.length===13) && digits.indexOf("55")===0);
+    return '<button class="btn '+(ok?"btn-primary":"btn-soft")+' btn-block" type="button" style="margin-bottom:9px" '+
+      (ok ? 'data-remind-person="'+i+'"' : 'disabled')+'>💬 '+esc(pp.name)+
+      (ok ? " — mandar lembrete" : " — sem telefone válido")+'</button>';
+  }).join("");
+  html += '<button class="btn btn-gold btn-block" type="button" id="remindIcs" style="margin-top:4px">📆 Baixar calendário com alerta 1h antes</button>'+
+    '<button class="btn btn-soft btn-block" type="button" id="remindClose" style="margin-top:10px">Fechar</button>';
+  $("sheetForm").innerHTML = html;
+  $("overlay").classList.add("open");
+  $("sheetForm").querySelectorAll("[data-remind-person]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var pp = people[parseInt(btn.getAttribute("data-remind-person"),10)];
+      openWhats(reminderText(ev, pp), pp.phone);
+    });
+  });
+  $("remindIcs").addEventListener("click", function(){
+    download("evento-"+(ev.date||"show")+".ics", icsFor([ev]), "text/calendar;charset=utf-8");
+    toast("Calendário com alerta 1h antes baixado ✓");
+  });
+  $("remindClose").addEventListener("click", closeForm);
+}
 /* Texto para os músicos: só data, hora, local, tipo, traje e status.
    Nunca leva cachê, valores, telefone/nome do contratante nem observações. */
 function eventShareText(ev){
   var lines = ["📅 *"+(weekdayName(ev.date) ? weekdayName(ev.date)+", " : "")+fmtDate(ev.date)+
     (ev.time ? " às "+ev.time : "")+"*"];
   if(ev.local) lines.push("📍 Local: "+ev.local);
+  var maps = mapsUrl(ev);
+  if(maps) lines.push("🗺️ Localização: "+maps);
   if(ev.type) lines.push("🎉 Tipo: "+ev.type);
   if(ev.traje) lines.push("👔 Traje: "+ev.traje);
   lines.push("✅ Status: "+(ev.status || "Confirmado"));
@@ -1864,6 +1950,8 @@ function drawAgendaCanvas(days, label, period, photoImg){
     var titleLines = wrapLines(measure, title, textW - pillW - 18);
     var details = [];
     if(ev.local) details.push("Local: "+ev.local);
+    var imgMaps = mapsUrl(ev);
+    if(imgMaps) details.push("Maps: "+imgMaps);
     if(ev.type) details.push("Tipo: "+ev.type);
     details.push("Traje: "+(ev.traje || "a combinar"));
     measure.font = "400 36px "+IMG_FONT;
@@ -2103,19 +2191,25 @@ function whatsLink(text, phone){
 function openWhats(text, phone){ window.open(whatsLink(text, phone), "_blank"); }
 function icsEscape(s){ return String(s||"").replace(/\\/g,"\\\\").replace(/;/g,"\\;").replace(/,/g,"\\,").replace(/\n/g,"\\n"); }
 function icsFor(events){
-  var lines = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Palco na Mao//Agenda//PT-BR"];
+  var lines = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Guig Music//Agenda//PT-BR"];
   events.forEach(function(ev){
     if(!ev.date) return;
     var d = ev.date.replace(/-/g,"");
     var t = (ev.time||"20:00").replace(":","")+"00";
-    var endH = String((parseInt((ev.time||"20:00").slice(0,2),10)+3)%24).padStart(2,"0");
-    var end = endH + (ev.time||"20:00").slice(3,5) + "00";
+    var startDt = new Date(ev.date+"T"+(ev.time||"20:00")+":00");
+    var endDt = new Date(startDt.getTime()+3*60*60*1000);
+    var pad = function(n){ return String(n).padStart(2,"0"); };
+    var endDate = endDt.getFullYear()+pad(endDt.getMonth()+1)+pad(endDt.getDate());
+    var end = pad(endDt.getHours())+pad(endDt.getMinutes())+"00";
     lines.push("BEGIN:VEVENT","UID:"+ev.id+"@palconamao",
-      "DTSTAMP:"+d+"T"+t,"DTSTART:"+d+"T"+t,"DTEND:"+d+"T"+end,
+      "DTSTAMP:"+d+"T"+t,"DTSTART:"+d+"T"+t,"DTEND:"+endDate+"T"+end,
       "SUMMARY:"+icsEscape((groupName()||"Show")+" — "+(ev.contratante||ev.type||"Evento")),
       "LOCATION:"+icsEscape(ev.local||""),
-      "DESCRIPTION:"+icsEscape([ev.type, ev.traje?"Traje: "+ev.traje:"", ev.notes].filter(Boolean).join("\n")),
-      "END:VEVENT");
+      "DESCRIPTION:"+icsEscape([ev.type, ev.traje?"Traje: "+ev.traje:"",
+        mapsUrl(ev)?"Localização (Google Maps): "+mapsUrl(ev):"", ev.notes].filter(Boolean).join("\n")),
+      "BEGIN:VALARM","ACTION:DISPLAY",
+      "DESCRIPTION:"+icsEscape("Show em 1 hora"+(ev.local?" — "+ev.local:"")),
+      "TRIGGER:-PT1H","END:VALARM","END:VEVENT");
   });
   lines.push("END:VCALENDAR");
   return lines.join("\r\n");
@@ -2141,7 +2235,16 @@ $("icsAgendaBtn").addEventListener("click", function(){
   var upcoming = state.events.filter(function(e){ return e.date>=today && e.status!=="Cancelado"; });
   if(!upcoming.length){ toast("Nenhum evento futuro para baixar."); return; }
   download("agenda-guig-music.ics", icsFor(upcoming), "text/calendar;charset=utf-8");
-  toast("Calendário baixado ✓");
+  toast("Calendário com alerta 1h antes baixado ✓");
+});
+if($("notifyBtn")) $("notifyBtn").addEventListener("click", function(){
+  if(!("Notification" in window)){ toast("Este navegador não suporta aviso do app. Use o calendário .ics com alerta 1h antes."); return; }
+  if(Notification.permission==="granted"){ toast("Aviso neste aparelho já ativado ✓ (vale com o app aberto/recente)"); checkEventReminders(); return; }
+  Notification.requestPermission().then(function(perm){
+    toast(perm==="granted" ? "Aviso ativado neste aparelho ✓" :
+      "Aviso não autorizado. Use o calendário .ics com alerta 1h antes.");
+    checkEventReminders();
+  });
 });
 
 /* ---------- item actions ---------- */
@@ -2155,10 +2258,16 @@ document.addEventListener("click", function(e){
   else if((b = e.target.closest("[data-ev-whats]")))
     openWhats("🎤 *"+(groupName() || "Show")+"*\n"+
       eventShareText(findById("events", b.getAttribute("data-ev-whats"))));
+  else if((b = e.target.closest("[data-ev-maps]"))){
+    var evm = findById("events", b.getAttribute("data-ev-maps"));
+    if(mapsUrl(evm)) window.open(mapsUrl(evm), "_blank");
+  }
+  else if((b = e.target.closest("[data-ev-remind]")))
+    openReminderSheet(findById("events", b.getAttribute("data-ev-remind")));
   else if((b = e.target.closest("[data-ev-ics]"))){
     var ev = findById("events", b.getAttribute("data-ev-ics"));
     download("evento-"+(ev.date||"show")+".ics", icsFor([ev]), "text/calendar;charset=utf-8");
-    toast("Calendário baixado ✓");
+    toast("Calendário com alerta 1h antes baixado ✓");
   }
   else if((b = e.target.closest("[data-q-edit]"))) openForm("quote", findById("quotes", b.getAttribute("data-q-edit")));
   else if((b = e.target.closest("[data-q-del]"))){
@@ -2170,6 +2279,7 @@ document.addEventListener("click", function(e){
     var txt = "Olá, "+(q.contratante||"")+"! Segue o orçamento"+
       (state.profile.name?" do "+state.profile.name:"")+
       (q.date?" para "+fmtDate(q.date):"")+(q.local?" em "+q.local:"")+
+      (mapsUrl(q)?"\n🗺️ Localização: "+mapsUrl(q):"")+
       ":\n💰 Cachê: "+money(num(q.cache))+
       "\nSinal para reservar a data: "+money(num(q.sinal))+
       "\nRestante no dia: "+money(num(q.cache)-num(q.sinal))+
@@ -2179,7 +2289,7 @@ document.addEventListener("click", function(e){
   else if((b = e.target.closest("[data-q-event]"))){
     var q2 = findById("quotes", b.getAttribute("data-q-event"));
     state.events.push({id:uid(), contratante:q2.contratante, date:q2.date, time:q2.time,
-      local:q2.local, type:q2.type, traje:q2.traje||TRAJE_SUGGEST[q2.type]||"",
+      local:q2.local, mapsUrl:q2.mapsUrl||"", type:q2.type, traje:q2.traje||TRAJE_SUGGEST[q2.type]||"",
       status:"Confirmado", cache:q2.cache, sinal:q2.sinal, som:q2.som,
       despesas:q2.despesas, expenseEntries:expenseEntries(q2),
       musicianEntries:eventEntries(q2).map(function(en){
@@ -2200,6 +2310,10 @@ document.addEventListener("click", function(e){
     state.currentSavedContractId = "";
     save(); fillContractForm(); updateContract(); renderSavedContracts(); showView("contrato");
     toast("Contrato preenchido com o orçamento ✓");
+  }
+  else if((b = e.target.closest("[data-m-pix]"))){
+    var mp = findById("musicians", b.getAttribute("data-m-pix"));
+    if(mp && mp.pixKey) copyText(mp.pixKey);
   }
   else if((b = e.target.closest("[data-m-agenda-week]")))
     shareAgendaToPerson(findById("musicians", b.getAttribute("data-m-agenda-week")), 7, "da semana");
@@ -3774,6 +3888,8 @@ fillProfileForm();
 fillContractForm();
 fillReceiptForm();
 renderAll();
+checkEventReminders();
+setInterval(checkEventReminders, 60000);
 </script>
 <script>
 if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
