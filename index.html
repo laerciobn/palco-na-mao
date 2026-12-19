@@ -612,7 +612,7 @@ footer.creator-footer{padding:4px 16px 18px}
     </div>
     <div class="card">
       <h3 style="margin-bottom:8px">Seus dados</h3>
-      <p class="hint-text" style="margin-bottom:12px">Agenda, financeiro, orçamentos, equipe e documentos ficam salvos apenas no navegador deste aparelho. Nada é enviado para servidor e não há usuário nem senha.</p>
+      <p class="hint-text" style="margin-bottom:12px">Agenda, financeiro, orçamentos, equipe e documentos ficam salvos apenas no navegador deste aparelho e não há usuário nem senha. O contador anônimo registra somente a abertura do Palco na Mão, sem nome da banda, agenda, valores ou documentos.</p>
       <p class="hint-text" style="margin-bottom:12px"><b>Faça backup antes de trocar de aparelho ou de link.</b> O arquivo leva perfil e foto, tema, eventos, orçamentos, equipe (músicos e staff/roadie) e cachês, despesas, contrato, contratos salvos e recibo. Guarde no seu WhatsApp, e-mail ou nuvem; para voltar, use “Restaurar backup” neste aparelho.</p>
       <button class="btn btn-gold btn-block" type="button" id="backupBtn">⬇ Baixar backup dos meus dados</button>
       <label class="field full" style="margin-top:12px"><span>Restaurar backup</span><input type="file" id="restoreFile" accept="application/json,.json"></label>
@@ -3434,6 +3434,25 @@ renderAll();
 if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
   window.addEventListener("load", function(){ navigator.serviceWorker.register("sw.js").catch(function(){}); });
 }
+</script>
+<!-- Contador anônimo de acessos (GoatCounter), código palco-na-mao.
+     Envia somente caminho e título fixos; nenhum dado da banda. -->
+<script>
+(function(){
+  var codigoGoatCounter = "palco-na-mao";
+  if (!/^[a-z0-9][a-z0-9-]*$/i.test(codigoGoatCounter)) return;
+  window.goatcounter = {
+    path: "/palco-na-mao",
+    title: "Palco na Mão",
+    referrer: "",
+    no_events: true
+  };
+  var s = document.createElement("script");
+  s.async = true;
+  s.src = "https://gc.zgo.at/count.js";
+  s.setAttribute("data-goatcounter", "https://" + codigoGoatCounter + ".goatcounter.com/count");
+  document.body.appendChild(s);
+})();
 </script>
 </body>
 </html>
