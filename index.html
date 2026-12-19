@@ -8,14 +8,14 @@
 <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
 <link rel="manifest" href="assets/manifest.webmanifest">
 <meta name="theme-color" content="#21145e">
-<meta name="application-name" content="Palco na Mão">
+<meta name="application-name" content="Guig Music">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Palco na Mão">
+<meta name="apple-mobile-web-app-title" content="Guig Music">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="description" content="Agenda, cachê, contrato e recibo da sua banda, dupla ou carreira solo.">
 <meta name="author" content="Laércio Nascimento">
-<title>Palco na Mão</title>
+<title>Guig Music</title>
 <style>
 :root{
   --bg:#f4f1fb;--surface:#ffffff;--surface2:#efeafd;--text:#1b1435;--muted:#6d648c;
@@ -138,13 +138,36 @@ input:focus,select:focus,textarea:focus{border-color:var(--magenta);box-shadow:0
 .mp-info{flex:1 1 150px;min-width:0}
 .mp-info b{display:block;font-size:15px;word-break:break-word}
 .mp-info small{color:var(--muted);font-size:12.5px}
+.mp-row:not(.on){opacity:.72;border-style:dashed}
+.mp-status{display:block;margin-top:4px;font-size:12.5px;font-weight:800;color:var(--magenta)}
+.mp-row:not(.on) .mp-status{color:var(--muted)}
 .mp-toggle{flex:0 0 auto;min-height:44px;padding:8px 13px;border-radius:999px;border:1px solid var(--border);
   background:var(--surface);font-weight:700;font-size:13.5px}
-.mp-row.on .mp-toggle{background:linear-gradient(120deg,var(--purple),var(--magenta));color:#fff;border-color:transparent}
-.mp-fee{flex:0 0 118px}
-.mp-fee input{min-height:44px;padding:9px 10px}
-.mp-fee input:disabled{opacity:.45}
-@media(max-width:560px){.mp-fee{flex:1 1 160px}}
+.mp-row.on .mp-toggle{background:var(--bad-bg);color:var(--bad);border-color:transparent}
+.mp-row:not(.on) .mp-toggle{background:var(--gold);color:#2a1c02;border-color:transparent}
+.mp-fee{flex:0 0 168px}
+.mp-fee label{display:block;font-size:12.5px;font-weight:800;margin-bottom:4px}
+.mp-fee input{min-height:48px;padding:9px 10px;margin-top:4px;border:1.5px solid var(--gold);font-weight:800}
+.mp-fee input:disabled{opacity:.45;border-color:var(--border);font-weight:400}
+.mp-fee-note{display:block;margin-top:3px;font-size:11.5px;color:var(--muted)}
+.mp-total{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:10px;
+  background:var(--surface2);border:1px solid var(--border);border-radius:14px;padding:12px 14px;font-weight:700}
+.mp-total b{font-size:18px;color:var(--magenta);white-space:nowrap}
+.mp-add-freelance{margin-top:10px}
+.mp-picker{margin-top:10px;background:var(--gold-soft);border:1px solid var(--gold);border-radius:14px;padding:12px}
+.mp-picker-list{display:grid;gap:8px;margin:10px 0}
+.mp-picker-item{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;
+  background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:10px 12px;min-height:52px}
+.mp-picker-item b{display:block;font-size:15px}
+.mp-picker-item small{color:var(--muted);font-size:12.5px}
+.mp-picker-add{flex:0 0 auto;background:linear-gradient(120deg,var(--purple),var(--magenta));color:#fff;
+  font-weight:800;font-size:13.5px;border-radius:999px;padding:8px 13px}
+.mp-new-freelance{margin-top:12px}
+.mp-new-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+.mp-new-grid .full{grid-column:1/-1}
+.mp-new-field{display:block;margin-bottom:11px}
+.mp-new-field>span{display:block;font-size:13px;font-weight:700;margin-bottom:5px}
+@media(max-width:560px){.mp-fee{order:3;flex:1 1 100%}.mp-toggle{flex:0 1 auto}}
 .exp-list{display:grid;gap:9px}
 .exp-row{display:grid;grid-template-columns:minmax(0,1fr) 112px 44px;gap:8px;align-items:center;
   background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:10px}
@@ -306,7 +329,7 @@ footer.creator-footer{padding:4px 16px 18px}
       </svg>
     </div>
     <div class="brand">
-      <h1>Palco na Mão</h1>
+      <h1>Guig Music</h1>
       <p id="brandSub">Agenda, cachê e contrato da sua banda</p>
     </div>
     <img class="avatar" id="brandPhoto" alt="Foto do perfil">
@@ -418,8 +441,8 @@ footer.creator-footer{padding:4px 16px 18px}
       <button class="menu-item" type="button" data-goto="recibo"><span class="ic">🧾</span><span><b>Recibo</b><small>Sinal, restante ou valor total</small></span><span class="chev">›</span></button>
       <button class="menu-item" type="button" data-goto="perfil"><span class="ic">👤</span><span><b>Perfil e dados</b><small>Nome da banda, foto, tema, backup e apagar dados</small></span><span class="chev">›</span></button>
     </div>
-    <div class="notice" style="margin-top:16px"><span>📱</span><span><b>Atalho na tela inicial:</b> no iPhone, toque em Compartilhar no Safari e depois em “Adicionar à Tela de Início”; no Android, abra o menu do Chrome e toque em “Adicionar à tela inicial”. Abre como aplicativo, com nome e logo do Palco na Mão.</span></div>
-    <p class="creator-credit">Palco na Mão · Criado por <b>Laércio Nascimento</b></p>
+    <div class="notice" style="margin-top:16px"><span>📱</span><span><b>Atalho na tela inicial:</b> no iPhone, toque em Compartilhar no Safari e depois em “Adicionar à Tela de Início”; no Android, abra o menu do Chrome e toque em “Adicionar à tela inicial”. Abre como aplicativo, com nome e logo do Guig Music.</span></div>
+    <p class="creator-credit">Guig Music · Criado por <b>Laércio Nascimento</b></p>
   </section>
 
   <!-- RELATÓRIOS -->
@@ -612,7 +635,7 @@ footer.creator-footer{padding:4px 16px 18px}
     </div>
     <div class="card">
       <h3 style="margin-bottom:8px">Seus dados</h3>
-      <p class="hint-text" style="margin-bottom:12px">Agenda, financeiro, orçamentos, equipe e documentos ficam salvos apenas no navegador deste aparelho e não há usuário nem senha. O contador anônimo registra somente a abertura do Palco na Mão, sem nome da banda, agenda, valores ou documentos.</p>
+      <p class="hint-text" style="margin-bottom:12px">Agenda, financeiro, orçamentos, equipe e documentos ficam salvos apenas no navegador deste aparelho e não há usuário nem senha. O contador anônimo registra somente a abertura do Guig Music, sem nome da banda, agenda, valores ou documentos.</p>
       <p class="hint-text" style="margin-bottom:12px"><b>Faça backup antes de trocar de aparelho ou de link.</b> O arquivo leva perfil e foto, tema, eventos, orçamentos, equipe (músicos e staff/roadie) e cachês, despesas, contrato, contratos salvos e recibo. Guarde no seu WhatsApp, e-mail ou nuvem; para voltar, use “Restaurar backup” neste aparelho.</p>
       <button class="btn btn-gold btn-block" type="button" id="backupBtn">⬇ Baixar backup dos meus dados</button>
       <label class="field full" style="margin-top:12px"><span>Restaurar backup</span><input type="file" id="restoreFile" accept="application/json,.json"></label>
@@ -620,7 +643,7 @@ footer.creator-footer{padding:4px 16px 18px}
     </div>
     <div class="card">
       <h3 style="margin-bottom:8px">Sobre</h3>
-      <p class="hint-text">Palco na Mão — agenda, cachê, contrato e recibo da sua banda, dupla ou carreira solo.</p>
+      <p class="hint-text">Guig Music — agenda, cachê, contrato e recibo da sua banda, dupla ou carreira solo.</p>
       <p class="creator-credit" style="text-align:left;margin:12px 0 0">Criado por <b>Laércio Nascimento</b></p>
       <a class="btn btn-primary btn-block" style="margin-top:14px" href="https://wa.me/5586999989999?text=Ol%C3%A1!%20Preciso%20de%20suporte%20no%20Palco%20na%20M%C3%A3o." target="_blank" rel="noopener">💬 Suporte no WhatsApp · 86 9 9998 9999</a>
       <p class="hint-text" style="margin-top:10px">Dúvida, erro ou sugestão? Toque para abrir a conversa de suporte.</p>
@@ -629,7 +652,7 @@ footer.creator-footer{padding:4px 16px 18px}
 </main>
 
 <footer class="creator-footer wrap">
-  <p class="creator-credit">Palco na Mão · Criado por <b>Laércio Nascimento</b></p>
+  <p class="creator-credit">Guig Music · Criado por <b>Laércio Nascimento</b></p>
 </footer>
 
 <nav class="bottom" aria-label="Navegação principal">
@@ -824,22 +847,33 @@ function sortPeople(list){
     return ca!==cb ? ca-cb : (a.name||"").localeCompare(b.name||"");
   });
 }
+function mapEntries(list){
+  return list.filter(function(en){ return en && typeof en==="object"; }).map(function(en){
+    var m = en.musicianId ? state.musicians.find(function(x){return x.id===en.musicianId;}) : null;
+    return {musicianId:en.musicianId||"", name:(m&&m.name)||en.name||"Pessoa da equipe",
+      category:personCategory(m||en),
+      instrument:(m&&m.instrument)||en.instrument||"",
+      kind:personKind(m||en), fee:num(en.fee)};
+  });
+}
 function eventEntries(ev){
-  if(Array.isArray(ev.musicianEntries)){
-    return ev.musicianEntries.map(function(en){
-      var m = en.musicianId ? state.musicians.find(function(x){return x.id===en.musicianId;}) : null;
-      return {musicianId:en.musicianId||"", name:(m&&m.name)||en.name||"Pessoa da equipe",
-        category:personCategory(m||en),
-        instrument:(m&&m.instrument)||en.instrument||"",
-        kind:personKind(m||en), fee:num(en.fee)};
-    });
-  }
+  /* só quem ficou marcado nesta festa: é isto que entra no financeiro
+     e no relatório por pessoa */
+  if(Array.isArray(ev.musicianEntries)) return mapEntries(ev.musicianEntries);
   return parseFees(ev.musicianFees).map(function(f){
     var m = state.musicians.find(function(x){
       return (x.name||"").trim().toLowerCase()===f.name.trim().toLowerCase(); });
     return {musicianId:m?m.id:"", name:m?m.name:f.name, category:personCategory(m),
       instrument:m?(m.instrument||""):"", kind:personKind(m), fee:f.value};
   });
+}
+/* quem foi retirado só desta festa (cadastro continua). Guardado à parte
+   para a festa reabrir como foi deixada, com o cachê que tinha, sem
+   contar no total, no financeiro nem no relatório. Dados antigos sem
+   este campo simplesmente não têm ninguém retirado. */
+function removedEntries(ev){
+  return ev && Array.isArray(ev.musicianRemovedEntries)
+    ? mapEntries(ev.musicianRemovedEntries) : [];
 }
 function feesTotal(ev){ return eventEntries(ev).reduce(function(a,f){return a+f.fee;},0); }
 function expenseEntries(ev){
@@ -1032,11 +1066,15 @@ function renderMusicians(){
       (played.length?'<div class="money-row"><span>'+played.length+(played.length===1?" festa marcada":" festas marcadas")+
         ' · cachês <b>'+money(total)+"</b></span></div>":"")+
       '</div></div><div class="item-actions">'+
+      (m.phone
+        ? '<button class="btn btn-primary btn-sm" type="button" data-m-agenda-week="'+m.id+'">💬 Agenda da semana</button>'+
+          '<button class="btn btn-soft btn-sm" type="button" data-m-agenda-month="'+m.id+'">💬 Agenda do mês</button>'
+        : '<span class="hint-text">Cadastre o telefone para disparar a agenda direto no WhatsApp.</span>')+
       '<button class="btn btn-soft btn-sm" type="button" data-m-edit="'+m.id+'">Editar</button>'+
       '<button class="btn btn-danger btn-sm" type="button" data-m-del="'+m.id+'">Excluir</button></div></article>';
   }).join("") : (all.length
     ? emptyBox("👥","Ninguém nesta categoria","Toque em + Pessoa e escolha a categoria "+filter+" no cadastro.","Nova pessoa","musician")
-    : emptyBox("👥","Nenhuma pessoa cadastrada","Cadastre músicos (fixos ou freelance) e staff/roadie com nome, instrumento ou função e telefone. Depois, em cada festa, marque quem trabalhou e o cachê combinado.","Nova pessoa","musician"));
+    : emptyBox("👥","Nenhuma pessoa cadastrada","Cadastre músicos (fixos ou freelance) e staff/roadie com nome, instrumento ou função e telefone. Na festa nova os fixos já entram marcados; o cachê é de cada festa e pode variar.","Nova pessoa","musician"));
   var home = $("homeMusicians");
   if(home){
     home.innerHTML = all.length
@@ -1050,7 +1088,7 @@ function renderMusicians(){
           ? '<p class="hint-text" style="margin-bottom:12px">E mais '+(all.length-6)+
             (all.length-6===1 ? " pessoa" : " pessoas")+' na lista completa.</p>' : "")
       : emptyBox("👥","Nenhuma pessoa cadastrada",
-          "Cadastre músicos (fixos ou freelance) e staff/roadie com nome, instrumento ou função e telefone. Depois, em cada festa, marque quem trabalhou e o cachê combinado.",
+          "Cadastre músicos (fixos ou freelance) e staff/roadie com nome, instrumento ou função e telefone. Na festa nova os fixos já entram marcados; o cachê é de cada festa e pode variar.",
           "Nova pessoa","musician") + '<div style="height:12px"></div>';
   }
 }
@@ -1151,8 +1189,8 @@ var FORMS = {
     {k:"despesas",label:"Outras despesas sem detalhe (R$)",type:"number"},
     {k:"expenseEntries",label:"Despesas detalhadas",type:"expenses",full:true,
       hint:"Escolha a categoria ou escreva outra: gasolina, lanche, cordas, peles, som, transporte, hospedagem… Soma com o campo acima no financeiro. Não repita aqui o som já lançado no campo Som."},
-    {k:"musicianEntries",label:"Quem trabalhou nesta festa?",type:"musicians",full:true,
-      hint:"Toque em “Marcar” em quem trabalhou — músicos e staff/roadie — e informe o cachê combinado de cada um nesta festa."},
+    {k:"musicianEntries",label:"Equipe desta festa",type:"musicians",full:true,
+      hint:"Os fixos (músicos e staff/roadie) já entram marcados: retire só quem não for nesta festa. O cachê é de cada festa — toque no valor para editar; mudar aqui não muda outras festas nem o cadastro. Quem for retirado não conta no total, no financeiro nem no relatório."},
     {k:"notes",label:"Observações",type:"textarea",full:true}
   ]},
   quote:{title:"Orçamento", fields:[
@@ -1170,7 +1208,7 @@ var FORMS = {
     {k:"expenseEntries",label:"Despesas previstas detalhadas",type:"expenses",full:true,
       hint:"Escolha a categoria ou escreva outra: gasolina, lanche, cordas, peles, som, transporte, hospedagem… Ao virar evento, as despesas vão junto."},
     {k:"musicianEntries",label:"Equipe prevista",type:"musicians",full:true,
-      hint:"Marque quem vai trabalhar — músicos e staff/roadie — e o cachê combinado de cada um."},
+      hint:"Os fixos (músicos e staff/roadie) já entram marcados: retire só quem não for nesta festa. O cachê é de cada orçamento/festa — toque no valor para editar; mudar aqui não muda outras festas nem o cadastro."},
     {k:"notes",label:"Observações",type:"textarea",full:true}
   ]},
   musician:{title:"integrante da equipe", fields:[
@@ -1180,7 +1218,7 @@ var FORMS = {
     {k:"instrument",label:"Instrumento / função",type:"text"},
     {k:"kind",label:"Vínculo",type:"select",options:["Fixo","Freelance"]},
     {k:"phone",label:"Telefone / WhatsApp",type:"tel",full:true,
-      hint:"O cachê não fica no cadastro: ele é informado em cada festa que a pessoa trabalhar."}
+      hint:"O cachê não fica no cadastro: ele é informado em cada festa e pode variar de festa para festa."}
   ]}
 };
 var COLLECTIONS = {event:"events", quote:"quotes", musician:"musicians"};
@@ -1194,6 +1232,97 @@ function expenseRowHTML(en){
     '<button class="exp-remove" type="button" aria-label="Remover esta despesa">✕</button>'+
     '<input type="text" class="exp-desc" placeholder="Descrição (opcional)"'+
     ' aria-label="Descrição da despesa" value="'+esc(en.description||"")+'"></div>';
+}
+/* ---------- equipe da festa (fixos, freelance, cachê por festa) ---------- */
+function musicianRowHTML(r){
+  var on = !!r.on;
+  return '<div class="mp-row'+(on?" on":"")+'" data-mid="'+esc(r.musicianId)+
+    '" data-name="'+esc(r.name)+'" data-instrument="'+esc(r.instrument)+
+    '" data-kind="'+esc(r.kind)+'" data-category="'+esc(r.category)+'">'+
+    '<div class="mp-info"><b>'+personIcon(r)+" "+esc(r.name)+"</b><small>"+
+    esc([r.instrument,personLabel(r)].filter(Boolean).join(" · "))+"</small>"+
+    '<span class="mp-status">'+(on?"✓ Marcado nesta festa":"Retirado desta festa — não conta")+"</span></div>"+
+    '<div class="mp-fee"><label>✏️ Cachê nesta festa (R$)'+
+    '<input type="number" class="mp-fee-input" min="0" step="0.01" inputmode="decimal"'+
+    ' placeholder="Toque para editar" aria-label="Cachê de '+esc(r.name)+
+    ' nesta festa, em reais. Toque para editar; vale só para esta festa" value="'+
+    (r.fee===""||r.fee==null?"":esc(r.fee))+'"'+(on?"":" disabled")+"></label>"+
+    '<small class="mp-fee-note">'+(on?"toque para editar · só nesta festa":"retirado — não conta no total")+
+    "</small></div>"+
+    '<button class="mp-toggle" type="button" aria-pressed="'+(on?"true":"false")+
+    '" aria-label="'+(on?"Retirar ":"Recolocar ")+esc(r.name)+' nesta festa">'+
+    (on?"Retirar desta festa":"Recolocar")+"</button></div>";
+}
+function updateMusicianTotal(box){
+  if(!box) return;
+  var total = 0;
+  box.querySelectorAll(".mp-row.on .mp-fee-input").forEach(function(inp){
+    total += num(inp.value);
+  });
+  var el = box.querySelector(".mp-total-value");
+  if(el) el.textContent = money(total);
+}
+function setMusicianRow(row, on){
+  row.classList.toggle("on", on);
+  var btn = row.querySelector(".mp-toggle");
+  var name = row.getAttribute("data-name") || "esta pessoa";
+  if(btn){
+    btn.setAttribute("aria-pressed", on ? "true" : "false");
+    btn.setAttribute("aria-label", (on ? "Retirar " : "Recolocar ") + name + " nesta festa");
+    btn.textContent = on ? "Retirar desta festa" : "Recolocar";
+  }
+  var status = row.querySelector(".mp-status");
+  if(status) status.textContent = on ? "✓ Marcado nesta festa" : "Retirado desta festa — não conta";
+  var fee = row.querySelector(".mp-fee-input");
+  if(fee) fee.disabled = !on;
+  var note = row.querySelector(".mp-fee-note");
+  if(note) note.textContent = on ? "toque para editar · só nesta festa" : "retirado — não conta no total";
+}
+function refreshFreelancePicker(box){
+  if(!box) return;
+  var listEl = box.querySelector(".mp-picker-list");
+  if(!listEl) return;
+  var inRows = {};
+  box.querySelectorAll(".mp-row").forEach(function(row){
+    var id = row.getAttribute("data-mid");
+    if(id) inRows[id] = true;
+  });
+  var avail = sortPeople(state.musicians.filter(function(m){
+    return personKind(m)==="Freelance" && !inRows[m.id];
+  }));
+  listEl.innerHTML = avail.length ? avail.map(function(m){
+    return '<button class="mp-picker-item" type="button" data-add-freelance="'+esc(m.id)+'">'+
+      "<span><b>"+personIcon(m)+" "+esc(m.name)+"</b><small>"+
+      esc([m.instrument,personLabel(m),"já cadastrado"].filter(Boolean).join(" · "))+
+      '</small></span><span class="mp-picker-add">Adicionar</span></button>';
+  }).join("")
+    : '<p class="hint-text">Nenhum freelance cadastrado fora desta festa. Cadastre um novo abaixo.</p>';
+}
+function addMusicianRow(box, person, fee){
+  if(!box || !person) return;
+  var row = null;
+  box.querySelectorAll(".mp-row").forEach(function(r){
+    if(r.getAttribute("data-mid")===person.id) row = r;
+  });
+  if(row){
+    setMusicianRow(row, true);
+    if(fee !== "" && fee != null){
+      var feeEl = row.querySelector(".mp-fee-input");
+      if(feeEl) feeEl.value = fee;
+    }
+  } else {
+    var list = box.querySelector(".mp-list");
+    if(list) list.insertAdjacentHTML("beforeend", musicianRowHTML({
+      musicianId:person.id, name:person.name, category:personCategory(person),
+      instrument:person.instrument||"", kind:personKind(person), on:true, fee:fee}));
+    box.querySelectorAll(".mp-row").forEach(function(r){
+      if(r.getAttribute("data-mid")===person.id) row = r;
+    });
+  }
+  refreshFreelancePicker(box);
+  updateMusicianTotal(box);
+  var input = row && row.querySelector(".mp-fee-input");
+  if(input){ input.focus(); if(input.select) input.select(); }
 }
 var editing = null;
 function openForm(kind, item){
@@ -1217,37 +1346,74 @@ function openForm(kind, item){
       return;
     }
     if(f.type==="musicians"){
+      /* Festa nova: fixos (músico e staff/roadie) já marcados.
+         Festa já salva: reabre como foi deixada — quem foi retirado
+         continua retirado (com Recolocar) e o cachê salvo de cada um
+         nesta festa é preservado. Freelance só entra pelo botão
+         "+ Adicionar freelance". */
       var selected = item ? eventEntries(item) : [];
-      var rows = sortPeople(state.musicians).map(function(m){
+      var removed = item ? removedEntries(item) : [];
+      var rows = [];
+      sortPeople(state.musicians).forEach(function(m){
         var en = selected.find(function(x){ return x.musicianId===m.id; });
-        return {musicianId:m.id, name:m.name, category:personCategory(m),
-          instrument:m.instrument||"", kind:personKind(m), on:!!en, fee:en?en.fee:""};
+        var rem = removed.find(function(x){ return x.musicianId===m.id; });
+        var base = {musicianId:m.id, name:m.name, category:personCategory(m),
+          instrument:m.instrument||"", kind:personKind(m)};
+        if(en) rows.push(Object.assign(base, {on:true, fee:en.fee}));
+        else if(rem) rows.push(Object.assign(base, {on:false, fee:rem.fee}));
+        else if(personKind(m)==="Fixo")
+          rows.push(Object.assign(base, {on:!item, fee:""}));
+        /* freelance fora da festa: fica na lista do "+ Adicionar freelance" */
       });
-      selected.forEach(function(en){
-        if(!rows.some(function(r){ return r.musicianId && r.musicianId===en.musicianId; }))
-          rows.push({musicianId:en.musicianId||"", name:en.name, category:personCategory(en),
-            instrument:en.instrument||"", kind:personKind(en), on:true, fee:en.fee});
+      var seenRow = {};
+      rows.forEach(function(r){
+        seenRow[r.musicianId || ("nome:"+(r.name||"").trim().toLowerCase())] = true;
       });
-      html += '<div class="field full"><span style="display:block;font-size:13.5px;font-weight:700;margin-bottom:6px">'+
+      selected.concat(removed).forEach(function(en, idx){
+        var key = en.musicianId || ("nome:"+(en.name||"").trim().toLowerCase());
+        if(seenRow[key]) return;
+        seenRow[key] = true;
+        rows.push({musicianId:en.musicianId||"", name:en.name, category:personCategory(en),
+          instrument:en.instrument||"", kind:personKind(en),
+          on:idx < selected.length, fee:en.fee});
+      });
+      var totalInicial = rows.reduce(function(a,r){ return a + (r.on ? num(r.fee) : 0); }, 0);
+      html += '<div class="field full mp-box"><span style="display:block;font-size:13.5px;font-weight:700;margin-bottom:6px">'+
         esc(f.label)+"</span>";
-      if(rows.length){
-        html += '<div class="mp-list">'+rows.map(function(r){
-          return '<div class="mp-row'+(r.on?" on":"")+'" data-mid="'+esc(r.musicianId)+
-            '" data-name="'+esc(r.name)+'" data-instrument="'+esc(r.instrument)+
-            '" data-kind="'+esc(r.kind)+'" data-category="'+esc(r.category)+'">'+
-            '<div class="mp-info"><b>'+personIcon(r)+" "+esc(r.name)+"</b><small>"+
-            esc([r.instrument,personLabel(r)].filter(Boolean).join(" · "))+"</small></div>"+
-            '<button class="mp-toggle" type="button" aria-pressed="'+(r.on?"true":"false")+
-            '" aria-label="Marcar '+esc(r.name)+' nesta festa">'+(r.on?"✓ Marcado":"Marcar")+"</button>"+
-            '<div class="mp-fee"><input type="number" class="mp-fee-input" min="0" step="0.01" inputmode="decimal"'+
-            ' placeholder="Cachê R$" aria-label="Cachê de '+esc(r.name)+' nesta festa, em reais" value="'+
-            (r.fee===""?"":esc(r.fee))+'"'+(r.on?"":" disabled")+"></div></div>";
-        }).join("")+"</div>";
-      } else {
-        html += '<p class="hint-text">Nenhuma pessoa cadastrada ainda. Cadastre em <b>Músicos e equipe</b>, na tela inicial, '+
-          "(músico fixo/freelance ou staff/roadie, com nome, instrumento ou função e telefone) e depois edite esta festa para marcar quem trabalhou.</p>";
-      }
-      if(f.hint) html += '<span class="hint-text" style="display:block;margin-top:6px">'+esc(f.hint)+"</span>";
+      if(!state.musicians.length)
+        html += '<p class="hint-text" style="margin-bottom:8px">Nenhuma pessoa cadastrada ainda. '+
+          "Cadastre os fixos em <b>Músicos e equipe</b> (eles já entram marcados nas festas novas) "+
+          "ou adicione um freelance pelo botão abaixo.</p>";
+      html += '<div class="mp-list">'+rows.map(musicianRowHTML).join("")+"</div>"+
+        '<div class="mp-total"><span>Total dos cachês marcados:</span>'+
+        '<b class="mp-total-value">'+money(totalInicial)+"</b></div>"+
+        '<button class="btn btn-primary btn-block mp-add-freelance" type="button" aria-expanded="false">'+
+        "+ Adicionar freelance</button>"+
+        '<div class="mp-picker" hidden>'+
+        '<p class="hint-text"><b>Freelance já cadastrado:</b> toque em Adicionar para colocar nesta festa.</p>'+
+        '<div class="mp-picker-list"></div>'+
+        '<button class="btn btn-soft btn-block mp-new-freelance-toggle" type="button" aria-expanded="false">'+
+        "+ Cadastrar novo freelance e já adicionar</button>"+
+        '<div class="mp-new-freelance" hidden><div class="mp-new-grid">'+
+        '<label class="mp-new-field full"><span>Nome do freelance *</span>'+
+        '<input type="text" class="mp-new-name" aria-label="Nome do novo freelance"></label>'+
+        '<label class="mp-new-field"><span>Categoria</span>'+
+        '<select class="mp-new-category" aria-label="Categoria do novo freelance">'+
+        "<option>Músico</option><option>Staff/Roadie</option></select></label>"+
+        '<label class="mp-new-field"><span>Instrumento / função</span>'+
+        '<input type="text" class="mp-new-instrument" aria-label="Instrumento ou função do novo freelance"></label>'+
+        '<label class="mp-new-field"><span>Telefone / WhatsApp</span>'+
+        '<input type="tel" class="mp-new-phone" aria-label="Telefone do novo freelance"></label>'+
+        '<label class="mp-new-field"><span>✏️ Cachê nesta festa (R$)</span>'+
+        '<input type="number" class="mp-new-fee" min="0" step="0.01" inputmode="decimal"'+
+        ' placeholder="Toque para editar" aria-label="Cachê do novo freelance nesta festa, em reais"></label>'+
+        "</div>"+
+        '<button class="btn btn-primary btn-block mp-new-freelance-save" type="button">'+
+        "Cadastrar e adicionar à festa</button>"+
+        '<p class="hint-text" style="margin-top:8px">O vínculo fica <b>Freelance</b> no cadastro. '+
+        "O cachê vale só para esta festa e pode ser editado depois na linha da pessoa.</p>"+
+        "</div></div>";
+      if(f.hint) html += '<span class="hint-text" style="display:block;margin-top:8px">'+esc(f.hint)+"</span>";
       html += "</div>";
       return;
     }
@@ -1267,6 +1433,10 @@ function openForm(kind, item){
   });
   html += '</div><button class="btn btn-primary btn-block" type="submit">Salvar</button>';
   $("sheetForm").innerHTML = html;
+  $("sheetForm").querySelectorAll(".mp-box").forEach(function(box){
+    refreshFreelancePicker(box);
+    updateMusicianTotal(box);
+  });
   $("overlay").classList.add("open");
   if(kind==="musician"){
     var catSel = $("sheetForm").querySelector('[name="category"]');
@@ -1309,15 +1479,81 @@ $("sheetForm").addEventListener("click", function(e){
     if(rowEl) rowEl.remove();
     return;
   }
+  var box = e.target.closest(".mp-box");
+  var addFree = e.target.closest(".mp-add-freelance");
+  if(addFree && box){
+    var picker = box.querySelector(".mp-picker");
+    var abrir = picker.hidden;
+    picker.hidden = !abrir;
+    addFree.setAttribute("aria-expanded", abrir ? "true" : "false");
+    if(abrir) refreshFreelancePicker(box);
+    return;
+  }
+  var pick = e.target.closest("[data-add-freelance]");
+  if(pick && box){
+    addMusicianRow(box, findById("musicians", pick.getAttribute("data-add-freelance")), "");
+    return;
+  }
+  var newToggle = e.target.closest(".mp-new-freelance-toggle");
+  if(newToggle && box){
+    var panel = box.querySelector(".mp-new-freelance");
+    var abrirNovo = panel.hidden;
+    panel.hidden = !abrirNovo;
+    newToggle.setAttribute("aria-expanded", abrirNovo ? "true" : "false");
+    if(abrirNovo){
+      var nomeEl = box.querySelector(".mp-new-name");
+      if(nomeEl) nomeEl.focus();
+    }
+    return;
+  }
+  var newSave = e.target.closest(".mp-new-freelance-save");
+  if(newSave && box){
+    var nome = box.querySelector(".mp-new-name").value.trim();
+    if(!nome){
+      toast("Escreva o nome do freelance para cadastrar.");
+      box.querySelector(".mp-new-name").focus();
+      return;
+    }
+    var person = {id:uid(), name:nome,
+      category:box.querySelector(".mp-new-category").value==="Staff/Roadie" ? "Staff/Roadie" : "Músico",
+      instrument:box.querySelector(".mp-new-instrument").value.trim(),
+      kind:"Freelance",
+      phone:box.querySelector(".mp-new-phone").value.trim()};
+    var feeNovo = box.querySelector(".mp-new-fee").value.trim();
+    state.musicians.push(person);
+    save(); renderAll();
+    [".mp-new-name",".mp-new-instrument",".mp-new-phone",".mp-new-fee"].forEach(function(sel){
+      box.querySelector(sel).value = "";
+    });
+    box.querySelector(".mp-new-freelance").hidden = true;
+    var toggleNovo = box.querySelector(".mp-new-freelance-toggle");
+    if(toggleNovo) toggleNovo.setAttribute("aria-expanded", "false");
+    addMusicianRow(box, person, feeNovo);
+    toast(person.name+" cadastrado(a) como freelance e adicionado(a) a esta festa ✓");
+    return;
+  }
   var btn = e.target.closest(".mp-toggle");
   if(!btn) return;
   var row = btn.closest(".mp-row");
   var on = !row.classList.contains("on");
-  row.classList.toggle("on", on);
-  btn.setAttribute("aria-pressed", on ? "true" : "false");
-  btn.textContent = on ? "✓ Marcado" : "Marcar";
+  setMusicianRow(row, on);
+  updateMusicianTotal(row.closest(".mp-box"));
   var fee = row.querySelector(".mp-fee-input");
-  if(fee){ fee.disabled = !on; if(on) fee.focus(); }
+  if(fee && on){ fee.focus(); if(fee.select) fee.select(); }
+});
+/* cachê editável por festa: total acompanha enquanto digita */
+$("sheetForm").addEventListener("input", function(e){
+  if(e.target.classList && e.target.classList.contains("mp-fee-input"))
+    updateMusicianTotal(e.target.closest(".mp-box"));
+});
+/* Enter no cadastro rápido de freelance cadastra, sem salvar a festa */
+$("sheetForm").addEventListener("keydown", function(e){
+  if(e.key !== "Enter") return;
+  var panel = e.target.closest && e.target.closest(".mp-new-freelance");
+  if(!panel) return;
+  e.preventDefault();
+  var saveBtn = panel.querySelector(".mp-new-freelance-save");
+  if(saveBtn) saveBtn.click();
 });
 function closeForm(){ $("overlay").classList.remove("open"); editing = null; }
 $("sheetClose").addEventListener("click", closeForm);
@@ -1340,17 +1576,25 @@ $("sheetForm").addEventListener("submit", function(e){
       return;
     }
     if(f.type==="musicians"){
-      var entries = [];
-      e.target.querySelectorAll(".mp-row.on").forEach(function(row){
-        var feeEl = row.querySelector(".mp-fee-input");
-        entries.push({musicianId:row.getAttribute("data-mid")||"",
-          name:row.getAttribute("data-name")||"",
-          category:row.getAttribute("data-category")||"Músico",
-          instrument:row.getAttribute("data-instrument")||"",
-          kind:row.getAttribute("data-kind")||"Fixo",
-          fee:feeEl ? feeEl.value.trim() : ""});
-      });
+      var collectRows = function(selector){
+        var out = [];
+        e.target.querySelectorAll(selector).forEach(function(row){
+          var feeEl = row.querySelector(".mp-fee-input");
+          out.push({musicianId:row.getAttribute("data-mid")||"",
+            name:row.getAttribute("data-name")||"",
+            category:row.getAttribute("data-category")||"Músico",
+            instrument:row.getAttribute("data-instrument")||"",
+            kind:row.getAttribute("data-kind")||"Fixo",
+            fee:feeEl ? feeEl.value.trim() : ""});
+        });
+        return out;
+      };
+      /* só os marcados contam (financeiro/relatório); os retirados
+         ficam guardados à parte, com o cachê que tinham nesta festa,
+         para reabrir como foi deixado e poder recolocar */
+      var entries = collectRows(".mp-row.on");
       data.musicianEntries = entries;
+      data.musicianRemovedEntries = collectRows(".mp-row:not(.on)");
       data.musicianFees = entries.map(function(en){
         return en.name+": "+(en.fee||"0"); }).join("\n");
       return;
@@ -1413,7 +1657,7 @@ function isoPlusDays(iso, days){
 }
 /* Nome do grupo para tudo que é compartilhado (imagem/texto da agenda,
    recibo): primeiro o perfil; se estiver vazio, o contratado do contrato.
-   Assim a agenda nunca sai sem o nome do grupo nem com "Palco na Mão"
+   Assim a agenda nunca sai sem o nome do grupo nem com "Guig Music"
    no lugar dele. */
 function groupName(){
   var pf = $("pfName") ? $("pfName").value.trim() : "";
@@ -1440,10 +1684,35 @@ function shareAgendaPeriod(days, label){
     list.map(eventShareText).join("\n\n");
   openWhats(text);
 }
+/* Disparo direto para uma pessoa da equipe: abre a conversa dela no
+   WhatsApp com a agenda em texto já pronta; é só conferir e enviar.
+   Só shows fechados (Confirmado/Contrato fechado), sem valores,
+   cachês, despesas, observações nem contratante. A imagem continua
+   pelo compartilhamento, porque o WhatsApp não aceita imagem por link. */
+function shareAgendaToPerson(person, days, label){
+  var digits = String((person && person.phone) || "").replace(/\D/g,"");
+  if(!(digits.length===10 || digits.length===11 ||
+       ((digits.length===12 || digits.length===13) && digits.indexOf("55")===0))){
+    toast("Confira o telefone de "+((person && person.name) || "esta pessoa")+" com DDD para disparar no WhatsApp.");
+    return;
+  }
+  var period = confirmedInPeriod(days);
+  if(!period.list.length){
+    toast("Nenhum show fechado "+label+" para mandar para "+person.name+".");
+    return;
+  }
+  var firstName = String(person.name || "").trim().split(/\s+/)[0];
+  var text = (firstName ? "Olá, "+firstName+"!\n" : "")+
+    "🎤 *Agenda "+label+(groupName() ? " — "+groupName() : "")+"*\n"+
+    fmtDate(period.start)+" a "+fmtDate(period.end)+"\n\n"+
+    period.list.map(eventShareText).join("\n\n")+
+    "\n\nQualquer mudança, aviso por aqui.";
+  openWhats(text, person.phone);
+}
 /* ---------- imagem da agenda (PNG) ----------
    Só shows confirmados, com data, hora, local, tipo de festa, traje e status.
    Nunca leva valores, cachês, despesas, observações nem nome/telefone do contratante.
-   A foto do perfil entra grande, como capa; sem foto, entra a logo do Palco na Mão. */
+   A foto do perfil entra grande, como capa; sem foto, entra a logo do Guig Music. */
 var agendaImage = null;
 function rrPath(ctx,x,y,w,h,r){
   r = Math.min(r, w/2, h/2);
@@ -1515,7 +1784,7 @@ function fitNameLines(ctx, text, maxW, baseSize){
 }
 function drawAgendaCanvas(days, label, period, photoImg){
   var W = 1080, PAD = 64, CW = W - PAD*2;
-  var bandName = groupName() || "Palco na Mão";
+  var bandName = groupName() || "Guig Music";
   var periodText = fmtDate(period.start)+" a "+fmtDate(period.end);
   var countText = period.list.length === 0 ? "Nenhum show fechado"
     : period.list.length + (period.list.length===1 ? " show fechado" : " shows fechados");
@@ -1563,7 +1832,7 @@ function drawAgendaCanvas(days, label, period, photoImg){
   glow.addColorStop(0,"rgba(217,164,65,.35)"); glow.addColorStop(1,"rgba(217,164,65,0)");
   ctx.fillStyle = glow; ctx.fillRect(0,headerH,W,H-headerH);
 
-  /* capa: foto grande da banda ou logo do Palco na Mão em destaque */
+  /* capa: foto grande da banda ou logo do Guig Music em destaque */
   if(photoImg){
     ctx.save();
     ctx.beginPath(); ctx.rect(0,0,W,headerH); ctx.clip();
@@ -1681,7 +1950,7 @@ function drawAgendaCanvas(days, label, period, photoImg){
   ctx.fillStyle = "#d9a441"; ctx.font = "800 26px "+IMG_FONT;
   ctx.fillText("◆", W/2-104, H-36);
   ctx.fillStyle = "#e6dcff"; ctx.font = "700 26px "+IMG_FONT;
-  ctx.fillText("Palco na Mão", W/2+14, H-36);
+  ctx.fillText("Guig Music", W/2+14, H-36);
   return canvas;
 }
 function generateAgendaImage(days, label){
@@ -1810,7 +2079,7 @@ $("icsAgendaBtn").addEventListener("click", function(){
   var today = todayISO();
   var upcoming = state.events.filter(function(e){ return e.date>=today && e.status!=="Cancelado"; });
   if(!upcoming.length){ toast("Nenhum evento futuro para baixar."); return; }
-  download("agenda-palco-na-mao.ics", icsFor(upcoming), "text/calendar;charset=utf-8");
+  download("agenda-guig-music.ics", icsFor(upcoming), "text/calendar;charset=utf-8");
   toast("Calendário baixado ✓");
 });
 
@@ -1852,7 +2121,10 @@ document.addEventListener("click", function(e){
       local:q2.local, type:q2.type, traje:q2.traje||TRAJE_SUGGEST[q2.type]||"",
       status:"Confirmado", cache:q2.cache, sinal:q2.sinal, som:q2.som,
       despesas:q2.despesas, expenseEntries:expenseEntries(q2),
-      musicianEntries:eventEntries(q2),
+      musicianEntries:eventEntries(q2).map(function(en){
+        return Object.assign({}, en, {fee:String(en.fee)}); }),
+      musicianRemovedEntries:removedEntries(q2).map(function(en){
+        return Object.assign({}, en, {fee:String(en.fee)}); }),
       musicianFees:eventEntries(q2).map(function(en){return en.name+": "+en.fee;}).join("\n"),
       notes:q2.notes});
     q2.status = "Contrato fechado";
@@ -1868,6 +2140,10 @@ document.addEventListener("click", function(e){
     save(); fillContractForm(); updateContract(); renderSavedContracts(); showView("contrato");
     toast("Contrato preenchido com o orçamento ✓");
   }
+  else if((b = e.target.closest("[data-m-agenda-week]")))
+    shareAgendaToPerson(findById("musicians", b.getAttribute("data-m-agenda-week")), 7, "da semana");
+  else if((b = e.target.closest("[data-m-agenda-month]")))
+    shareAgendaToPerson(findById("musicians", b.getAttribute("data-m-agenda-month")), 30, "do mês");
   else if((b = e.target.closest("[data-m-edit]"))) openForm("musician", findById("musicians", b.getAttribute("data-m-edit")));
   else if((b = e.target.closest("[data-m-del]"))){
     var id3 = b.getAttribute("data-m-del");
@@ -1942,7 +2218,7 @@ function contractText(values, templateText){
 }
 function contractWatermarkName(fields){
   var f = fields || currentContractFields();
-  return (f.ctContratado || "").trim() || (state.profile.name || "").trim() || "Palco na Mão";
+  return (f.ctContratado || "").trim() || (state.profile.name || "").trim() || "Guig Music";
 }
 /* Pré-visualização formatada igual ao PDF: título centralizado, bloco das
    partes, cláusulas com título em negrito e texto justificado, assinaturas
@@ -2212,7 +2488,7 @@ function updateReceipt(){
   });
   $("rcWatermarkImg").style.display = logo ? "block" : "none";
   var wmText = $("rcWatermarkText");
-  wmText.textContent = logo ? "" : (d.group || d.assinatura || "Palco na Mão");
+  wmText.textContent = logo ? "" : (d.group || d.assinatura || "Guig Music");
   wmText.style.display = logo ? "none" : "block";
   $("rcLogoHeadWrap").style.display = logo ? "block" : "none";
   $("rcLogoFootWrap").style.display = logo ? "block" : "none";
@@ -2609,7 +2885,7 @@ function contractPdfBlob(text, logo, watermarkText){
         (PAGE_W-MARGIN)+" "+(PAGE_H-96)+" l S Q ";
     } else if(watermarkText){
       /* sem logomarca: nome da banda translúcido e inclinado no centro */
-      var wmName = String(watermarkText).trim() || "Palco na Mão";
+      var wmName = String(watermarkText).trim() || "Guig Music";
       var wmSize = 46;
       while(wmSize > 20 && textWidth(wmName, wmSize, true) > 470) wmSize -= 2;
       var wmLines = wrap(wmName, wmSize, true, 470);
@@ -2875,7 +3151,7 @@ function receiptPdfBlob(d, logo){
       stream += "q "+GOLD+" RG 1.1 w "+MARGIN+" "+(PAGE_H-96)+" m "+
         (PAGE_W-MARGIN)+" "+(PAGE_H-96)+" l S Q ";
     } else {
-      var wmName = (d.group || d.assinatura || "Palco na Mão").trim();
+      var wmName = (d.group || d.assinatura || "Guig Music").trim();
       var wmSize = 46;
       while(wmSize > 20 && textWidth(wmName, wmSize, true) > 470) wmSize -= 2;
       var wmLines = wrap(wmName, wmSize, true, 470);
@@ -3288,16 +3564,16 @@ function syncFormsToState(){
 }
 $("backupBtn").addEventListener("click", function(){
   syncFormsToState(); save(); renderAll();
-  var payload = {app:"palco-na-mao", version:1, exportedAt:new Date().toISOString(),
+  var payload = {app:"guig-music", version:1, exportedAt:new Date().toISOString(),
     data:JSON.parse(JSON.stringify(state))};
-  download("palco-na-mao-backup-" + todayISO() + ".json",
+  download("guig-music-backup-" + todayISO() + ".json",
     JSON.stringify(payload, null, 2), "application/json;charset=utf-8");
   toast("Backup baixado ✓ Guarde esse arquivo.");
 });
 function isPlainObject(v){ return !!v && typeof v==="object" && !Array.isArray(v); }
 function validateBackup(parsed){
   if(!isPlainObject(parsed)) throw new Error("formato");
-  if(parsed.app !== undefined && parsed.app !== "palco-na-mao") throw new Error("formato");
+  if(parsed.app !== undefined && parsed.app !== "guig-music" && parsed.app !== "palco-na-mao") throw new Error("formato");
   var incoming = parsed.data !== undefined ? parsed.data : parsed;
   if(!isPlainObject(incoming) || !isPlainObject(incoming.profile) ||
      !Array.isArray(incoming.events) || !Array.isArray(incoming.musicians) ||
@@ -3327,6 +3603,14 @@ function validateBackup(parsed){
   clean.musicians = incoming.musicians;
   clean.musicians.forEach(function(m){
     m.category = m.category==="Staff/Roadie" ? "Staff/Roadie" : "Músico";
+  });
+  clean.events.concat(clean.quotes).forEach(function(it){
+    ["musicianEntries","musicianRemovedEntries"].forEach(function(k){
+      if(it[k] !== undefined){
+        if(!Array.isArray(it[k])) delete it[k];
+        else it[k] = it[k].filter(function(en){ return isPlainObject(en); });
+      }
+    });
   });
   clean.theme = (incoming.theme==="dark" || incoming.theme==="light") ? incoming.theme : "";
   clean.contract = incoming.contract || {};
@@ -3379,7 +3663,7 @@ $("restoreFile").addEventListener("change", function(){
         exportedAt = parsed.exportedAt;
       restored = validateBackup(parsed);
     }catch(e){
-      toast("Esse arquivo não é um backup válido do Palco na Mão. Nada foi alterado.");
+      toast("Esse arquivo não é um backup válido do Guig Music. Nada foi alterado.");
       return;
     }
     var when = "";
@@ -3443,7 +3727,7 @@ if ("serviceWorker" in navigator && (location.protocol === "https:" || location.
   if (!/^[a-z0-9][a-z0-9-]*$/i.test(codigoGoatCounter)) return;
   window.goatcounter = {
     path: "/palco-na-mao",
-    title: "Palco na Mão",
+    title: "Guig Music",
     referrer: "",
     no_events: true
   };
