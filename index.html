@@ -311,6 +311,70 @@ footer.creator-footer{padding:4px 16px 18px}
   .hero .big{font-size:42px}
 }
 @media(max-width:420px){.form-grid{grid-template-columns:1fr 1fr}.stat .value{font-size:18px}}
+
+/* Ajuda / FAQ */
+.help-btn{flex:0 0 auto;min-height:44px;padding:9px 15px;border-radius:999px;border:1px solid var(--gold);
+  background:var(--gold);color:#2a1c02;font-weight:800;font-size:14.5px;display:inline-flex;align-items:center;gap:6px}
+.help-btn:active{transform:scale(.98)}
+.faq-search{display:flex;gap:10px;margin-bottom:12px}
+.faq-search input{flex:1 1 auto;min-width:0}
+.faq-search .btn{flex:0 0 auto}
+.faq-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.faq-chip{min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid var(--border);
+  background:var(--surface);font-weight:700;font-size:13.5px}
+.faq-chip.on{background:linear-gradient(120deg,var(--purple),var(--magenta));color:#fff;border-color:transparent}
+.faq-count{color:var(--muted);font-size:13px;margin:8px 0 2px}
+details.faq-item{background:var(--surface);border:1px solid var(--border);border-radius:16px;
+  box-shadow:var(--shadow);margin-bottom:10px;padding:2px 16px}
+details.faq-item summary{cursor:pointer;font-weight:800;font-size:15.5px;min-height:52px;
+  display:flex;align-items:center;gap:10px;list-style:none}
+details.faq-item summary::-webkit-details-marker{display:none}
+details.faq-item summary::after{content:"›";margin-left:auto;color:var(--magenta);font-size:22px;
+  font-weight:800;transition:transform .15s ease;flex:0 0 auto}
+details.faq-item[open] summary::after{transform:rotate(90deg)}
+details.faq-item .faq-a{font-size:14.5px;line-height:1.6;color:var(--text);padding:0 0 15px}
+details.faq-item .faq-a p{margin-bottom:8px}
+details.faq-item .faq-a p:last-child{margin-bottom:0}
+.faq-empty{display:none}
+@media(max-width:480px){
+  .top-row{gap:8px}
+  .logo{width:38px;height:38px;flex-basis:38px;border-radius:11px}
+  .brand h1{font-size:16.5px;white-space:nowrap}
+  .brand p{font-size:12px}
+  .avatar{width:36px;height:36px;flex-basis:36px}
+  .help-btn{min-height:44px;padding:8px 11px;font-size:13.5px}
+  .icon-btn{width:40px;height:40px;flex-basis:40px}
+}
+/* Repertório */
+.rep-tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.rep-tools input[type=text]{flex:1 1 180px;min-height:48px;border:1.5px solid var(--border);border-radius:12px;padding:0 14px;background:var(--surface)}
+.rep-chip{border:1.5px solid var(--border);background:var(--surface);border-radius:999px;padding:10px 14px;font-weight:700;font-size:13.5px}
+.rep-chip.on{background:var(--purple);border-color:var(--purple);color:#fff}
+.rep-card{cursor:pointer}
+.rep-meta{color:var(--muted);font-size:13.5px;margin-top:4px}
+.rep-stats{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.rep-stat{background:var(--surface2);border-radius:12px;padding:8px 12px;font-weight:800;font-size:14px}
+.rep-block-head{display:flex;align-items:center;gap:8px;margin:18px 0 8px}
+.rep-block-head h3{flex:1;font-size:16px}
+.rep-song{display:flex;gap:10px;align-items:flex-start;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:10px 12px;margin-bottom:8px}
+.rep-song.dragging{opacity:.45}
+.rep-num{font-weight:800;color:var(--muted);min-width:26px;text-align:right;padding-top:8px}
+.rep-song-main{flex:1;min-width:0}
+.rep-song-title{font-weight:800}
+.rep-song-sub{color:var(--muted);font-size:13px;margin-top:2px}
+.rep-song-btns{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.rep-mini{min-height:40px;padding:6px 12px;border-radius:10px;border:1.5px solid var(--border);background:var(--surface2);font-weight:700;font-size:13px}
+.rep-play{background:var(--magenta);border-color:var(--magenta);color:#fff}
+.rep-drag{cursor:grab;touch-action:none;font-size:18px;color:var(--muted);padding:8px 4px;background:none;border:none}
+.rep-player{position:sticky;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:20;background:var(--deep);color:#fff;border-radius:16px;padding:12px 14px;margin-top:14px;box-shadow:var(--shadow)}
+.rep-player b{display:block}
+.rep-player .sub{color:#e6dcff;font-size:13px}
+.rep-player iframe{width:100%;height:200px;border:0;border-radius:12px;margin-top:10px;background:#000}
+.rep-player audio{width:100%;margin-top:10px}
+.rep-player-btns{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.rep-player-btns .rep-mini{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.35);color:#fff}
+.rep-check{display:flex;gap:8px;align-items:center;font-weight:700;font-size:14px;padding:8px 0}
+.rep-check input{width:22px;height:22px}
 #printArea{display:none}
 @media print{
   body{padding:0;background:#fff}
@@ -340,6 +404,7 @@ footer.creator-footer{padding:4px 16px 18px}
       <p id="brandSub">Agenda, cachê e contrato da sua banda</p>
     </div>
     <img class="avatar" id="brandPhoto" alt="Foto do perfil">
+    <button class="help-btn" type="button" data-goto="ajuda" aria-label="Abrir a ajuda com perguntas e respostas">❓ Ajuda</button>
     <button class="icon-btn" id="themeBtn" type="button" aria-label="Alternar tema claro e escuro">🌙</button>
   </div>
 </header>
@@ -366,6 +431,8 @@ footer.creator-footer{padding:4px 16px 18px}
       <button class="action-btn" type="button" data-goto="contrato"><span class="ic">📝</span>Contrato</button>
       <button class="action-btn" type="button" data-goto="recibo"><span class="ic">🧾</span>Recibo</button>
       <button class="action-btn" type="button" data-goto="musicos"><span class="ic">👥</span>Músicos e equipe</button>
+      <button class="action-btn" type="button" data-goto="repertorio"><span class="ic">🎼</span>Repertório</button>
+      <button class="action-btn" type="button" data-goto="ajuda"><span class="ic">❓</span>Ajuda e suporte</button>
     </div>
     <h3 class="section-title">Próximos eventos</h3>
     <div id="homeUpcoming"></div>
@@ -443,7 +510,9 @@ footer.creator-footer{padding:4px 16px 18px}
   <section class="view" id="view-mais">
     <div class="view-head"><div><h2>Mais</h2><p>Relatórios, equipe, documentos e perfil</p></div></div>
     <div class="menu-list">
+      <button class="menu-item" type="button" data-goto="ajuda"><span class="ic">❓</span><span><b>Ajuda e suporte</b><small>Perguntas e respostas, com busca por palavra</small></span><span class="chev">›</span></button>
       <button class="menu-item" type="button" data-goto="relatorios"><span class="ic">📊</span><span><b>Relatórios</b><small>Por mês, por pessoa da equipe e por contratante</small></span><span class="chev">›</span></button>
+      <button class="menu-item" type="button" data-goto="repertorio"><span class="ic">🎼</span><span><b>Repertório</b><small>Blocos, músicas, tom, links e MP3</small></span><span class="chev">›</span></button>
       <button class="menu-item" type="button" data-goto="musicos"><span class="ic">🎸</span><span><b>Músicos e equipe</b><small>Músicos fixos/freelance e staff/roadie</small></span><span class="chev">›</span></button>
       <button class="menu-item" type="button" data-goto="contrato"><span class="ic">📝</span><span><b>Contrato</b><small>Modelo enxuto e editável, pronto para enviar</small></span><span class="chev">›</span></button>
       <button class="menu-item" type="button" data-goto="recibo"><span class="ic">🧾</span><span><b>Recibo</b><small>Sinal, restante ou valor total</small></span><span class="chev">›</span></button>
@@ -662,7 +731,7 @@ footer.creator-footer{padding:4px 16px 18px}
     <div class="card">
       <h3 style="margin-bottom:8px">Seus dados</h3>
       <p class="hint-text" style="margin-bottom:12px">Agenda, financeiro, orçamentos, equipe e documentos ficam salvos apenas no navegador deste aparelho e não há usuário nem senha. O contador anônimo registra somente a abertura do Guig Music, sem nome da banda, agenda, valores ou documentos.</p>
-      <p class="hint-text" style="margin-bottom:12px"><b>Faça backup antes de trocar de aparelho ou de link.</b> O arquivo leva perfil e foto, tema, eventos, orçamentos, equipe (músicos e staff/roadie) e cachês, despesas, contrato, contratos salvos e recibo. Guarde no seu WhatsApp, e-mail ou nuvem; para voltar, use “Restaurar backup” neste aparelho.</p>
+      <p class="hint-text" style="margin-bottom:12px"><b>Faça backup antes de trocar de aparelho ou de link.</b> O arquivo leva perfil e foto, tema, eventos, orçamentos, equipe (músicos e staff/roadie) e cachês, despesas, contrato, contratos salvos, recibo e repertório (com os MP3 — o arquivo fica maior). Guarde no seu WhatsApp, e-mail ou nuvem; para voltar, use “Restaurar backup” neste aparelho.</p>
       <button class="btn btn-gold btn-block" type="button" id="backupBtn">⬇ Baixar backup dos meus dados</button>
       <label class="field full" style="margin-top:12px"><span>Restaurar backup</span><input type="file" id="restoreFile" accept="application/json,.json"></label>
       <button class="btn btn-danger btn-block" type="button" id="eraseBtn" style="margin-top:4px">Apagar todos os dados</button>
@@ -671,9 +740,84 @@ footer.creator-footer{padding:4px 16px 18px}
       <h3 style="margin-bottom:8px">Sobre</h3>
       <p class="hint-text">Guig Music — agenda, cachê, contrato e recibo da sua banda, dupla ou carreira solo.</p>
       <p class="creator-credit" style="text-align:left;margin:12px 0 0">Criado por <b>Laércio Nascimento</b></p>
-      <a class="btn btn-primary btn-block" style="margin-top:14px" href="https://wa.me/5586999989999?text=Ol%C3%A1!%20Preciso%20de%20suporte%20no%20Guig%20Music." target="_blank" rel="noopener">💬 Suporte no WhatsApp · 86 9 9998 9999</a>
+      <a class="btn btn-primary btn-block" style="margin-top:14px" href="https://wa.me/5586999989999?text=Ol%C3%A1!%20Preciso%20de%20ajuda%20no%20Guig%20Music.%20Minha%20d%C3%BAvida%20%C3%A9%3A%20" target="_blank" rel="noopener">💬 Suporte no WhatsApp · 86 9 9998 9999</a>
       <p class="hint-text" style="margin-top:10px">Dúvida, erro ou sugestão? Toque para abrir a conversa de suporte.</p>
     </div>
+  </section>
+  <!-- REPERTÓRIO -->
+  <section class="view" id="view-repertorio">
+    <button class="back-btn" type="button" data-goto="mais">‹ Voltar</button>
+    <div id="repRoot"></div>
+  </section>
+
+  <!-- AJUDA / FAQ -->
+  <section class="view" id="view-ajuda">
+    <button class="back-btn" type="button" data-goto="inicio">‹ Voltar</button>
+    <div class="view-head"><div><h2>Ajuda e suporte</h2><p>Perguntas e respostas rápidas do Guig Music</p></div></div>
+    <div class="faq-search">
+      <input type="text" id="faqSearch" placeholder="Buscar: atalho, backup, Pix, PDF…" aria-label="Buscar na ajuda por palavra" autocomplete="off">
+      <button class="btn btn-soft" type="button" id="faqClear" style="display:none">Limpar</button>
+    </div>
+    <div class="faq-chips" aria-label="Assuntos rápidos">
+      <button class="faq-chip" type="button" data-faq-search="atalho">📱 Atalho</button>
+      <button class="faq-chip" type="button" data-faq-search="backup">💾 Backup</button>
+      <button class="faq-chip" type="button" data-faq-search="whatsapp">💬 WhatsApp</button>
+      <button class="faq-chip" type="button" data-faq-search="pix">🔑 Pix</button>
+      <button class="faq-chip" type="button" data-faq-search="pdf">📄 PDF</button>
+      <button class="faq-chip" type="button" data-faq-search="lembrete">⏰ Lembrete</button>
+    </div>
+    <p class="faq-count" id="faqCount" role="status"></p>
+    <div class="faq-group">
+      <h3 class="section-title">Começando</h3>
+      <details class="faq-item" data-keys="comecar inicio primeiro passo perfil banda dupla solo foto logo nome" open data-faq-default="1"><summary>Por onde eu começo?</summary><div class="faq-a"><p>1) Em <b>Mais › Perfil e dados</b>, coloque o nome da banda, dupla ou artista, o tipo, a cidade e a foto ou logo. Toque em <b>Salvar perfil</b>.</p><p>2) Em <b>Mais › Músicos e equipe</b>, cadastre quem toca com você. 3) No <b>Início</b>, toque em <b>Novo evento</b> e cadastre a primeira festa.</p><p>É <b>uma banda por aparelho</b> por enquanto.</p></div></details>
+      <details class="faq-item" data-keys="atalho android chrome tela inicial instalar icone celular"><summary>Como coloco o Guig Music na tela inicial do Android?</summary><div class="faq-a"><p>Abra o link do Guig Music no <b>Chrome</b>. Toque no menu <b>⋮</b> (três pontinhos) e depois em <b>“Adicionar à tela inicial”</b> ou <b>“Instalar app”</b> (o nome muda conforme o celular). Confirme em <b>Adicionar</b>.</p><p>O atalho abre como aplicativo, com nome e logo do Guig Music. Não precisa baixar nada da loja.</p></div></details>
+      <details class="faq-item" data-keys="atalho iphone ios safari tela de inicio compartilhar icone"><summary>Como coloco o Guig Music na tela inicial do iPhone?</summary><div class="faq-a"><p>Abra o link do Guig Music no <b>Safari</b>. Toque em <b>Compartilhar</b> (o quadradinho com a seta para cima), role a lista e toque em <b>“Adicionar à Tela de Início”</b>. Depois toque em <b>Adicionar</b>.</p><p>O atalho abre como aplicativo, com nome e logo do Guig Music.</p></div></details>
+      <details class="faq-item" data-keys="nome antigo logo antiga atalho velho desinstalar apagar recriar backup antes"><summary>Meu atalho ainda está com o nome e a logo antigos. O que faço?</summary><div class="faq-a"><p>O atalho guarda o nome e a logo do dia em que foi criado — ele <b>não atualiza sozinho</b>. Para trocar, recrie o atalho:</p><p>1) <b>Antes de apagar qualquer coisa</b>, baixe um backup: <b>Mais › Perfil e dados › Baixar backup dos meus dados</b> e guarde o arquivo (no seu WhatsApp, e-mail ou nuvem).</p><p>2) Apague o atalho antigo da tela inicial. 3) Abra o link do Guig Music no navegador e crie o atalho de novo (veja as perguntas do Android e do iPhone).</p><p>4) Confira se seus dados estão lá. Se algo sumiu, volte em <b>Mais › Perfil e dados › Restaurar backup</b> e escolha o arquivo que você guardou.</p><p><b>Não limpe os dados do navegador</b>: é lá que ficam sua agenda e seus valores.</p></div></details>
+      <details class="faq-item" data-keys="conta senha login dados aparelho navegador privacidade quem ve contador anonimo seguro"><summary>Precisa de conta, usuário ou senha? Quem vê meus dados?</summary><div class="faq-a"><p><b>Não precisa de conta nem senha.</b> Tudo que você preenche fica salvo <b>só no navegador deste aparelho</b>. Ninguém mais vê, nem o criador do Guig Music — e ninguém consegue recuperar se você perder.</p><p>Por isso o backup é importante: se limpar os dados do navegador ou trocar de aparelho sem backup, os dados somem.</p><p>Existe só um contador anônimo que registra a <b>abertura</b> do Guig Music, sem nome da banda, agenda, valores ou documentos.</p></div></details>
+    </div>
+    <div class="faq-group">
+      <h3 class="section-title">Agenda e equipe</h3>
+      <details class="faq-item" data-keys="agenda festa evento novo cadastrar show data local status confirmado"><summary>Como cadastro uma festa (evento)?</summary><div class="faq-a"><p>No <b>Início</b>, toque em <b>Novo evento</b> (ou em <b>Agenda › + Evento</b>). Preencha contratante, data, hora, local/endereço, tipo de festa, traje, status, cachê total, sinal, som e despesas, confira a equipe da festa e salve.</p><p>Evento <b>Confirmado</b> ou <b>Realizado</b> entra no financeiro. <b>Orçamento</b> e <b>Cancelado</b> não entram.</p></div></details>
+      <details class="faq-item" data-keys="fixo freelance staff roadie equipe cadastrar pessoa musico vinculo"><summary>Qual a diferença de músico fixo, freelance e staff/roadie?</summary><div class="faq-a"><p>Cadastre em <b>Mais › Músicos e equipe › + Pessoa</b>: escolha a categoria (<b>Músico</b> ou <b>Staff/Roadie</b> — quem monta, opera som/luz e apoia a banda) e o vínculo.</p><p><b>Fixo</b> já entra marcado em toda festa nova. <b>Freelance</b> você adiciona só nas festas em que ele for tocar. Coloque telefone/WhatsApp e chave Pix no cadastro para facilitar depois.</p></div></details>
+      <details class="faq-item" data-keys="retirar remover tirar pessoa festa recolocar nao vai faltou"><summary>Como tiro uma pessoa só desta festa, sem apagar o cadastro?</summary><div class="faq-a"><p>Abra o evento, toque em <b>Editar</b> e, em <b>Equipe desta festa</b>, toque em <b>Retirar desta festa</b> na pessoa.</p><p>O cadastro dela continua. Ela <b>não conta</b> no total da festa, no financeiro nem no relatório. Se mudar de ideia, toque em <b>Recolocar</b>.</p></div></details>
+      <details class="faq-item" data-keys="cache editar valor pessoa festa diferente mudar pagamento musico"><summary>O cachê de uma pessoa muda nesta festa. Como edito?</summary><div class="faq-a"><p>Ao editar o evento, em <b>Equipe desta festa</b>, toque no valor do campo <b>“Cachê nesta festa (R$)”</b> da pessoa e digite o valor certo.</p><p>Vale <b>só para esta festa</b>: não muda o cadastro nem as outras festas. O cachê é informado festa a festa, porque pode variar.</p></div></details>
+      <details class="faq-item" data-keys="freelance adicionar festa contratar extra novo cadastrar"><summary>Como adiciono um freelance numa festa?</summary><div class="faq-a"><p>Ao editar o evento, em <b>Equipe desta festa</b>, toque em <b>+ Adicionar freelance</b> e escolha quem já está cadastrado.</p><p>Se a pessoa ainda não tem cadastro, toque em <b>+ Cadastrar novo freelance e já adicionar</b>: ela entra no cadastro e já fica marcada nesta festa. Depois informe o cachê dela nesta festa.</p></div></details>
+      <details class="faq-item" data-keys="whatsapp direto musico agenda semana mes mandar enviar telefone conversa"><summary>Como mando a agenda direto no WhatsApp de um músico?</summary><div class="faq-a"><p>A pessoa precisa ter <b>telefone cadastrado</b>. Em <b>Mais › Músicos e equipe</b>, toque em <b>Agenda da semana</b> ou <b>Agenda do mês</b> no nome dela.</p><p>Abre a conversa dela no WhatsApp com o texto pronto — só shows fechados, <b>sem valores</b>. Confira e toque em enviar. Se o botão não aparece, cadastre o telefone com DDD.</p><p>A <b>imagem</b> da agenda não vai por esse botão (o WhatsApp não aceita imagem por link): use a imagem na tela <b>Agenda</b> e escolha a conversa ou o grupo.</p></div></details>
+      <details class="faq-item" data-keys="imagem agenda semana mes compartilhar foto grupo whatsapp png"><summary>Como mando a imagem da agenda da semana ou do mês?</summary><div class="faq-a"><p>Na tela <b>Agenda</b>, toque em <b>Imagem da semana</b> (próximos 7 dias) ou <b>Imagem do mês</b> (próximos 30 dias) e depois em <b>Compartilhar imagem</b>: você escolhe a conversa ou o grupo no WhatsApp.</p><p>A imagem leva só os shows <b>confirmados</b>, com nome e foto da banda do perfil — <b>sem cachê, sem valores e sem nome ou telefone do contratante</b>.</p><p>Se o nome ou a foto saírem errados, confira em <b>Mais › Perfil e dados</b> antes de mandar. Também dá para mandar em texto: <b>Texto da semana</b> ou <b>Texto do mês</b>.</p></div></details>
+      <details class="faq-item" data-keys="maps google endereco localizacao link local como chegar"><summary>Como funciona o link do Google Maps do local?</summary><div class="faq-a"><p>Ao cadastrar o evento ou o orçamento, preencha <b>Local / endereço</b> com o endereço completo (rua, número, bairro e cidade). O link do Maps é gerado sozinho.</p><p>Se você tiver o link exato do local, cole no campo <b>Link do Google Maps (opcional)</b> — ele vale no lugar do gerado.</p><p>O link vai no botão <b>Maps</b> do evento, no texto do WhatsApp, na imagem da agenda e no calendário.</p></div></details>
+      <details class="faq-item" data-keys="lembrete 1h antes aviso notificacao push calendario ics alerta equipe"><summary>Como funciona o lembrete 1h antes do show?</summary><div class="faq-a"><p>Sem conta e sem nuvem, o Guig Music <b>não consegue disparar aviso sozinho</b> (push) para o celular dos músicos. O que funciona é:</p><p>• <b>Lembrete equipe</b> (botão em cada evento): abre o WhatsApp de cada pessoa marcada, uma por uma, com o lembrete pronto, endereço e Maps. Você confere e envia.</p><p>• <b>Calendário com alerta 1h antes (.ics)</b>: baixe na tela Agenda ou no lembrete do evento e mande para a equipe importar uma vez — aí o próprio celular de cada um avisa 1h antes.</p><p>• <b>Aviso neste aparelho</b> (tela Agenda): avisa <b>você</b>, neste celular, com o app aberto ou recente e a permissão aceita.</p></div></details>
+    </div>
+    <div class="faq-group">
+      <h3 class="section-title">Dinheiro e documentos</h3>
+      <details class="faq-item" data-keys="pix chave copiar pagar musico staff cadastro"><summary>Onde cadastro e copio a chave Pix da equipe?</summary><div class="faq-a"><p>No cadastro da pessoa (<b>Mais › Músicos e equipe</b>), preencha o campo <b>Chave Pix</b> — CPF, celular, e-mail ou chave aleatória.</p><p>Depois, o botão <b>Copiar Pix</b> aparece na lista da equipe e no relatório por pessoa. Cole no app do banco e <b>confira o nome</b> antes de pagar.</p><p>A chave Pix <b>não vai</b> na agenda nem na imagem mandadas para a equipe.</p></div></details>
+      <details class="faq-item" data-keys="financeiro saldo bruto som despesas a receber sinal calculo dinheiro"><summary>Como o Financeiro e o Saldo são calculados?</summary><div class="faq-a"><p>Na tela <b>Finanças</b>, escolha o ano. Entram os eventos <b>Confirmados</b> e <b>Realizados</b> daquele ano:</p><p><b>Saldo = Bruto</b> (soma dos cachês) <b>− Som − Despesas − cachês da equipe marcada</b> em cada festa. Quem foi retirado da festa não entra.</p><p>No <b>Início</b>, <b>A receber</b> é o que falta dos próximos eventos (cachê menos o sinal já recebido). O sinal não é somado de novo no Saldo.</p></div></details>
+      <details class="faq-item" data-keys="relatorio musico staff pessoa quanto ganhou total periodo copiar resumo"><summary>Como vejo quanto cada músico ou staff ganhou?</summary><div class="faq-a"><p>Em <b>Mais › Relatórios</b>, escolha ano, mês (ou ano todo) e status. No quadro <b>Por músico e staff/roadie</b> aparece, para cada pessoa: número de festas, média por festa, detalhe festa a festa e total no período.</p><p>Só conta a festa em que a pessoa ficou <b>marcada</b>, com o cachê daquela festa. Use <b>Copiar resumo</b> para colar no WhatsApp e o filtro para ver só músicos ou só staff/roadie.</p></div></details>
+      <details class="faq-item" data-keys="orcamento contratante etiqueta aprovado contrato fechado virar evento preco"><summary>Como uso Orçamentos e transformo em festa ou contrato?</summary><div class="faq-a"><p>Em <b>Orçamentos › + Novo</b>, cadastre quem pediu preço, telefone, data, local e valores. Acompanhe pela etiqueta: <b>Orçamento → Aprovado → Contrato fechado</b>.</p><p>No orçamento, <b>WhatsApp</b> manda o texto pronto, <b>Virar evento</b> joga tudo para a agenda e <b>Contrato</b> já preenche o contrato com os dados. Confira antes de enviar.</p></div></details>
+      <details class="faq-item" data-keys="contrato pdf gerar baixar compartilhar salvar modelo assinatura"><summary>Como gero o contrato em PDF?</summary><div class="faq-a"><p>Em <b>Mais › Contrato</b>, preencha os campos e confira a pré-visualização. Toque em <b>Baixar PDF</b> ou <b>Compartilhar PDF</b> para mandar no WhatsApp ou e-mail.</p><p>Toque em <b>Salvar contrato</b> para guardar e reabrir depois. O modelo é editável em <b>Editar o modelo do contrato</b>; a logo vem do perfil ou da logomarca que você enviar ali.</p></div></details>
+      <details class="faq-item" data-keys="recibo pdf sinal restante total extenso baixar compartilhar"><summary>Como gero o recibo em PDF?</summary><div class="faq-a"><p>Em <b>Mais › Recibo</b>, preencha quem pagou, o valor, o tipo (<b>Sinal</b>, <b>Restante</b> ou <b>Total</b>), a forma de pagamento e o referente.</p><p>O valor por extenso sai sozinho. Toque em <b>Baixar PDF</b> ou <b>Compartilhar PDF</b>. Também dá para copiar o texto ou enviar no WhatsApp.</p></div></details>
+      <details class="faq-item" data-keys="pdf nao baixou download problema compartilhar arquivos erro"><summary>O PDF não baixou no meu celular. E agora?</summary><div class="faq-a"><p>Toque em <b>Compartilhar PDF</b> e escolha <b>WhatsApp</b>, e-mail ou <b>“Salvar em Arquivos”</b>. Confira também a pasta de downloads do aparelho.</p><p>Se ainda não for, feche e abra o Guig Music e tente de novo. Se continuar, chame o suporte no botão no fim desta tela e conte em qual tela aconteceu.</p></div></details>
+    </div>
+    <div class="faq-group">
+      <h3 class="section-title">Dados, atualização e suporte</h3>
+      <details class="faq-item" data-keys="backup baixar salvar dados arquivo seguranca guardar"><summary>Como faço backup dos meus dados?</summary><div class="faq-a"><p>Em <b>Mais › Perfil e dados</b>, toque em <b>Baixar backup dos meus dados</b>. Guarde o arquivo fora do aparelho: no seu WhatsApp, e-mail ou nuvem.</p><p>O arquivo leva perfil e foto, tema, eventos, orçamentos, equipe e cachês, despesas, contrato, contratos salvos e recibo.</p><p>Faça backup <b>antes</b> de trocar de aparelho ou de link, apagar o atalho ou limpar o navegador — e de vez em quando, por segurança.</p></div></details>
+      <details class="faq-item" data-keys="restaurar backup trocar aparelho celular novo importar recuperar dados"><summary>Como restauro um backup (ou passo para outro aparelho)?</summary><div class="faq-a"><p>No aparelho novo, abra o <b>mesmo link</b> do Guig Music. Em <b>Mais › Perfil e dados › Restaurar backup</b>, escolha o arquivo de backup e confirme.</p><p><b>Atenção:</b> restaurar <b>substitui</b> os dados que estão neste aparelho. Se quiser guardar os atuais, baixe um backup deles antes.</p><p>Arquivo que não for backup do Guig Music é recusado e nada muda.</p></div></details>
+      <details class="faq-item" data-keys="repertorio musica bloco tom link youtube deezer spotify mp3 ouvir enviar musico pdf"><summary>Como uso o repertório (blocos, links e MP3)?</summary><div class="faq-a"><p>Em <b>Mais › Repertório</b>, crie um repertório por tipo de festa, monte os <b>blocos</b> (abertura, romântico, final…) e adicione músicas com quem canta, tom, ritmo e duração. Arraste pelo <b>☰</b> para mudar a ordem; o tempo total do show aparece no topo.</p><p>Cole o <b>link do YouTube, Deezer ou Spotify</b> para ouvir direto no app (trecho ou música toda depende da plataforma) ou <b>anexe um MP3</b> do aparelho, que toca inteiro até sem internet. MP3 ocupa espaço, fica só neste aparelho e entra no backup.</p><p>Para mandar à equipe: <b>Enviar ao músico</b> abre o WhatsApp dele com ordem, tom e links, sem valores; MP3 vai como arquivo pela tela Compartilhar. Também dá para gerar <b>PDF</b> com links clicáveis e ligar o repertório a um evento da agenda.</p></div></details>
+      <details class="faq-item" data-keys="atualizar atualizacao versao nova fechar abrir f5 tela antiga recarregar"><summary>O Guig Music atualizou e não mudou nada aqui. Como atualizo?</summary><div class="faq-a"><p><b>Feche e abra</b> o atalho do Guig Music. No computador, atualize a página (<b>F5</b>). Se ainda estiver na tela antiga, feche todas as abas do Guig Music e abra de novo pelo link.</p><p>Atualizar <b>não apaga seus dados</b>: eles ficam no navegador, no mesmo link. Só <b>não limpe os dados do navegador</b> tentando atualizar.</p></div></details>
+      <details class="faq-item" data-keys="duas bandas mais de uma perfil trocar banda aparelho"><summary>Posso usar duas bandas no mesmo aparelho?</summary><div class="faq-a"><p>Por enquanto é <b>uma banda por aparelho</b> (um perfil por navegador).</p><p>Para outra banda, use outro aparelho ou outro navegador. Também dá para guardar um backup de cada banda e restaurar o que for usar — lembrando que restaurar substitui os dados atuais, então baixe o backup antes de trocar.</p></div></details>
+      <details class="faq-item" data-keys="suporte whatsapp ajuda contato nao resolveu erro problema duvida"><summary>Não achei a resposta. Como falo com o suporte?</summary><div class="faq-a"><p>Toque no botão <b>Suporte no WhatsApp</b> aqui embaixo. A mensagem já vai começada — é só completar com a sua dúvida.</p><p>Conte o que você tentou fazer e em qual tela travou. Se mandar print, <b>apague antes</b> qualquer dado sensível: não mande senha, CPF/CNPJ, chave Pix nem contrato de cliente.</p></div></details>
+    </div>
+    <div class="empty faq-empty" id="faqEmpty">
+      <span class="big-ic">🔎</span>
+      <strong>Nada encontrado para essa busca</strong>
+      Tente outra palavra — por exemplo: atalho, backup, cachê, contrato. Se não resolver, chame o suporte no WhatsApp.
+      <br><a class="btn btn-primary btn-sm" href="https://wa.me/5586999989999?text=Ol%C3%A1!%20Preciso%20de%20ajuda%20no%20Guig%20Music.%20Minha%20d%C3%BAvida%20%C3%A9%3A%20" target="_blank" rel="noopener">💬 Suporte no WhatsApp · 86 9 9998 9999</a>
+    </div>
+    <div class="card" style="margin-top:18px">
+      <h3 style="margin-bottom:8px">Não resolveu?</h3>
+      <p class="hint-text">Chame o suporte no WhatsApp e conte o que você tentou fazer e em qual tela travou. Não mande senha, CPF/CNPJ, chave Pix nem contrato de cliente.</p>
+      <a class="btn btn-primary btn-block" style="margin-top:14px" href="https://wa.me/5586999989999?text=Ol%C3%A1!%20Preciso%20de%20ajuda%20no%20Guig%20Music.%20Minha%20d%C3%BAvida%20%C3%A9%3A%20" target="_blank" rel="noopener">💬 Suporte no WhatsApp · 86 9 9998 9999</a>
+    </div>
+    <p class="creator-credit">Guig Music · Criado por <b>Laércio Nascimento</b></p>
   </section>
 </main>
 
@@ -772,7 +916,7 @@ var DEFAULT_TEMPLATE = [
 function defaultState(){
   return {profile:{name:"",type:"Grupo",city:"",photo:""},events:[],quotes:[],musicians:[],
     theme:"",contract:{},contractLogo:"",receipt:{},template:DEFAULT_TEMPLATE,
-    savedContracts:[],currentSavedContractId:""};
+    savedContracts:[],currentSavedContractId:"",repertoires:[]};
 }
 function load(){
   try{
@@ -832,7 +976,7 @@ $("themeBtn").addEventListener("click", toggleTheme);
 $("themeBtn2").addEventListener("click", toggleTheme);
 
 /* ---------- navigation ---------- */
-var NAV_PARENT = {relatorios:"mais",musicos:"inicio",contrato:"mais",recibo:"mais",perfil:"mais"};
+var NAV_PARENT = {relatorios:"mais",musicos:"inicio",contrato:"mais",recibo:"mais",perfil:"mais",ajuda:"mais",repertorio:"mais"};
 function showView(name){
   document.querySelectorAll(".view").forEach(function(v){ v.classList.toggle("active", v.id==="view-"+name); });
   var nav = NAV_PARENT[name] || name;
@@ -1232,7 +1376,7 @@ function renderReports(){
 }
 function renderAll(){
   renderBrand(); renderHome(); renderAgenda(); renderFinance();
-  renderQuotes(); renderMusicians(); renderReports();
+  renderQuotes(); renderMusicians(); renderReports(); renderRepertoire();
   updateContract(); updateReceipt(); renderSavedContracts();
 }
 ["agendaYear","agendaStatus","finYear","quoteFilter","repYear","repMonthFilter","repStatus","repPersonCategory","musicianCategoryFilter"].forEach(function(id){
@@ -3712,7 +3856,7 @@ $("pfRemovePhoto").addEventListener("click", function(){
 });
 $("eraseBtn").addEventListener("click", function(){
   confirmDelete("Apagar TODOS os dados salvos neste navegador (agenda, financeiro, orçamentos, equipe, perfil e documentos)? Não tem volta.", function(){
-    try{ localStorage.removeItem(KEY); }catch(e){}
+    try{ localStorage.removeItem(KEY); }catch(e){} if(window.mp3Clear) mp3Clear();
     state = defaultState();
     resetDocForms();
     fillProfileForm(); fillContractForm(); fillReceiptForm();
@@ -3739,11 +3883,20 @@ function syncFormsToState(){
 }
 $("backupBtn").addEventListener("click", function(){
   syncFormsToState(); save(); renderAll();
-  var payload = {app:"guig-music", version:1, exportedAt:new Date().toISOString(),
-    data:JSON.parse(JSON.stringify(state))};
-  download("guig-music-backup-" + todayISO() + ".json",
-    JSON.stringify(payload, null, 2), "application/json;charset=utf-8");
-  toast("Backup baixado ✓ Guarde esse arquivo.");
+  toast("Preparando backup…");
+  mp3All().then(function(files){
+    var ids = Object.keys(files), mp3Files = {};
+    return Promise.all(ids.map(function(id){
+      return blobToB64(files[id]).then(function(b64){
+        mp3Files[id] = {type:files[id].type||"audio/mpeg", data:b64}; });
+    })).then(function(){
+      var payload = {app:"guig-music", version:2, exportedAt:new Date().toISOString(),
+        data:JSON.parse(JSON.stringify(state)), mp3Files:mp3Files};
+      download("guig-music-backup-" + todayISO() + ".json",
+        JSON.stringify(payload), "application/json;charset=utf-8");
+      toast("Backup baixado ✓ Guarde esse arquivo.");
+    });
+  }).catch(function(){ toast("Não foi possível preparar o backup."); });
 });
 function isPlainObject(v){ return !!v && typeof v==="object" && !Array.isArray(v); }
 function validateBackup(parsed){
@@ -3757,6 +3910,7 @@ function validateBackup(parsed){
      (incoming.savedContracts !== undefined && !Array.isArray(incoming.savedContracts)) ||
      (incoming.receipt !== undefined && !isPlainObject(incoming.receipt)) ||
      (incoming.template !== undefined && typeof incoming.template !== "string") ||
+     (incoming.repertoires !== undefined && !Array.isArray(incoming.repertoires)) ||
      (incoming.theme !== undefined && typeof incoming.theme !== "string"))
     throw new Error("formato");
   ["events","quotes","musicians"].forEach(function(k){
@@ -3787,6 +3941,7 @@ function validateBackup(parsed){
       }
     });
   });
+  clean.repertoires = incoming.repertoires || [];
   clean.theme = (incoming.theme==="dark" || incoming.theme==="light") ? incoming.theme : "";
   clean.contract = incoming.contract || {};
   clean.contractLogo = (typeof incoming.contractLogo==="string" &&
@@ -3822,7 +3977,7 @@ $("restoreFile").addEventListener("change", function(){
   var file = this.files && this.files[0];
   this.value = "";
   if(!file) return; /* cancelou: nada muda */
-  if(file.size > 15*1024*1024){
+  if(file.size > 150*1024*1024){
     toast("Arquivo muito grande para um backup. Nada foi alterado.");
     return;
   }
@@ -3831,12 +3986,13 @@ $("restoreFile").addEventListener("change", function(){
     toast("Não foi possível ler o arquivo. Nada foi alterado.");
   };
   reader.onload = function(){
-    var restored, exportedAt = "";
+    var restored, exportedAt = "", mp3Files = {};
     try{
       var parsed = JSON.parse(reader.result);
       if(isPlainObject(parsed) && typeof parsed.exportedAt==="string")
         exportedAt = parsed.exportedAt;
       restored = validateBackup(parsed);
+      if(isPlainObject(parsed.mp3Files)) mp3Files = parsed.mp3Files;
     }catch(e){
       toast("Esse arquivo não é um backup válido do Guig Music. Nada foi alterado.");
       return;
@@ -3851,7 +4007,8 @@ $("restoreFile").addEventListener("change", function(){
       "Restaurar o backup de “" + (restored.profile.name || "perfil sem nome") + "”?" + when +
       "\n" + restored.events.length + " evento(s), " + restored.quotes.length +
       " orçamento(s), " + restored.musicians.length + " pessoa(s) da equipe e " +
-      restored.savedContracts.length + " contrato(s) salvo(s)." +
+      restored.savedContracts.length + " contrato(s) salvo(s) e " +
+      (restored.repertoires||[]).length + " repertório(s)." +
       "\n\nOs dados atuais deste aparelho serão substituídos. Se quiser guardar os atuais, cancele e baixe um backup antes.",
       function(){
         var previous = state;
@@ -3864,6 +4021,14 @@ $("restoreFile").addEventListener("change", function(){
           return;
         }
         state = restored;
+        ensureRepertoires();
+        mp3Clear().then(function(){
+          return Promise.all(Object.keys(mp3Files).map(function(id){
+            var f = mp3Files[id];
+            if(f && typeof f.data==="string")
+              return mp3Put(id, b64ToBlob(f.data, f.type)).catch(function(){});
+          }));
+        }).then(function(){ renderRepertoire(); });
         resetDocForms();
         fillProfileForm(); fillContractForm(); fillReceiptForm();
         applyTheme(); renderAll(); showView("inicio");
@@ -3881,6 +4046,633 @@ document.querySelectorAll("label.field").forEach(function(l){
   if(span && control && !control.getAttribute("aria-label"))
     control.setAttribute("aria-label", span.textContent.trim());
 });
+
+
+
+/* ---------- repertório: blocos, músicas, links, MP3, player ---------- */
+var repOpenId = "", repSearch = "", repFilter = "";
+function repNorm(t){ return String(t||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase(); }
+function ensureRepertoires(){
+  if(!Array.isArray(state.repertoires)) state.repertoires = [];
+  state.repertoires = state.repertoires.filter(function(r){ return r && typeof r==="object"; });
+  state.repertoires.forEach(function(r){
+    if(typeof r.id!=="string"||!r.id) r.id = uid();
+    r.name = typeof r.name==="string"?r.name:""; r.type = typeof r.type==="string"?r.type:"Outros";
+    r.eventId = typeof r.eventId==="string"?r.eventId:"";
+    if(!Array.isArray(r.blocks)) r.blocks = [];
+    r.blocks = r.blocks.filter(function(b){ return b && typeof b==="object"; });
+    r.blocks.forEach(function(b){
+      if(typeof b.id!=="string"||!b.id) b.id = uid();
+      b.name = typeof b.name==="string"?b.name:"Bloco";
+      if(!Array.isArray(b.songs)) b.songs = [];
+      b.songs = b.songs.filter(function(s){ return s && typeof s==="object"; });
+      b.songs.forEach(function(s){
+        if(typeof s.id!=="string"||!s.id) s.id = uid();
+        ["title","artist","singer","key","rhythm","notes","link"].forEach(function(k){
+          if(typeof s[k]!=="string") s[k] = s[k]==null?"":String(s[k]); });
+        s.durationSec = Math.max(0, parseInt(s.durationSec,10)||0);
+        s.fav = !!s.fav; s.hot = !!s.hot;
+        if(s.mp3 && (typeof s.mp3!=="object" || typeof s.mp3.id!=="string")) s.mp3 = null;
+        if(s.mp3){ s.mp3.name = String(s.mp3.name||"musica.mp3");
+          s.mp3.size = parseInt(s.mp3.size,10)||0; s.mp3.type = String(s.mp3.type||"audio/mpeg"); }
+      });
+    });
+  });
+}
+function repById(id){ ensureRepertoires(); return state.repertoires.find(function(r){return r.id===id;}) || null; }
+function repSongs(r){ var out=[]; (r?r.blocks:[]).forEach(function(b){ b.songs.forEach(function(s){ out.push(s); }); }); return out; }
+function repTotalSec(r){ return repSongs(r).reduce(function(a,s){ return a+(s.durationSec||0); },0); }
+function fmtDur(sec){ sec=Math.max(0,Math.round(sec||0)); return Math.floor(sec/60)+":"+String(sec%60).padStart(2,"0"); }
+function fmtTotal(sec){ sec=Math.max(0,Math.round(sec||0)); if(sec<3600) return Math.round(sec/60)+" min";
+  return Math.floor(sec/3600)+"h"+String(Math.round((sec%3600)/60)).padStart(2,"0"); }
+function parseDur(v){ v=String(v||"").trim(); if(!v) return 0;
+  var m=v.match(/^(\d+)\s*[:m]\s*(\d{1,2})?/i); if(m) return (+m[1])*60+(+(m[2]||0));
+  var n=parseFloat(v.replace(",",".")); return isNaN(n)?0:Math.round(n*60); }
+function fmtSize(b){ if(!b) return ""; if(b<1024*1024) return Math.round(b/1024)+" KB";
+  return (b/1024/1024).toFixed(1).replace(".",",")+" MB"; }
+function repPlatform(link){ var u=String(link||"").toLowerCase();
+  if(/youtube\.com|youtu\.be/.test(u)) return "YouTube";
+  if(/deezer\.com/.test(u)) return "Deezer";
+  if(/spotify\.com/.test(u)) return "Spotify";
+  return link ? "Ouvir online" : ""; }
+function repEmbed(link){
+  var u=String(link||"").trim(), m;
+  m=u.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([\w-]{6,})/);
+  if(m) return "https://www.youtube-nocookie.com/embed/"+m[1]+"?rel=0";
+  m=u.match(/deezer\.com\/(?:[a-z]{2}\/)?track\/(\d+)/);
+  if(m) return "https://widget.deezer.com/widget/dark/track/"+m[1];
+  m=u.match(/open\.spotify\.com\/(track|album|playlist)\/([\w]+)/);
+  if(m) return "https://open.spotify.com/embed/"+m[1]+"/"+m[2];
+  return "";
+}
+/* MP3 fica no IndexedDB (localStorage não aguenta arquivo de áudio) */
+function mp3Db(){ return new Promise(function(res,rej){
+  if(!window.indexedDB) return rej(new Error("sem IndexedDB"));
+  var rq = indexedDB.open("guig-music-mp3",1);
+  rq.onupgradeneeded = function(){ rq.result.createObjectStore("mp3"); };
+  rq.onsuccess = function(){ res(rq.result); }; rq.onerror = function(){ rej(rq.error); };
+});}
+function mp3Tx(mode, fn){ return mp3Db().then(function(db){ return new Promise(function(res,rej){
+  var tx = db.transaction("mp3",mode), st = tx.objectStore("mp3"), out;
+  var rq = fn(st); if(rq) rq.onsuccess = function(){ out = rq.result; };
+  tx.oncomplete = function(){ db.close(); res(out); };
+  tx.onerror = function(){ db.close(); rej(tx.error); };
+});});}
+function mp3Put(id,blob){ return mp3Tx("readwrite",function(st){ return st.put(blob,id); }); }
+function mp3Get(id){ return mp3Tx("readonly",function(st){ return st.get(id); }); }
+function mp3Del(id){ return mp3Tx("readwrite",function(st){ return st.delete(id); }).catch(function(){}); }
+function mp3Clear(){ return mp3Tx("readwrite",function(st){ return st.clear(); }).catch(function(){}); }
+function mp3All(){ return mp3Db().then(function(db){ return new Promise(function(res,rej){
+  var tx=db.transaction("mp3","readonly"), st=tx.objectStore("mp3"), out={};
+  var kr=st.getAllKeys(), vr=st.getAll();
+  tx.oncomplete=function(){ (kr.result||[]).forEach(function(k,i){ out[k]=vr.result[i]; }); db.close(); res(out); };
+  tx.onerror=function(){ db.close(); rej(tx.error); };
+});}).catch(function(){ return {}; }); }
+function blobToB64(blob){ return new Promise(function(res,rej){
+  var r=new FileReader(); r.onload=function(){ res(String(r.result).split(",")[1]||""); };
+  r.onerror=function(){ rej(r.error); }; r.readAsDataURL(blob); }); }
+function b64ToBlob(b64,type){ var bin=atob(b64), arr=new Uint8Array(bin.length);
+  for(var i=0;i<bin.length;i++) arr[i]=bin.charCodeAt(i);
+  return new Blob([arr],{type:type||"audio/mpeg"}); }
+
+function repSheet(title, html, onSubmit){
+  editing = null; $("sheetTitle").textContent = title;
+  $("sheetForm").innerHTML = html;
+  $("overlay").classList.add("open");
+  var form = $("sheetForm");
+  var handler = function(e){ e.preventDefault(); form.removeEventListener("submit",handler); onSubmit(form); };
+  form.addEventListener("submit", handler);
+}
+function repField(label, name, val, type, full, hint){
+  return '<label class="field'+(full?" full":"")+'"><span>'+esc(label)+'</span>'+
+    '<input type="'+(type||"text")+'" name="'+name+'" value="'+esc(val||"")+'" aria-label="'+esc(label)+'">'+
+    (hint?'<span class="hint-text" style="font-weight:400;margin-top:5px">'+esc(hint)+'</span>':"")+"</label>";
+}
+function repEventLabel(ev){ return fmtDate(ev.date)+(ev.time?" "+ev.time:"")+" · "+(ev.contratante||ev.type||"Evento"); }
+
+function renderRepertoire(){
+  ensureRepertoires();
+  var root = $("repRoot"); if(!root) return;
+  var r = repOpenId ? repById(repOpenId) : null;
+  if(repOpenId && !r) repOpenId = "";
+  root.innerHTML = r ? repDetailHTML(r) : repListHTML();
+  var si = $("repSearch");
+  if(si){ si.value = repSearch; si.addEventListener("input",function(){
+    repSearch = si.value; var pos = si.selectionStart; renderRepertoire();
+    var n=$("repSearch"); if(n){ n.focus(); try{n.setSelectionRange(pos,pos);}catch(e){} } }); }
+}
+function repMatch(s){ if(repFilter==="fav" && !s.fav) return false;
+  if(repFilter==="hot" && !s.hot) return false;
+  if(!repSearch) return true;
+  return repNorm(s.title+" "+s.artist+" "+s.singer).indexOf(repNorm(repSearch))>=0; }
+function repListHTML(){
+  var html = '<div class="view-head"><div><h2>Repertório</h2><p>Blocos, músicas, tom e links para ouvir</p></div>'+
+    '<button class="btn btn-primary btn-sm" type="button" data-rep="new">+ Repertório</button></div>'+
+    '<div class="rep-tools"><input type="text" id="repSearch" placeholder="Buscar música, cantor ou repertório…" aria-label="Buscar no repertório">'+
+    '<button class="rep-chip'+(!repFilter?" on":"")+'" type="button" data-rep-filter="">Todos</button>'+
+    '<button class="rep-chip'+(repFilter==="fav"?" on":"")+'" type="button" data-rep-filter="fav">⭐ Favoritas</button>'+
+    '<button class="rep-chip'+(repFilter==="hot"?" on":"")+'" type="button" data-rep-filter="hot">🔥 Mais pedidas</button></div>';
+  var list = state.repertoires.filter(function(r){
+    if(repFilter && !repSongs(r).some(repMatch)) return false;
+    if(!repSearch) return true;
+    return repNorm(r.name+" "+r.type).indexOf(repNorm(repSearch))>=0 || repSongs(r).some(repMatch);
+  });
+  if(!state.repertoires.length)
+    return html + '<div class="empty"><span class="big-ic">🎼</span><strong>Nenhum repertório ainda</strong>'+
+      'Crie um para casamento, aniversário, formatura… e monte os blocos do show.'+
+      '<br><button class="btn btn-primary" type="button" data-rep="new">+ Criar repertório</button></div>';
+  if(!list.length) return html + '<div class="empty"><strong>Nada encontrado</strong>Tente outra busca ou filtro.</div>';
+  html += list.map(function(r){
+    var songs = repSongs(r), links = songs.filter(function(s){return s.link;}).length,
+        mp3s = songs.filter(function(s){return s.mp3;}).length;
+    var ev = r.eventId ? state.events.find(function(e){return e.id===r.eventId;}) : null;
+    return '<div class="card rep-card" data-rep-open="'+r.id+'" role="button" tabindex="0">'+
+      '<b>'+esc(r.name||"Repertório sem nome")+'</b> <span class="chip chip-ok">'+esc(r.type)+'</span>'+
+      '<p class="rep-meta">'+songs.length+' música(s) · '+r.blocks.length+' bloco(s) · '+fmtTotal(repTotalSec(r))+
+      (links?' · ▶ '+links+' com link':"")+(mp3s?' · 🎧 '+mp3s+' MP3':"")+
+      (ev?'<br>📅 '+esc(repEventLabel(ev)):"")+'</p></div>';
+  }).join("");
+  return html;
+}
+function repSongHTML(r,b,s,idx){
+  var sub = [s.artist, s.singer?("canta: "+s.singer):"", s.key?("tom "+s.key):"", s.rhythm,
+    s.durationSec?fmtDur(s.durationSec):"", s.fav?"⭐":"", s.hot?"🔥":""].filter(Boolean).join(" · ");
+  var btns = "";
+  if(s.link) btns += '<button class="rep-mini rep-play" type="button" data-rep-play="'+s.id+'">▶ '+esc(repPlatform(s.link))+'</button>';
+  if(s.mp3) btns += '<button class="rep-mini rep-play" type="button" data-rep-play="'+s.id+'">▶ MP3</button>';
+  btns += '<button class="rep-mini" type="button" data-rep-send-song="'+s.id+'">💬 Enviar</button>'+
+    '<button class="rep-mini" type="button" data-rep-edit-song="'+s.id+'">✏️ Editar</button>'+
+    '<button class="rep-mini" type="button" data-rep-del-song="'+s.id+'">🗑️</button>';
+  return '<div class="rep-song" draggable="true" data-song-id="'+s.id+'" data-block-id="'+b.id+'">'+
+    '<span class="rep-num">'+(idx+1)+'</span><div class="rep-song-main">'+
+    '<div class="rep-song-title">'+esc(s.title||"Sem título")+'</div>'+
+    (sub?'<div class="rep-song-sub">'+esc(sub)+'</div>':"")+
+    (s.notes?'<div class="rep-song-sub">'+esc(s.notes)+'</div>':"")+
+    (s.mp3?'<div class="rep-song-sub">🎧 '+esc(s.mp3.name)+(s.mp3.size?" ("+fmtSize(s.mp3.size)+")":"")+'</div>':"")+
+    '<div class="rep-song-btns">'+btns+'</div></div>'+
+    '<button class="rep-drag" type="button" aria-label="Arrastar para mudar a ordem" title="Arraste ou use as setas">☰</button></div>';
+}
+function repDetailHTML(r){
+  var songs = repSongs(r);
+  var ev = r.eventId ? state.events.find(function(e){return e.id===r.eventId;}) : null;
+  var html = '<button class="back-btn" type="button" data-rep="back">‹ Repertórios</button>'+
+    '<div class="view-head"><div><h2>'+esc(r.name||"Repertório")+'</h2><p>'+esc(r.type)+
+    (ev?" · 📅 "+esc(repEventLabel(ev)):"")+'</p></div>'+
+    '<button class="btn btn-soft btn-sm" type="button" data-rep="edit">✏️ Editar</button></div>'+
+    '<div class="rep-stats"><span class="rep-stat">⏱️ '+fmtTotal(repTotalSec(r))+'</span>'+
+    '<span class="rep-stat">🎵 '+songs.length+' músicas</span>'+
+    '<span class="rep-stat">🧱 '+r.blocks.length+' blocos</span></div>'+
+    '<div class="doc-actions" style="margin:0 0 6px">'+
+    '<button class="btn btn-primary" type="button" data-rep="send">💬 Enviar ao músico</button>'+
+    '<button class="btn btn-gold" type="button" data-rep="pdf">📄 PDF</button>'+
+    '<button class="btn btn-soft" type="button" data-rep="dup">⧉ Duplicar</button>'+
+    '<button class="btn btn-danger" type="button" data-rep="del">🗑️ Excluir</button></div>'+
+    '<p class="hint-text">Arraste pelo ☰ para mudar a ordem (no celular, segure e arraste). '+
+    'Link do YouTube/Deezer/Spotify toca dentro do app quando a plataforma permite; MP3 toca inteiro, até sem internet. '+
+    'MP3 ocupa espaço, fica só neste aparelho e entra no backup (arquivo maior).</p>';
+  if(!r.blocks.length)
+    html += '<div class="empty"><span class="big-ic">🧱</span><strong>Nenhum bloco ainda</strong>'+
+      'Ex.: Abertura, Pagode antigo, Romântico, Final.</div>';
+  r.blocks.forEach(function(b){
+    var bSec = b.songs.reduce(function(a,s){return a+(s.durationSec||0);},0);
+    html += '<div class="rep-block-head"><h3>'+esc(b.name)+'</h3>'+
+      '<span class="rep-meta">'+b.songs.length+' · '+fmtTotal(bSec)+'</span>'+
+      '<button class="rep-mini" type="button" data-rep-send-block="'+b.id+'">💬</button>'+
+      '<button class="rep-mini" type="button" data-rep-edit-block="'+b.id+'">✏️</button>'+
+      '<button class="rep-mini" type="button" data-rep-del-block="'+b.id+'">🗑️</button></div>'+
+      b.songs.map(function(s,i){ return repSongHTML(r,b,s,i); }).join("")+
+      '<div class="doc-actions" style="margin:2px 0 8px">'+
+      '<button class="btn btn-primary btn-sm" type="button" data-rep-add-song="'+b.id+'">+ Música</button>'+
+      '<button class="btn btn-soft btn-sm" type="button" data-rep-library="'+b.id+'">📚 Da biblioteca</button></div>';
+  });
+  html += '<button class="btn btn-gold btn-block" type="button" data-rep="new-block">+ Novo bloco</button>'+
+    '<div id="repPlayer"></div>';
+  return html;
+}
+function repFindSong(r,songId){ var found=null;
+  r.blocks.forEach(function(b){ b.songs.forEach(function(s){ if(s.id===songId) found={block:b,song:s}; }); });
+  return found; }
+function repSaveRender(){ save(); renderRepertoire(); }
+
+function repFormRepertoire(r){
+  var evOpts = '<option value="">Sem evento ligado</option>' + state.events.slice()
+    .sort(function(a,b){ return (a.date||"").localeCompare(b.date||""); })
+    .map(function(ev){ return '<option value="'+ev.id+'"'+(r&&r.eventId===ev.id?" selected":"")+'>'+esc(repEventLabel(ev))+'</option>'; }).join("");
+  var types = ["Casamento","Aniversário","Formatura","Particular","Corporativo","Outros"];
+  repSheet(r?"Editar repertório":"Novo repertório",
+    '<div class="form-grid">'+
+    repField("Nome do repertório *","name",r?r.name:"","text",true)+
+    '<label class="field"><span>Tipo de festa</span><select name="type" aria-label="Tipo de festa">'+
+    types.map(function(t){ return '<option'+(r&&r.type===t?" selected":"")+'>'+t+'</option>'; }).join("")+'</select></label>'+
+    '<label class="field full"><span>Ligar a um evento da agenda</span><select name="eventId" aria-label="Evento ligado">'+evOpts+'</select></label>'+
+    '</div><button class="btn btn-primary btn-block" type="submit">Salvar</button>',
+    function(form){
+      var name = form.querySelector('[name="name"]').value.trim();
+      if(!name){ toast("Dê um nome ao repertório."); return; }
+      var data = {name:name, type:form.querySelector('[name="type"]').value,
+        eventId:form.querySelector('[name="eventId"]').value};
+      if(r){ Object.assign(r,data); }
+      else { r = Object.assign({id:uid(),blocks:[{id:uid(),name:"Abertura",songs:[]}]},data);
+        state.repertoires.push(r); }
+      repOpenId = r.id; closeForm(); repSaveRender(); toast("Repertório salvo ✓");
+    });
+}
+function repFormBlock(r,b){
+  repSheet(b?"Editar bloco":"Novo bloco",
+    '<div class="form-grid">'+repField("Nome do bloco *","name",b?b.name:"","text",true,
+      "Ex.: Abertura, Pagode antigo, Romântico, Final")+'</div>'+
+    '<button class="btn btn-primary btn-block" type="submit">Salvar</button>',
+    function(form){
+      var name = form.querySelector('[name="name"]').value.trim();
+      if(!name){ toast("Dê um nome ao bloco."); return; }
+      if(b) b.name = name; else r.blocks.push({id:uid(),name:name,songs:[]});
+      closeForm(); repSaveRender();
+    });
+}
+function repFormSong(r,b,s){
+  var isNew = !s; s = s || {title:"",artist:"",singer:"",key:"",rhythm:"",durationSec:0,notes:"",link:"",fav:false,hot:false,mp3:null};
+  repSheet(isNew?"Nova música":"Editar música",
+    '<div class="form-grid">'+
+    repField("Nome da música *","title",s.title,"text",true)+
+    repField("Cantor / artista original","artist",s.artist)+
+    repField("Quem canta","singer",s.singer)+
+    repField("Tom","key",s.key)+
+    repField("Ritmo","rhythm",s.rhythm)+
+    repField("Duração (min:seg)","duration",s.durationSec?fmtDur(s.durationSec):"","text",false,"Ex.: 3:30")+
+    repField("Link para ouvir (YouTube, Deezer, Spotify…)","link",s.link,"url",true,
+      "Cole o link: o músico ouve direto no app, quando a plataforma permite.")+
+    '<label class="field full"><span>Ou anexar MP3 do aparelho</span>'+
+    '<input type="file" name="mp3file" accept="audio/*,.mp3" aria-label="Anexar MP3">'+
+    '<span class="hint-text" style="font-weight:400;margin-top:5px">'+
+    (s.mp3?("Atual: "+esc(s.mp3.name)+(s.mp3.size?" ("+fmtSize(s.mp3.size)+")":"")+". Escolher outro substitui. "):"")+
+    'MP3 ocupa espaço, fica só neste aparelho e entra no backup.</span></label>'+
+    (s.mp3?'<label class="rep-check"><input type="checkbox" name="mp3remove"> Remover o MP3 atual</label>':"")+
+    repField("Observação","notes",s.notes,"text",true,"Entrada, pot-pourri, pedido do cliente…")+
+    '<label class="rep-check"><input type="checkbox" name="fav"'+(s.fav?" checked":"")+'> ⭐ Favorita</label>'+
+    '<label class="rep-check"><input type="checkbox" name="hot"'+(s.hot?" checked":"")+'> 🔥 Mais pedida</label>'+
+    '</div><button class="btn btn-primary btn-block" type="submit">Salvar música</button>',
+    function(form){
+      var title = form.querySelector('[name="title"]').value.trim();
+      if(!title){ toast("Dê o nome da música."); return; }
+      var link = form.querySelector('[name="link"]').value.trim();
+      if(link && !/^https?:\/\//i.test(link)) link = "https://"+link;
+      var data = {title:title,
+        artist:form.querySelector('[name="artist"]').value.trim(),
+        singer:form.querySelector('[name="singer"]').value.trim(),
+        key:form.querySelector('[name="key"]').value.trim(),
+        rhythm:form.querySelector('[name="rhythm"]').value.trim(),
+        durationSec:parseDur(form.querySelector('[name="duration"]').value),
+        notes:form.querySelector('[name="notes"]').value.trim(), link:link,
+        fav:form.querySelector('[name="fav"]').checked,
+        hot:form.querySelector('[name="hot"]').checked};
+      var fileInp = form.querySelector('[name="mp3file"]');
+      var file = fileInp && fileInp.files && fileInp.files[0];
+      var remove = form.querySelector('[name="mp3remove"]');
+      var finish = function(mp3meta){
+        if(isNew){ s = Object.assign({id:uid()},data); s.mp3 = mp3meta; b.songs.push(s); }
+        else { Object.assign(s,data); s.mp3 = mp3meta; }
+        closeForm(); repSaveRender(); toast("Música salva ✓");
+      };
+      if(file){
+        if(file.size > 30*1024*1024){ toast("MP3 muito grande (máx. 30 MB por música)."); return; }
+        var id = uid();
+        mp3Put(id,file).then(function(){
+          if(s.mp3) mp3Del(s.mp3.id);
+          finish({id:id,name:file.name,size:file.size,type:file.type||"audio/mpeg"});
+        }).catch(function(){ toast("Não foi possível guardar o MP3 neste aparelho."); });
+      } else if(remove && remove.checked){
+        if(s.mp3) mp3Del(s.mp3.id); finish(null);
+      } else finish(s.mp3 || null);
+    });
+}
+function repLibrary(r,b){
+  var seen = {}, lib = [];
+  state.repertoires.forEach(function(rr){ repSongs(rr).forEach(function(s){
+    var k = repNorm(s.title)+"|"+repNorm(s.artist);
+    if(!seen[k]){ seen[k]=1; lib.push(s); } }); });
+  lib.sort(function(a,c){ return a.title.localeCompare(c.title); });
+  if(!lib.length){ toast("Biblioteca vazia: cadastre músicas em algum repertório primeiro."); return; }
+  repSheet("Biblioteca de músicas",
+    '<p class="hint-text" style="margin-bottom:10px">Toque em Adicionar para copiar a música para o bloco <b>'+esc(b.name)+'</b> (tom, link e MP3 vão junto).</p>'+
+    lib.map(function(s,i){
+      return '<div class="rep-song"><div class="rep-song-main"><div class="rep-song-title">'+esc(s.title)+'</div>'+
+        '<div class="rep-song-sub">'+esc([s.artist,s.key?("tom "+s.key):"",s.link?repPlatform(s.link):"",s.mp3?"MP3":""].filter(Boolean).join(" · "))+'</div></div>'+
+        '<button class="rep-mini" type="button" data-rep-lib-add="'+i+'">+ Adicionar</button></div>';
+    }).join("")+
+    '<button class="btn btn-soft btn-block" type="button" id="repLibClose" style="margin-top:8px">Fechar</button>',
+    function(){ closeForm(); });
+  $("repLibClose").addEventListener("click", closeForm);
+  $("sheetForm").querySelectorAll("[data-rep-lib-add]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var src = lib[+btn.getAttribute("data-rep-lib-add")];
+      var copy = JSON.parse(JSON.stringify(src)); copy.id = uid();
+      var add = function(){ b.songs.push(copy); closeForm(); repSaveRender(); toast("Música adicionada ✓"); };
+      if(src.mp3){ mp3Get(src.mp3.id).then(function(blob){
+          if(blob){ var nid = uid(); return mp3Put(nid,blob).then(function(){ copy.mp3.id = nid; }); }
+          copy.mp3 = null;
+        }).then(add).catch(add);
+      } else add();
+    });
+  });
+}
+/* player dentro do app */
+var repQueue = [], repQueueIdx = 0, repAudioUrl = "";
+function repPlay(r, songId){
+  repQueue = repSongs(r).filter(function(s){ return s.link || s.mp3; });
+  repQueueIdx = Math.max(0, repQueue.findIndex(function(s){ return s.id===songId; }));
+  repShowPlayer(r);
+}
+function repShowPlayer(r){
+  var box = $("repPlayer"); if(!box) return;
+  var s = repQueue[repQueueIdx]; if(!s){ box.innerHTML=""; return; }
+  var found = repFindSong(r,s.id);
+  var head = '<b>▶ '+esc(s.title)+'</b><span class="sub">'+
+    esc([found?found.block.name:"", s.singer?("canta: "+s.singer):"", s.key?("tom "+s.key):"",
+      s.durationSec?fmtDur(s.durationSec):""].filter(Boolean).join(" · "))+'</span>';
+  var btns = '<div class="rep-player-btns">'+
+    '<button class="rep-mini" type="button" data-rep-prev>⏮ Anterior</button>'+
+    '<button class="rep-mini" type="button" data-rep-next>Próxima ⏭</button>'+
+    (s.link?'<a class="rep-mini" style="text-decoration:none" href="'+esc(s.link)+'" target="_blank" rel="noopener">Abrir original</a>':"")+
+    '<button class="rep-mini" type="button" data-rep-close-player>Fechar</button></div>';
+  var note = s.link ? '<p class="sub" style="margin-top:8px">'+esc(repPlatform(s.link))+
+    ': trecho ou música toda depende da plataforma e da conta de quem ouve. Se não tocar aqui, use “Abrir original”.</p>' : "";
+  box.innerHTML = '<div class="rep-player">'+head+'<div id="repPlayerBody"></div>'+note+btns+'</div>';
+  box.scrollIntoView({behavior:"smooth",block:"nearest"});
+  var body = $("repPlayerBody");
+  if(s.mp3){
+    mp3Get(s.mp3.id).then(function(blob){
+      if(!blob){ body.innerHTML = '<p class="sub" style="margin-top:8px">MP3 não encontrado neste aparelho (pode ter vindo de backup sem o arquivo).</p>'; return; }
+      if(repAudioUrl) URL.revokeObjectURL(repAudioUrl);
+      repAudioUrl = URL.createObjectURL(blob);
+      body.innerHTML = '<audio controls autoplay src="'+repAudioUrl+'"></audio>';
+      var au = body.querySelector("audio");
+      au.addEventListener("ended", function(){ if(repQueueIdx<repQueue.length-1){ repQueueIdx++; repShowPlayer(r); } });
+    }).catch(function(){ body.innerHTML = '<p class="sub" style="margin-top:8px">Não foi possível abrir o MP3.</p>'; });
+  } else {
+    var emb = repEmbed(s.link);
+    body.innerHTML = emb ? '<iframe src="'+esc(emb)+'" allow="autoplay; encrypted-media" allowfullscreen title="Player"></iframe>'
+      : '<p class="sub" style="margin-top:8px">Esta plataforma não toca dentro do app. Use “Abrir original”.</p>';
+  }
+  box.querySelector("[data-rep-prev]").addEventListener("click",function(){
+    if(repQueueIdx>0){ repQueueIdx--; repShowPlayer(r); } });
+  box.querySelector("[data-rep-next]").addEventListener("click",function(){
+    if(repQueueIdx<repQueue.length-1){ repQueueIdx++; repShowPlayer(r); } });
+  box.querySelector("[data-rep-close-player]").addEventListener("click",function(){
+    box.innerHTML=""; if(repAudioUrl){ URL.revokeObjectURL(repAudioUrl); repAudioUrl=""; } });
+}
+/* enviar ao músico / compartilhar */
+function repText(r, onlyBlock, onlySong){
+  var lines = ["🎼 *Repertório — "+(r.name||"")+"*"+(groupName()?" · "+groupName():""),
+    r.type+" · "+fmtTotal(repTotalSec(r))+" de show", ""];
+  r.blocks.forEach(function(b){
+    if(onlyBlock && b.id!==onlyBlock) return;
+    var songs = onlySong ? b.songs.filter(function(s){return s.id===onlySong;}) : b.songs;
+    if(!songs.length) return;
+    lines.push("*"+b.name+"*");
+    songs.forEach(function(s,i){
+      var n = onlySong ? "" : (i+1)+". ";
+      lines.push(n+s.title+(s.artist?" — "+s.artist:"")+
+        (s.key?" (tom "+s.key+")":"")+(s.singer?" · canta: "+s.singer:"")+
+        (s.durationSec?" · "+fmtDur(s.durationSec):""));
+      if(s.notes) lines.push("   "+s.notes);
+      if(s.link) lines.push("   ▶ "+s.link);
+      if(s.mp3) lines.push("   🎧 MP3: "+s.mp3.name);
+    });
+    lines.push("");
+  });
+  return lines.join("\n").trim();
+}
+function repSendSheet(r, onlyBlock, onlySong){
+  var people = sortPeople(state.musicians.filter(function(m){ return String(m.phone||"").replace(/\D/g,"").length>=8; }));
+  var text = repText(r, onlyBlock, onlySong);
+  var mp3Songs = repSongs(r).filter(function(s){ return s.mp3 &&
+    (!onlyBlock || repFindSong(r,s.id).block.id===onlyBlock) && (!onlySong || s.id===onlySong); });
+  repSheet("Enviar ao músico",
+    '<p class="hint-text" style="margin-bottom:10px">Texto pronto com ordem, blocos, tom, quem canta e links — <b>sem valores</b>. '+
+    'MP3 vai como arquivo pela tela Compartilhar do celular; você confirma o envio.</p>'+
+    (people.length ? people.map(function(m){
+      return '<button class="btn btn-primary btn-block" type="button" data-rep-wa="'+m.id+'" style="margin-bottom:8px">💬 '+esc(m.name)+'</button>';
+    }).join("") : '<p class="hint-text" style="margin-bottom:10px">Nenhuma pessoa com telefone cadastrado. Cadastre em <b>Músicos e equipe</b> ou use o botão abaixo para escolher a conversa.</p>')+
+    '<button class="btn btn-gold btn-block" type="button" id="repWaAny" style="margin-bottom:8px">💬 WhatsApp (escolher conversa)</button>'+
+    (mp3Songs.length?'<button class="btn btn-soft btn-block" type="button" id="repShareMp3" style="margin-bottom:8px">🎧 Compartilhar MP3 ('+mp3Songs.length+')</button>':"")+
+    '<button class="btn btn-soft btn-block" type="button" id="repCopyText">📋 Copiar texto</button>',
+    function(){ closeForm(); });
+  $("sheetForm").querySelectorAll("[data-rep-wa]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var m = state.musicians.find(function(x){ return x.id===btn.getAttribute("data-rep-wa"); });
+      openWhats(text, m ? m.phone : ""); closeForm();
+    });
+  });
+  $("repWaAny").addEventListener("click", function(){ openWhats(text,""); closeForm(); });
+  $("repCopyText").addEventListener("click", function(){ copyText(text); closeForm(); });
+  var sh = $("repShareMp3");
+  if(sh) sh.addEventListener("click", function(){
+    Promise.all(mp3Songs.map(function(s){
+      return mp3Get(s.mp3.id).then(function(blob){
+        return blob ? new File([blob], s.mp3.name, {type:s.mp3.type||"audio/mpeg"}) : null; });
+    })).then(function(files){
+      files = files.filter(Boolean);
+      if(!files.length){ toast("MP3 não encontrado neste aparelho."); return; }
+      if(navigator.share && navigator.canShare && navigator.canShare({files:files})){
+        navigator.share({files:files, title:"Repertório — "+(r.name||"")}).catch(function(){});
+      } else {
+        files.forEach(function(f){ downloadBlob(f.name, f); });
+        toast("MP3 baixado. Anexe no WhatsApp do músico.");
+      }
+      closeForm();
+    });
+  });
+}
+function repPdf(r){
+  var escH = function(t){ return esc(t); };
+  var html = '<h1 style="font-size:20pt;margin:0 0 4px">🎼 Repertório — '+escH(r.name||"")+'</h1>'+
+    '<p>'+escH([groupName(), r.type, fmtTotal(repTotalSec(r))+" de show"].filter(Boolean).join(" · "))+'</p>';
+  r.blocks.forEach(function(b){
+    html += '<h2 style="font-size:15pt;margin:18px 0 6px">'+escH(b.name)+'</h2><ol style="margin:0;padding-left:22px">';
+    b.songs.forEach(function(s){
+      html += '<li style="margin-bottom:6px"><b>'+escH(s.title)+'</b>'+
+        escH([s.artist, s.key?("tom "+s.key):"", s.singer?("canta: "+s.singer):"",
+          s.rhythm, s.durationSec?fmtDur(s.durationSec):""].filter(Boolean).join(" · ") ?
+          " — "+[s.artist, s.key?("tom "+s.key):"", s.singer?("canta: "+s.singer):"",
+          s.rhythm, s.durationSec?fmtDur(s.durationSec):""].filter(Boolean).join(" · ") : "")+
+        (s.notes?'<br><i>'+escH(s.notes)+'</i>':"")+
+        (s.link?'<br><a href="'+escH(s.link)+'">▶ Ouvir: '+escH(s.link)+'</a>':"")+
+        (s.mp3?'<br>🎧 MP3: '+escH(s.mp3.name):"")+'</li>';
+    });
+    html += "</ol>";
+  });
+  var pa = $("printArea"); pa.style.whiteSpace = "normal"; pa.innerHTML = html;
+  window.print();
+  setTimeout(function(){ pa.innerHTML=""; pa.style.whiteSpace=""; }, 500);
+}
+/* ações do repertório (delegação) */
+document.addEventListener("click", function(e){
+  var open = e.target.closest("[data-rep-open]");
+  if(open && !e.target.closest("button")){ repOpenId = open.getAttribute("data-rep-open");
+    renderRepertoire(); window.scrollTo(0,0); return; }
+  var f = e.target.closest("[data-rep-filter]");
+  if(f){ repFilter = f.getAttribute("data-rep-filter"); renderRepertoire(); return; }
+  var r = repOpenId ? repById(repOpenId) : null;
+  var act = e.target.closest("[data-rep]");
+  if(act){
+    var a = act.getAttribute("data-rep");
+    if(a==="new") repFormRepertoire(null);
+    else if(a==="back"){ repOpenId=""; renderRepertoire(); }
+    else if(r && a==="edit") repFormRepertoire(r);
+    else if(r && a==="new-block") repFormBlock(r,null);
+    else if(r && a==="send") repSendSheet(r,null,null);
+    else if(r && a==="pdf") repPdf(r);
+    else if(r && a==="dup"){
+      var copy = JSON.parse(JSON.stringify(r)); copy.id = uid(); copy.name = (r.name||"Repertório")+" (cópia)";
+      copy.blocks.forEach(function(b){ b.id=uid(); b.songs.forEach(function(s){ s.id=uid(); }); });
+      var jobs = [];
+      copy.blocks.forEach(function(b){ b.songs.forEach(function(s){
+        if(s.mp3) jobs.push(mp3Get(s.mp3.id).then(function(blob){
+          if(blob){ var nid=uid(); return mp3Put(nid,blob).then(function(){ s.mp3.id=nid; }); }
+          s.mp3=null; })); }); });
+      Promise.all(jobs).then(function(){ state.repertoires.push(copy); repOpenId=copy.id;
+        repSaveRender(); toast("Repertório duplicado ✓"); });
+    }
+    else if(r && a==="del") confirmDelete("Excluir o repertório “"+(r.name||"")+"” e os MP3 dele? Não tem volta.", function(){
+      repSongs(r).forEach(function(s){ if(s.mp3) mp3Del(s.mp3.id); });
+      state.repertoires = state.repertoires.filter(function(x){ return x.id!==r.id; });
+      repOpenId=""; repSaveRender(); toast("Repertório excluído.");
+    });
+    return;
+  }
+  if(!r) return;
+  var el;
+  if((el=e.target.closest("[data-rep-add-song]"))){
+    var b1=r.blocks.find(function(x){return x.id===el.getAttribute("data-rep-add-song");});
+    if(b1) repFormSong(r,b1,null); return; }
+  if((el=e.target.closest("[data-rep-library]"))){
+    var b2=r.blocks.find(function(x){return x.id===el.getAttribute("data-rep-library");});
+    if(b2) repLibrary(r,b2); return; }
+  if((el=e.target.closest("[data-rep-edit-block]"))){
+    var b3=r.blocks.find(function(x){return x.id===el.getAttribute("data-rep-edit-block");});
+    if(b3) repFormBlock(r,b3); return; }
+  if((el=e.target.closest("[data-rep-del-block]"))){
+    var b4=r.blocks.find(function(x){return x.id===el.getAttribute("data-rep-del-block");});
+    if(b4) confirmDelete("Excluir o bloco “"+b4.name+"” com "+b4.songs.length+" música(s)?", function(){
+      b4.songs.forEach(function(s){ if(s.mp3) mp3Del(s.mp3.id); });
+      r.blocks = r.blocks.filter(function(x){ return x.id!==b4.id; }); repSaveRender(); });
+    return; }
+  if((el=e.target.closest("[data-rep-send-block]"))){ repSendSheet(r, el.getAttribute("data-rep-send-block"), null); return; }
+  if((el=e.target.closest("[data-rep-play]"))){ repPlay(r, el.getAttribute("data-rep-play")); return; }
+  if((el=e.target.closest("[data-rep-send-song]"))){ repSendSheet(r, null, el.getAttribute("data-rep-send-song")); return; }
+  if((el=e.target.closest("[data-rep-edit-song]"))){
+    var f1=repFindSong(r, el.getAttribute("data-rep-edit-song"));
+    if(f1) repFormSong(r,f1.block,f1.song); return; }
+  if((el=e.target.closest("[data-rep-del-song]"))){
+    var f2=repFindSong(r, el.getAttribute("data-rep-del-song"));
+    if(f2) confirmDelete("Excluir a música “"+f2.song.title+"” deste repertório?", function(){
+      if(f2.song.mp3) mp3Del(f2.song.mp3.id);
+      f2.block.songs = f2.block.songs.filter(function(s){ return s.id!==f2.song.id; });
+      repSaveRender(); });
+    return; }
+});
+/* arrastar para reordenar (HTML5 + toque pelo ☰ com setas via toque longo simples: drag) */
+var repDragId = "";
+document.addEventListener("dragstart", function(e){
+  var row = e.target.closest && e.target.closest(".rep-song[data-song-id]");
+  if(!row) return; repDragId = row.getAttribute("data-song-id");
+  row.classList.add("dragging");
+  try{ e.dataTransfer.setData("text/plain", repDragId); e.dataTransfer.effectAllowed="move"; }catch(err){}
+});
+document.addEventListener("dragend", function(){
+  document.querySelectorAll(".rep-song.dragging").forEach(function(x){ x.classList.remove("dragging"); });
+});
+document.addEventListener("dragover", function(e){
+  if(repDragId && e.target.closest && e.target.closest(".rep-song[data-song-id]")) e.preventDefault();
+});
+document.addEventListener("drop", function(e){
+  var row = e.target.closest && e.target.closest(".rep-song[data-song-id]");
+  if(!row || !repDragId) return; e.preventDefault();
+  var r = repOpenId ? repById(repOpenId) : null; if(!r) return;
+  var from = repFindSong(r, repDragId), toId = row.getAttribute("data-song-id");
+  if(!from || toId===repDragId){ repDragId=""; return; }
+  var to = repFindSong(r, toId); if(!to){ repDragId=""; return; }
+  from.block.songs = from.block.songs.filter(function(s){ return s.id!==repDragId; });
+  var idx = to.block.songs.findIndex(function(s){ return s.id===toId; });
+  to.block.songs.splice(idx,0,from.song);
+  repDragId=""; repSaveRender(); toast("Ordem atualizada ✓");
+});
+/* toque: arrastar pelo ☰ */
+var repTouch = null;
+document.addEventListener("touchstart", function(e){
+  var h = e.target.closest && e.target.closest(".rep-drag");
+  if(!h) return;
+  var row = h.closest(".rep-song[data-song-id]"); if(!row) return;
+  repTouch = {id:row.getAttribute("data-song-id"), row:row};
+  row.classList.add("dragging");
+}, {passive:true});
+document.addEventListener("touchmove", function(e){
+  if(!repTouch) return;
+  var t = e.touches[0], el = document.elementFromPoint(t.clientX,t.clientY);
+  var row = el && el.closest ? el.closest(".rep-song[data-song-id]") : null;
+  repTouch.over = row ? row.getAttribute("data-song-id") : "";
+}, {passive:true});
+document.addEventListener("touchend", function(){
+  if(!repTouch) return;
+  var dragId = repTouch.id, overId = repTouch.over; repTouch = null;
+  document.querySelectorAll(".rep-song.dragging").forEach(function(x){ x.classList.remove("dragging"); });
+  if(!overId || overId===dragId) return;
+  var r = repOpenId ? repById(repOpenId) : null; if(!r) return;
+  var from = repFindSong(r,dragId), to = repFindSong(r,overId);
+  if(!from || !to) return;
+  from.block.songs = from.block.songs.filter(function(s){ return s.id!==dragId; });
+  var idx = to.block.songs.findIndex(function(s){ return s.id===overId; });
+  to.block.songs.splice(idx,0,from.song);
+  repSaveRender(); toast("Ordem atualizada ✓");
+});
+
+/* ---------- ajuda / FAQ: busca por palavra (sem acento) ---------- */
+function faqNorm(t){
+  return String(t||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+}
+function filterFaq(){
+  var input = $("faqSearch"); if(!input) return;
+  var terms = faqNorm(input.value).split(/\s+/).filter(Boolean);
+  var items = document.querySelectorAll("details.faq-item");
+  var visible = 0;
+  items.forEach(function(it){
+    var hay = faqNorm(it.textContent + " " + (it.getAttribute("data-keys")||""));
+    var ok = terms.every(function(t){ return hay.indexOf(t) >= 0; });
+    it.style.display = ok ? "" : "none";
+    if(ok){ visible++; if(terms.length) it.open = true; }
+    if(!terms.length) it.open = it.getAttribute("data-faq-default")==="1";
+  });
+  document.querySelectorAll(".faq-group").forEach(function(g){
+    var any = false;
+    g.querySelectorAll("details.faq-item").forEach(function(it){
+      if(it.style.display !== "none") any = true;
+    });
+    g.style.display = any ? "" : "none";
+  });
+  $("faqEmpty").style.display = visible ? "none" : "block";
+  $("faqClear").style.display = terms.length ? "" : "none";
+  $("faqCount").textContent = terms.length
+    ? (visible === 1 ? "1 resposta encontrada" : visible + " respostas encontradas")
+    : items.length + " perguntas — toque numa pergunta para ver a resposta";
+  document.querySelectorAll("[data-faq-search]").forEach(function(chip){
+    chip.classList.toggle("on",
+      faqNorm(chip.getAttribute("data-faq-search")) === faqNorm(input.value.trim()));
+  });
+}
+if($("faqSearch")){
+  $("faqSearch").addEventListener("input", filterFaq);
+  $("faqClear").addEventListener("click", function(){
+    $("faqSearch").value = ""; filterFaq(); $("faqSearch").focus();
+  });
+  document.querySelectorAll("[data-faq-search]").forEach(function(chip){
+    chip.addEventListener("click", function(){
+      var v = chip.getAttribute("data-faq-search");
+      $("faqSearch").value = ($("faqSearch").value.trim() === v) ? "" : v;
+      filterFaq();
+    });
+  });
+  filterFaq();
+}
 
 /* ---------- init ---------- */
 applyTheme();

@@ -1,6 +1,6 @@
 # Guig Music — publicar no GitHub Pages
 
-Versão web completa e vazia do **Guig Music** (antes Palco na Mão). Cada usuário preenche os próprios dados, que ficam somente no navegador do aparelho dele. Não há usuário, senha nem banco de dados do criador.
+Versão web completa e vazia do **Guig Music**. Cada usuário preenche os próprios dados, que ficam somente no navegador do aparelho dele. Não há usuário, senha nem banco de dados do criador.
 
 Criado por **Laércio Nascimento** · Suporte no WhatsApp: **86 9 9998 9999**
 
@@ -12,11 +12,28 @@ Criado por **Laércio Nascimento** · Suporte no WhatsApp: **86 9 9998 9999**
 4. **Commit changes**. Usuários dão F5 / fecham e abrem o atalho.
 5. Dados salvos no celular são preservados (mesma chave de armazenamento). Backup antigo também restaura.
 
-> Manter o repositório `palco-na-mao` preserva o link https://laerciobn.github.io/palco-na-mao/ e os atalhos já criados. Renomear o repositório para `guig-music` muda o link; fazer só com aviso e backup dos usuários.
+> Manter o repositório `palco-na-mao` preserva o link https://laerciobn.github.io/palco-na-mao/ e os atalhos já criados. Renomear o repositório muda o link; fazer só com aviso e backup dos usuários.
 
-## Pacote 19/12/2026 — Maps, lembrete 1h e Pix
+## Pacote Ajuda e suporte (FAQ) — v2.3.0 sugerida
 
-- Endereço do evento/orçamento gera link do Google Maps automaticamente (campo opcional para colar o link exato); vai no texto do WhatsApp, na imagem da agenda, no botão Maps e no calendário.
-- Lembrete 1h antes: botão **Lembrete equipe** em cada evento manda WhatsApp direto para quem está marcado; calendário `.ics` leva alerta `TRIGGER:-PT1H`; aviso neste aparelho com permissão e app aberto/recente. Sem login/nuvem não há push automático para os músicos.
-- Chave Pix no cadastro de músicos e staff/roadie, visível na lista e no relatório por pessoa (inclusive no Copiar resumo), com botão Copiar Pix.
-- Dados preservados: mesma chave de armazenamento, contador e relatório mantidos.
+Pacote **acumulativo**: já leva tudo dos pacotes anteriores (relatório individual por músico/staff, Google Maps, lembrete 1h antes e chave Pix). Publicar só este ZIP basta — não precisa publicar os pacotes anteriores antes.
+
+- Botão **❓ Ajuda** bem visível no topo de todas as telas, nas Ações rápidas do Início e no menu **Mais › Ajuda e suporte**.
+- Tela de ajuda com **busca por palavra** (funciona sem acento: buscar "cache" acha "cachê"), atalhos rápidos (Atalho, Backup, WhatsApp, Pix, PDF, Lembrete) e perguntas/respostas curtas em português simples: atalho Android/iPhone, atalho com nome/logo antigos (backup antes de apagar), perfil da banda, agenda/festa, fixos/freelance/retirar/cachê editável, WhatsApp direto, imagem da agenda, relatório por pessoa, Maps, lembrete 1h (limites, sem push), Pix, financeiro/Saldo, orçamento, contrato/recibo em PDF, backup/restaurar, dados só no aparelho sem conta, atualizar fechando e abrindo, e suporte.
+- Botão **Suporte no WhatsApp · 86 9 9998 9999** no fim da ajuda e na busca sem resultado, com texto já começado ("Olá! Preciso de ajuda no Guig Music. Minha dúvida é: ") — sem nenhum dado do usuário. A ajuda orienta a não mandar senha, CPF/CNPJ, chave Pix nem contrato.
+- Nada muda nos dados: mesma chave de armazenamento, contador anônimo mantido, versão de usuários vazia, sem dados de nenhuma banda.
+- Cache do service worker atualizado (`guig-music-v2.3.0-ajuda-faq`) para o celular pegar a versão nova ao fechar e abrir / dar F5.
+
+## Pacote Repertório — v2.4.0 sugerida
+
+Pacote **acumulativo**: já leva a Ajuda e suporte (v2.3.0) e tudo dos anteriores. Publicar só este ZIP basta.
+
+- **Mais › Repertório** (e botão nas Ações rápidas): repertórios salvos por tipo de festa (casamento, aniversário, formatura…), busca por música/cantor/repertório e filtros Favoritas/Mais pedidas.
+- **Blocos do show** com tempo de cada bloco, músicas numeradas e arrastar pelo ☰ para mudar a ordem (mouse e toque); tempo total do show, total de músicas e blocos no topo.
+- Cada música: nome, cantor/artista, quem canta, **tom**, ritmo, duração, observação, favorita/mais pedida.
+- **Link para ouvir** (YouTube, Deezer, Spotify ou outra plataforma): play toca **dentro do app** quando a plataforma permite (trecho ou música toda depende da plataforma/conta), com botão "Abrir original", anterior/próxima.
+- **MP3 anexado** do aparelho (até 30 MB por música): guardado no IndexedDB do navegador, toca inteiro até sem internet. Ocupa espaço, fica só naquele aparelho e **entra no backup** (arquivo maior; restaurar traz os MP3 de volta). Apagar todos os dados também apaga os MP3.
+- **Biblioteca de músicas** para reaproveitar em outros repertórios (copia tom, link e MP3), duplicar repertório e **ligar a um evento** da agenda.
+- **Enviar ao músico**: WhatsApp direto para músico/staff cadastrado com texto pronto (ordem, blocos, tom, quem canta e links, sem valores) — repertório todo, um bloco ou uma música; MP3 como arquivo pela tela Compartilhar. **PDF** com links clicáveis.
+- Pergunta nova na Ajuda e suporte sobre o repertório. Mesma chave de armazenamento, contador anônimo mantido, versão de usuários vazia.
+- Cache do service worker atualizado (`guig-music-v2.4.0-repertorio`).

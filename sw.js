@@ -1,4 +1,4 @@
-const CACHE = "guig-music-v2026-12-19-maps-lembrete-pix";
+const CACHE = "guig-music-v2.4.0-repertorio";
 const CORE = ["./", "./index.html", "./assets/manifest.webmanifest", "./assets/icon-192.png", "./assets/icon-512.png", "./assets/apple-touch-icon.png"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(CORE)).then(() => self.skipWaiting()));
