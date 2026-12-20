@@ -37,3 +37,17 @@ Pacote **acumulativo**: já leva a Ajuda e suporte (v2.3.0) e tudo dos anteriore
 - **Enviar ao músico**: WhatsApp direto para músico/staff cadastrado com texto pronto (ordem, blocos, tom, quem canta e links, sem valores) — repertório todo, um bloco ou uma música; MP3 como arquivo pela tela Compartilhar. **PDF** com links clicáveis.
 - Pergunta nova na Ajuda e suporte sobre o repertório. Mesma chave de armazenamento, contador anônimo mantido, versão de usuários vazia.
 - Cache do service worker atualizado (`guig-music-v2.4.0-repertorio`).
+
+## Pacote Busca de cifra/partitura + blocos alinhados — v2.5.0 sugerida
+
+Pacote **acumulativo**: já leva o Repertório (v2.4.0), Ajuda e suporte e tudo dos anteriores. Publicar só este ZIP basta.
+
+- Em cada música do repertório, botão **🔎 Buscar cifra / partitura** (no card da música e ao editar), já buscando pelo **nome e artista** preenchidos.
+- Abas **Cifra · Partitura · Tablatura** com resultados para abrir no site de origem: Cifra Club, Ultimate Guitar, MuseScore, Songsterr e vídeo aula no YouTube.
+- O link escolhido fica **salvo junto da música**, com tipo e **tom da cifra/partitura**; aviso quando o tom é diferente do **tom da banda** (ex.: cifra em G, banda toca em A).
+- Botões **Abrir cifra/partitura/tablatura** e **Trocar** na música; remover o link salvo também é possível.
+- O Guig guarda **só o link** (não copia a cifra/partitura), no aparelho e no **backup**; backup antigo continua restaurando.
+- **Enviar ao músico** e **PDF** levam o link com o tom e o aviso de tom diferente, sem valores. Biblioteca e duplicar repertório copiam o link junto.
+- Pergunta da Ajuda atualizada. Mesma chave de armazenamento, contador anônimo mantido, versão de usuários vazia.
+- **Blocos alinhados na ordem do show**: Bloco 1, Bloco 2… um embaixo do outro, músicas numeradas dentro de cada bloco, duração alinhada à direita, tempo de cada bloco no cabeçalho e tempo total do show no topo. Botão **+ Adicionar bloco**; arrastar a música troca de bloco ou de ordem.
+- Cache do service worker atualizado (`guig-music-v2.5.0-cifra-partitura-blocos`).
