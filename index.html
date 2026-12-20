@@ -392,6 +392,10 @@ details.faq-item .faq-a p:last-child{margin-bottom:0}
 .rep-result .go{margin-left:auto;color:var(--magenta);font-size:22px;font-weight:800}
 .rep-sheet-box{border:1.5px solid #e8b93e;background:var(--surface2);border-radius:14px;padding:12px;margin:4px 0}
 .rep-sheet-box h3{font-size:16px;margin-bottom:4px}
+.rep-import-block{border:1.5px solid var(--border);border-radius:14px;padding:12px;margin:10px 0;background:var(--surface)}
+.rep-import-block h3{font-size:15px;margin-bottom:8px;color:var(--magenta)}
+.rep-import-block textarea{min-height:110px}
+.rep-import-count{font-weight:800;margin:10px 0 2px}
 #printArea{display:none}
 @media print{
   body{padding:0;background:#fff}
@@ -818,7 +822,7 @@ details.faq-item .faq-a p:last-child{margin-bottom:0}
       <h3 class="section-title">Dados, atualização e suporte</h3>
       <details class="faq-item" data-keys="backup baixar salvar dados arquivo seguranca guardar"><summary>Como faço backup dos meus dados?</summary><div class="faq-a"><p>Em <b>Mais › Perfil e dados</b>, toque em <b>Baixar backup dos meus dados</b>. Guarde o arquivo fora do aparelho: no seu WhatsApp, e-mail ou nuvem.</p><p>O arquivo leva perfil e foto, tema, eventos, orçamentos, equipe e cachês, despesas, contrato, contratos salvos e recibo.</p><p>Faça backup <b>antes</b> de trocar de aparelho ou de link, apagar o atalho ou limpar o navegador — e de vez em quando, por segurança.</p></div></details>
       <details class="faq-item" data-keys="restaurar backup trocar aparelho celular novo importar recuperar dados"><summary>Como restauro um backup (ou passo para outro aparelho)?</summary><div class="faq-a"><p>No aparelho novo, abra o <b>mesmo link</b> do Guig Music. Em <b>Mais › Perfil e dados › Restaurar backup</b>, escolha o arquivo de backup e confirme.</p><p><b>Atenção:</b> restaurar <b>substitui</b> os dados que estão neste aparelho. Se quiser guardar os atuais, baixe um backup deles antes.</p><p>Arquivo que não for backup do Guig Music é recusado e nada muda.</p></div></details>
-      <details class="faq-item" data-keys="repertorio musica bloco tom link youtube deezer spotify mp3 ouvir enviar musico pdf cifra partitura tablatura buscar"><summary>Como uso o repertório (blocos, links e MP3)?</summary><div class="faq-a"><p>Em <b>Mais › Repertório</b>, crie um repertório por tipo de festa, monte os <b>blocos alinhados na ordem do show</b> (Bloco 1, Bloco 2…), com tempo de cada bloco e duração alinhada à direita, e adicione músicas com quem canta, tom, ritmo e duração. Arraste pelo <b>☰</b> para mudar a ordem; o tempo total do show aparece no topo.</p><p>Cole o <b>link do YouTube, Deezer ou Spotify</b> para ouvir direto no app (trecho ou música toda depende da plataforma) ou <b>anexe um MP3</b> do aparelho, que toca inteiro até sem internet. MP3 ocupa espaço, fica só neste aparelho e entra no backup.</p><p>Em cada música, <b>Buscar cifra / partitura</b> procura pelo nome e artista nas abas <b>Cifra</b>, <b>Partitura</b> e <b>Tablatura</b> (Cifra Club, Ultimate Guitar, MuseScore, Songsterr e vídeo aula). A busca abre no site de origem; copie o link escolhido e cole no Guig, com o <b>tom da cifra</b>. O Guig guarda só o link junto da música (não copia a cifra/partitura), avisa se o tom for diferente do tom da banda e o link entra no backup e no envio ao músico.</p><p>Para mandar à equipe: <b>Enviar ao músico</b> abre o WhatsApp dele com ordem, tom e links, sem valores; MP3 vai como arquivo pela tela Compartilhar. Também dá para gerar <b>PDF</b> com links clicáveis e ligar o repertório a um evento da agenda.</p></div></details>
+      <details class="faq-item" data-keys="repertorio musica bloco tom link youtube deezer spotify mp3 ouvir enviar musico pdf cifra partitura tablatura buscar importar colar texto txt arquivo bloco de notas"><summary>Como uso o repertório (blocos, links e MP3)?</summary><div class="faq-a"><p>Em <b>Mais › Repertório</b>, crie um repertório por tipo de festa, monte os <b>blocos alinhados na ordem do show</b> (Bloco 1, Bloco 2…), com tempo de cada bloco e duração alinhada à direita, e adicione músicas com quem canta, tom, ritmo e duração. Arraste pelo <b>☰</b> para mudar a ordem; o tempo total do show aparece no topo.</p><p>Cole o <b>link do YouTube, Deezer ou Spotify</b> para ouvir direto no app (trecho ou música toda depende da plataforma) ou <b>anexe um MP3</b> do aparelho, que toca inteiro até sem internet. MP3 ocupa espaço, fica só neste aparelho e entra no backup.</p><p>Em cada música, <b>Buscar cifra / partitura</b> procura pelo nome e artista nas abas <b>Cifra</b>, <b>Partitura</b> e <b>Tablatura</b> (Cifra Club, Ultimate Guitar, MuseScore, Songsterr e vídeo aula). A busca abre no site de origem; copie o link escolhido e cole no Guig, com o <b>tom da cifra</b>. O Guig guarda só o link junto da música (não copia a cifra/partitura), avisa se o tom for diferente do tom da banda e o link entra no backup e no envio ao músico.</p><p><b>Já tem o repertório pronto?</b> Em <b>Repertório › 📥 Importar</b>, cole o texto do bloco de notas ou envie um arquivo <b>TXT</b> ou <b>PDF com texto selecionável</b>. O Guig reconhece <b>BLOCO 01, BLOCO 02…</b>, monta a prévia para conferir e editar, e salva tudo de uma vez — sem digitar de novo. A opção <b>Separar músicas por “/”</b> transforma cada música da linha em um item; desligada, a linha fica como sequência. PDF só com foto/print não tem texto para ler: nesse caso, cole o texto do bloco de notas.</p><p>Para mandar à equipe: <b>Enviar ao músico</b> abre o WhatsApp dele com ordem, tom e links, sem valores; MP3 vai como arquivo pela tela Compartilhar. Também dá para gerar <b>PDF</b> com links clicáveis e ligar o repertório a um evento da agenda.</p></div></details>
       <details class="faq-item" data-keys="atualizar atualizacao versao nova fechar abrir f5 tela antiga recarregar"><summary>O Guig Music atualizou e não mudou nada aqui. Como atualizo?</summary><div class="faq-a"><p><b>Feche e abra</b> o atalho do Guig Music. No computador, atualize a página (<b>F5</b>). Se ainda estiver na tela antiga, feche todas as abas do Guig Music e abra de novo pelo link.</p><p>Atualizar <b>não apaga seus dados</b>: eles ficam no navegador, no mesmo link. Só <b>não limpe os dados do navegador</b> tentando atualizar.</p></div></details>
       <details class="faq-item" data-keys="duas bandas mais de uma perfil trocar banda aparelho"><summary>Posso usar duas bandas no mesmo aparelho?</summary><div class="faq-a"><p>Por enquanto é <b>uma banda por aparelho</b> (um perfil por navegador).</p><p>Para outra banda, use outro aparelho ou outro navegador. Também dá para guardar um backup de cada banda e restaurar o que for usar — lembrando que restaurar substitui os dados atuais, então baixe o backup antes de trocar.</p></div></details>
       <details class="faq-item" data-keys="suporte whatsapp ajuda contato nao resolveu erro problema duvida"><summary>Não achei a resposta. Como falo com o suporte?</summary><div class="faq-a"><p>Toque no botão <b>Suporte no WhatsApp</b> aqui embaixo. A mensagem já vai começada — é só completar com a sua dúvida.</p><p>Conte o que você tentou fazer e em qual tela travou. Se mandar print, <b>apague antes</b> qualquer dado sensível: não mande senha, CPF/CNPJ, chave Pix nem contrato de cliente.</p></div></details>
@@ -4276,7 +4280,8 @@ function repMatch(s){ if(repFilter==="fav" && !s.fav) return false;
   return repNorm(s.title+" "+s.artist+" "+s.singer).indexOf(repNorm(repSearch))>=0; }
 function repListHTML(){
   var html = '<div class="view-head"><div><h2>Repertório</h2><p>Blocos, músicas, tom e links para ouvir</p></div>'+
-    '<button class="btn btn-primary btn-sm" type="button" data-rep="new">+ Repertório</button></div>'+
+    '<span style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-gold btn-sm" type="button" data-rep="import">📥 Importar</button>'+
+    '<button class="btn btn-primary btn-sm" type="button" data-rep="new">+ Repertório</button></span></div>'+
     '<div class="rep-tools"><input type="text" id="repSearch" placeholder="Buscar música, cantor ou repertório…" aria-label="Buscar no repertório">'+
     '<button class="rep-chip'+(!repFilter?" on":"")+'" type="button" data-rep-filter="">Todos</button>'+
     '<button class="rep-chip'+(repFilter==="fav"?" on":"")+'" type="button" data-rep-filter="fav">⭐ Favoritas</button>'+
@@ -4289,7 +4294,8 @@ function repListHTML(){
   if(!state.repertoires.length)
     return html + '<div class="empty"><span class="big-ic">🎼</span><strong>Nenhum repertório ainda</strong>'+
       'Crie um para casamento, aniversário, formatura… e monte os blocos do show.'+
-      '<br><button class="btn btn-primary" type="button" data-rep="new">+ Criar repertório</button></div>';
+      '<br><button class="btn btn-primary" type="button" data-rep="new">+ Criar repertório</button> '+
+      '<button class="btn btn-gold" type="button" data-rep="import">📥 Importar repertório</button></div>';
   if(!list.length) return html + '<div class="empty"><strong>Nada encontrado</strong>Tente outra busca ou filtro.</div>';
   html += list.map(function(r){
     var songs = repSongs(r), links = songs.filter(function(s){return s.link;}).length,
@@ -4370,6 +4376,215 @@ function repFindSong(r,songId){ var found=null;
   r.blocks.forEach(function(b){ b.songs.forEach(function(s){ if(s.id===songId) found={block:b,song:s}; }); });
   return found; }
 function repSaveRender(){ save(); renderRepertoire(); }
+
+
+/* ---------- importar repertório: colar texto, TXT ou PDF ---------- */
+function repImportCleanLine(line){
+  return String(line||"").replace(/\u00a0/g," ").trim()
+    .replace(/^[-–—•*·>]+\s*/,"").replace(/^\d{1,3}\s*[.)]\s+/,"").trim();
+}
+function repImportSong(line){
+  var title = line, key = "", durationSec = 0, m;
+  m = title.match(/\((\d{1,2}):(\d{2})\)\s*$/);
+  if(m){ durationSec = (+m[1])*60+(+m[2]); title = title.slice(0,m.index).trim(); }
+  m = title.match(/\s*[-–—]\s*tom\s*:?\s*([A-G][#b]?m?)\s*$/i);
+  if(m){ key = m[1]; title = title.slice(0,m.index).trim(); }
+  return {title:title, key:key, durationSec:durationSec};
+}
+function repParseImport(text, splitSlash){
+  var lines = String(text||"").replace(/\r\n?/g,"\n").split("\n");
+  var blocks = [], cur = null, title = "", seenBlock = false;
+  function ensureBlock(name){
+    cur = {name:name||("Bloco "+(blocks.length+1)), songs:[]}; blocks.push(cur); return cur;
+  }
+  lines.forEach(function(raw){
+    var line = repImportCleanLine(raw);
+    if(!line) return;
+    var bm = line.match(/^(?:bloco|parte|set)\s*0*(\d{1,2})\b\s*[-–—:.)]?\s*(.*)$/i);
+    if(bm){
+      seenBlock = true;
+      var rest = (bm[2]||"").trim();
+      ensureBlock("Bloco "+(+bm[1])+(rest && repNorm(rest)!=="bloco "+(+bm[1]) ? " · "+rest : ""));
+      return;
+    }
+    if(!seenBlock){
+      if(/caracteres/i.test(line)) return;
+      if(/^\d{1,2}\s+de\s+\w+\s+de\s+\d{4}/i.test(line)) return;
+      if(!title && (/repert[óo]rio/i.test(line) || !cur)){
+        title = line.replace(/\s*[-–—]\s*repert[óo]rio\s*$/i,"").trim();
+        if(/repert[óo]rio/i.test(line)) return;
+        /* primeira linha sem "repertório": pode ser título ou 1ª música;
+           só vira título se a próxima linha útil for um bloco (tratado abaixo) */
+        cur = {name:"Bloco 1", songs:[], pendingTitle:line}; blocks.push(cur); return;
+      }
+    }
+    if(cur && cur.pendingTitle){
+      /* linha seguinte não é bloco: a pendente era música, não título */
+      cur.songs.push(repImportSong(cur.pendingTitle)); delete cur.pendingTitle; title = "";
+    }
+    if(!cur) ensureBlock("Bloco 1");
+    var parts = splitSlash ? line.split("/") : [line];
+    parts.forEach(function(part){
+      part = repImportCleanLine(part);
+      if(part) cur.songs.push(repImportSong(part));
+    });
+  });
+  blocks.forEach(function(b){ delete b.pendingTitle; });
+  blocks = blocks.filter(function(b){ return b.songs.length; });
+  if(!blocks.length) blocks = [{name:"Bloco 1", songs:[]}];
+  var total = blocks.reduce(function(a,b){ return a+b.songs.length; },0);
+  return {title:title, blocks:blocks, total:total};
+}
+function repPdfUnescape(str){
+  return str.replace(/\\([nrtbf()\\])/g,function(m,c){
+      return {n:"\n",r:"\n",t:" ",b:"",f:"","(":"(",")":")","\\":"\\"}[c]; })
+    .replace(/\\(\d{1,3})/g,function(m,o){ return String.fromCharCode(parseInt(o,8)); });
+}
+function repPdfTextFromContent(content){
+  var out = [], re = /\((?:\\.|[^()\\])*\)\s*(?:Tj|'|")|\[(?:[^\]])*\]\s*TJ|<([0-9A-Fa-f\s]{4,})>\s*Tj|\bT\*|\bTd\b|\bTD\b/g, m;
+  while((m = re.exec(content))){
+    var tok = m[0];
+    if(/^(T\*|Td|TD)$/.test(tok)){ out.push("\n"); continue; }
+    if(m[1]){
+      var hex = m[1].replace(/\s/g,""), txt = "";
+      if(hex.length % 4 === 0 && /^00/.test(hex)){
+        for(var i=0;i<hex.length;i+=4) txt += String.fromCharCode(parseInt(hex.substr(i,4),16));
+      } else {
+        for(var j=0;j+1<hex.length;j+=2) txt += String.fromCharCode(parseInt(hex.substr(j,2),16));
+      }
+      out.push(txt); continue;
+    }
+    var strs = tok.match(/\((?:\\.|[^()\\])*\)/g) || [];
+    out.push(strs.map(function(x){ return repPdfUnescape(x.slice(1,-1)); }).join(""));
+    if(/Tj|'|"$/.test(tok)) out.push("\n");
+  }
+  return out.join("");
+}
+function repPdfText(buf){
+  var bytes = new Uint8Array(buf);
+  var latin = new TextDecoder("iso-8859-1").decode(bytes);
+  var streams = [], idx = 0;
+  while(true){
+    var a = latin.indexOf("stream", idx); if(a<0) break;
+    var start = a+6;
+    if(latin[start]==="\r") start++;
+    if(latin[start]==="\n") start++;
+    var b = latin.indexOf("endstream", start); if(b<0) break;
+    var end = b;
+    while(end>start && (latin[end-1]==="\n"||latin[end-1]==="\r")) end--;
+    streams.push(bytes.slice(start,end)); idx = b+9;
+  }
+  function inflate(data){
+    if(typeof DecompressionStream==="undefined") return Promise.reject(new Error("sem inflate"));
+    var ds = new DecompressionStream("deflate");
+    return new Response(new Blob([data]).stream().pipeThrough(ds)).arrayBuffer()
+      .then(function(ab){ return new TextDecoder("iso-8859-1").decode(ab); });
+  }
+  var jobs = streams.map(function(data){
+    return inflate(data).catch(function(){
+      return new TextDecoder("iso-8859-1").decode(data); });
+  });
+  return Promise.all(jobs).then(function(parts){
+    return parts.map(repPdfTextFromContent).join("\n")
+      .replace(/[ \t]+\n/g,"\n").replace(/\n{3,}/g,"\n\n").trim();
+  });
+}
+function repFormImport(){
+  var types = ["Casamento","Aniversário","Formatura","Particular","Corporativo","Outros"];
+  repSheet("Importar repertório",
+    '<p class="hint-text">Cole o texto do bloco de notas ou envie um arquivo <b>TXT</b> ou <b>PDF com texto selecionável</b>. '+
+    'O Guig reconhece <b>BLOCO 01, BLOCO 02…</b> e monta os blocos alinhados. Confira a prévia antes de salvar.</p>'+
+    '<div class="form-grid">'+
+    repField("Nome do repertório *","name","","text",true)+
+    '<label class="field"><span>Tipo de festa</span><select name="type" aria-label="Tipo de festa">'+
+    types.map(function(t){ return "<option"+(t==="Outros"?" selected":"")+">"+t+"</option>"; }).join("")+'</select></label>'+
+    '<label class="field full"><span>Colar texto do repertório</span>'+
+    '<textarea name="text" style="min-height:170px" aria-label="Texto do repertório" placeholder="BLOCO 01&#10;Tá vendo aquela lua/Fugidinha&#10;&#10;BLOCO 02&#10;Você me usava/Lance livre"></textarea></label>'+
+    '<label class="field full"><span>Ou enviar arquivo TXT / PDF</span>'+
+    '<input type="file" id="repImportFile" accept=".txt,.pdf,text/plain,application/pdf" aria-label="Arquivo TXT ou PDF do repertório"></label>'+
+    '</div>'+
+    '<label class="rep-check"><input type="checkbox" id="repImportSplit"> Separar músicas por “/” '+
+    '<span class="hint-text">(desligado: cada linha fica como sequência)</span></label>'+
+    '<button class="btn btn-gold btn-block" type="button" id="repImportPreviewBtn">Montar prévia</button>'+
+    '<div id="repImportPreview"></div>'+
+    '<button class="btn btn-primary btn-block" type="submit" style="margin-top:12px">Salvar repertório importado</button>',
+    function(form){
+      var parsed = repImportReadPreview(form);
+      if(!parsed){
+        var text = form.querySelector('[name="text"]').value;
+        if(!text.trim()){ toast("Cole o texto ou envie um arquivo primeiro."); return false; }
+        parsed = repParseImport(text, form.querySelector("#repImportSplit").checked);
+      }
+      var name = form.querySelector('[name="name"]').value.trim() || parsed.title;
+      if(!name){ toast("Dê um nome ao repertório."); return false; }
+      if(!parsed.total){ toast("Não achei nenhuma música no texto. Confira e tente de novo."); return false; }
+      if(parsed.total > 500){ toast("Muitas músicas de uma vez (máx. 500). Divida em dois repertórios."); return false; }
+      var r = {id:uid(), name:name, type:form.querySelector('[name="type"]').value, eventId:"",
+        blocks:parsed.blocks.map(function(b){
+          return {id:uid(), name:b.name, songs:b.songs.map(function(s){
+            return {id:uid(), title:s.title, artist:"", singer:"", key:s.key||"", rhythm:"",
+              durationSec:s.durationSec||0, notes:"", link:"", sheetType:"", sheetLink:"", sheetKey:"",
+              fav:false, hot:false, mp3:null}; })}; })};
+      state.repertoires.push(r); repOpenId = r.id;
+      closeForm(); repSaveRender();
+      toast("Repertório importado ✓ "+parsed.total+" música(s) em "+r.blocks.length+" bloco(s)");
+    });
+  var form = $("sheetForm");
+  function montar(){
+    var text = form.querySelector('[name="text"]').value;
+    if(!text.trim()){ toast("Cole o texto ou envie um arquivo primeiro."); return; }
+    var parsed = repParseImport(text, form.querySelector("#repImportSplit").checked);
+    var nameInput = form.querySelector('[name="name"]');
+    if(!nameInput.value.trim() && parsed.title) nameInput.value = parsed.title;
+    $("repImportPreview").innerHTML =
+      '<p class="rep-import-count">Prévia: '+parsed.blocks.length+' bloco(s) · '+parsed.total+' música(s) — confira e edite se precisar</p>'+
+      parsed.blocks.map(function(b,i){
+        return '<div class="rep-import-block"><h3>'+esc(b.name)+' · '+b.songs.length+' música(s)</h3>'+
+          '<label class="field full"><span>Nome do bloco</span><input type="text" data-imp-block-name="'+i+'" value="'+esc(b.name)+'" aria-label="Nome do bloco '+(i+1)+'"></label>'+
+          '<label class="field full"><span>Músicas (uma por linha)</span><textarea data-imp-block-songs="'+i+'" aria-label="Músicas do bloco '+(i+1)+'">'+
+          esc(b.songs.map(function(s){ return s.title+(s.key?" - tom "+s.key:"")+(s.durationSec?" ("+fmtDur(s.durationSec)+")":""); }).join("\n"))+
+          '</textarea></label></div>';
+      }).join("");
+    $("repImportPreview").scrollIntoView({behavior:"smooth",block:"start"});
+  }
+  $("repImportPreviewBtn").addEventListener("click", montar);
+  $("repImportSplit").addEventListener("change", function(){
+    if(form.querySelector('[name="text"]').value.trim()) montar(); });
+  $("repImportFile").addEventListener("change", function(){
+    var file = this.files && this.files[0]; if(!file) return;
+    if(file.size > 10*1024*1024){ toast("Arquivo muito grande (máx. 10 MB)."); return; }
+    var nameInput = form.querySelector('[name="name"]');
+    if(!nameInput.value.trim()) nameInput.value = file.name.replace(/\.(txt|pdf)$/i,"").replace(/[-_]+/g," ").trim();
+    var isPdf = /\.pdf$/i.test(file.name) || file.type==="application/pdf";
+    var done = function(text){
+      if(!text || text.replace(/\s/g,"").length < 10){
+        toast(isPdf ? "Esse PDF não tem texto para ler (parece foto/print). Cole o texto do bloco de notas."
+                    : "Não achei texto nesse arquivo.");
+        return;
+      }
+      form.querySelector('[name="text"]').value = text.slice(0,200000);
+      montar();
+    };
+    if(isPdf) file.arrayBuffer().then(repPdfText).then(done)
+      .catch(function(){ toast("Não consegui ler esse PDF. Cole o texto do bloco de notas."); });
+    else file.text().then(done).catch(function(){ toast("Não consegui ler esse arquivo."); });
+  });
+}
+function repImportReadPreview(form){
+  var names = form.querySelectorAll("[data-imp-block-name]");
+  if(!names.length) return null;
+  var blocks = [], total = 0;
+  names.forEach(function(input){
+    var i = input.getAttribute("data-imp-block-name");
+    var ta = form.querySelector('[data-imp-block-songs="'+i+'"]');
+    var songs = (ta?ta.value:"").split("\n").map(repImportCleanLine).filter(Boolean)
+      .map(repImportSong);
+    total += songs.length;
+    blocks.push({name:input.value.trim()||("Bloco "+(blocks.length+1)), songs:songs});
+  });
+  blocks = blocks.filter(function(b){ return b.songs.length; });
+  return {title:"", blocks:blocks, total:total};
+}
 
 function repFormRepertoire(r){
   var evOpts = '<option value="">Sem evento ligado</option>' + state.events.slice()
@@ -4682,6 +4897,7 @@ document.addEventListener("click", function(e){
   if(act){
     var a = act.getAttribute("data-rep");
     if(a==="new") repFormRepertoire(null);
+    else if(a==="import") repFormImport();
     else if(a==="back"){ repOpenId=""; renderRepertoire(); }
     else if(r && a==="edit") repFormRepertoire(r);
     else if(r && a==="new-block") repFormBlock(r,null);

@@ -51,3 +51,16 @@ Pacote **acumulativo**: já leva o Repertório (v2.4.0), Ajuda e suporte e tudo 
 - Pergunta da Ajuda atualizada. Mesma chave de armazenamento, contador anônimo mantido, versão de usuários vazia.
 - **Blocos alinhados na ordem do show**: Bloco 1, Bloco 2… um embaixo do outro, músicas numeradas dentro de cada bloco, duração alinhada à direita, tempo de cada bloco no cabeçalho e tempo total do show no topo. Botão **+ Adicionar bloco**; arrastar a música troca de bloco ou de ordem.
 - Cache do service worker atualizado (`guig-music-v2.5.0-cifra-partitura-blocos`).
+
+## Pacote Importar repertório — v2.6.0 sugerida
+
+Pacote **acumulativo**: já leva cifra/partitura + blocos alinhados (v2.5.0) e tudo dos anteriores. Publicar só este ZIP basta.
+
+- Em **Repertório**, botão **📥 Importar**: cole o texto do bloco de notas ou envie arquivo **TXT** ou **PDF com texto selecionável** (até 10 MB), sem digitar tudo de novo.
+- O Guig reconhece **BLOCO 01, BLOCO 02…** (também "Parte"/"Set" e nome depois do número, ex.: "BLOCO 1 - Abertura"), o título do repertório e ignora data/contagem de caracteres da nota.
+- **Prévia editável** antes de salvar: nome de cada bloco e músicas (uma por linha), com contagem de blocos/músicas.
+- Opção **Separar músicas por "/"**: ligada, cada música da linha vira um item; desligada, a linha fica como sequência/pout-pourri.
+- Linha com **"- tom G"** e/ou **duração "(3:30)"** no fim já entra com tom e duração preenchidos. Numeração e marcadores no começo da linha são removidos.
+- PDF só com foto/print não tem texto para ler: o app avisa e orienta colar o texto do bloco de notas (sem OCR).
+- Repertório importado entra no **backup** como os demais; backup antigo continua restaurando. Mesma chave de armazenamento, contador anônimo mantido, versão de usuários vazia.
+- Cache do service worker atualizado (`guig-music-v2.6.0-importar-repertorio`).
