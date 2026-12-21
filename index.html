@@ -2351,9 +2351,31 @@ $("imgShareBtn").addEventListener("click", function(){
 function whatsLink(text, phone){
   var digits = String(phone||"").replace(/\D/g,"");
   if(digits && digits.length<=11) digits = "55"+digits;
-  return "https://wa.me/"+digits+"?text="+encodeURIComponent(text);
+  var fallback = "https://wa.me/"+digits+"?text="+encodeURIComponent(text);
+  // No Android, força o WhatsApp normal (com.whatsapp), nunca o Business
+  // (com.whatsapp.w4b). Se o normal não estiver instalado, o navegador
+  // usa o fallback wa.me. No iPhone e no computador fica o link comum.
+  if(/Android/i.test(navigator.userAgent || "")){
+    var query = (digits ? "phone="+digits+"&" : "")+"text="+encodeURIComponent(text);
+    return "intent://send?"+query+"#Intent;scheme=whatsapp;package=com.whatsapp;S.browser_fallback_url="+encodeURIComponent(fallback)+";end";
+  }
+  return fallback;
 }
-function openWhats(text, phone){ window.open(whatsLink(text, phone), "_blank"); }
+function openWhats(text, phone){
+  var url = whatsLink(text, phone);
+  if(url.indexOf("intent://") === 0) window.location.href = url;
+  else window.open(url, "_blank");
+}
+// Botões fixos de suporte (href wa.me) passam pela mesma regra.
+document.addEventListener("click", function(e){
+  var a = e.target && e.target.closest ? e.target.closest('a[href^="https://wa.me/"]') : null;
+  if(!a) return;
+  try{
+    var u = new URL(a.href);
+    e.preventDefault();
+    openWhats(u.searchParams.get("text") || "", u.pathname.replace(/\D/g,""));
+  }catch(err){}
+});
 function icsEscape(s){ return String(s||"").replace(/\\/g,"\\\\").replace(/;/g,"\\;").replace(/,/g,"\\,").replace(/\n/g,"\\n"); }
 function icsFor(events){
   var lines = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Guig Music//Agenda//PT-BR"];

@@ -64,3 +64,9 @@ Pacote **acumulativo**: já leva cifra/partitura + blocos alinhados (v2.5.0) e t
 - PDF só com foto/print não tem texto para ler: o app avisa e orienta colar o texto do bloco de notas (sem OCR).
 - Repertório importado entra no **backup** como os demais; backup antigo continua restaurando. Mesma chave de armazenamento, contador anônimo mantido, versão de usuários vazia.
 - Cache do service worker atualizado (`guig-music-v2.6.0-importar-repertorio`).
+
+## Correção WhatsApp normal — v2.6.1
+
+- Todos os botões de WhatsApp (agenda, lembrete, orçamento, contrato, recibo, repertório e suporte) abrem o **WhatsApp normal** no Android, nunca o WhatsApp Business.
+- Se o WhatsApp normal não estiver instalado, cai para o link comum `wa.me`. iPhone e computador seguem pelo link comum.
+- Cache do service worker atualizado (`guig-music-v2.6.1-whatsapp-normal`).
