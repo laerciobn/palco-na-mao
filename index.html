@@ -540,7 +540,7 @@ details.faq-item .faq-a p:last-child{margin-bottom:0}
       <button class="menu-item" type="button" data-goto="perfil"><span class="ic">👤</span><span><b>Perfil e dados</b><small>Nome da banda, foto, tema, backup e apagar dados</small></span><span class="chev">›</span></button>
     </div>
     <div class="notice" style="margin-top:16px"><span>📱</span><span><b>Atalho na tela inicial:</b> no iPhone, toque em Compartilhar no Safari e depois em “Adicionar à Tela de Início”; no Android, abra o menu do Chrome e toque em “Adicionar à tela inicial”. Abre como aplicativo, com nome e logo do Guig Music.</span></div>
-    <p class="creator-credit">Guig Music · Criado por <b>Laércio Nascimento</b></p>
+    <p class="creator-credit">Guig Music v2.6.2 · Criado por <b>Laércio Nascimento</b></p>
   </section>
 
   <!-- RELATÓRIOS -->
@@ -838,12 +838,12 @@ details.faq-item .faq-a p:last-child{margin-bottom:0}
       <p class="hint-text">Chame o suporte no WhatsApp e conte o que você tentou fazer e em qual tela travou. Não mande senha, CPF/CNPJ, chave Pix nem contrato de cliente.</p>
       <a class="btn btn-primary btn-block" style="margin-top:14px" href="https://wa.me/5586999989999?text=Ol%C3%A1!%20Preciso%20de%20ajuda%20no%20Guig%20Music.%20Minha%20d%C3%BAvida%20%C3%A9%3A%20" target="_blank" rel="noopener">💬 Suporte no WhatsApp · 86 9 9998 9999</a>
     </div>
-    <p class="creator-credit">Guig Music · Criado por <b>Laércio Nascimento</b></p>
+    <p class="creator-credit">Guig Music v2.6.2 · Criado por <b>Laércio Nascimento</b></p>
   </section>
 </main>
 
 <footer class="creator-footer wrap">
-  <p class="creator-credit">Guig Music · Criado por <b>Laércio Nascimento</b></p>
+  <p class="creator-credit">Guig Music v2.6.2 · Criado por <b>Laércio Nascimento</b></p>
 </footer>
 
 <nav class="bottom" aria-label="Navegação principal">
@@ -2351,13 +2351,18 @@ $("imgShareBtn").addEventListener("click", function(){
 function whatsLink(text, phone){
   var digits = String(phone||"").replace(/\D/g,"");
   if(digits && digits.length<=11) digits = "55"+digits;
-  var fallback = "https://wa.me/"+digits+"?text="+encodeURIComponent(text);
+  // Codificação estrita: nenhum caractere do texto quebra o intent.
+  var enc = function(v){ return encodeURIComponent(v).replace(/[!\'()*]/g, function(c){
+    return "%"+c.charCodeAt(0).toString(16).toUpperCase(); }); };
+  var fallback = "https://wa.me/"+digits+"?text="+enc(text);
   // No Android, força o WhatsApp normal (com.whatsapp), nunca o Business
-  // (com.whatsapp.w4b). Se o normal não estiver instalado, o navegador
-  // usa o fallback wa.me. No iPhone e no computador fica o link comum.
+  // (com.whatsapp.w4b). O fallback NÃO é wa.me (ele cairia no Business se
+  // ele for o padrão do aparelho): sem o WhatsApp normal instalado, abre a
+  // página dele na Play Store. iPhone/computador seguem pelo link comum.
   if(/Android/i.test(navigator.userAgent || "")){
-    var query = (digits ? "phone="+digits+"&" : "")+"text="+encodeURIComponent(text);
-    return "intent://send?"+query+"#Intent;scheme=whatsapp;package=com.whatsapp;S.browser_fallback_url="+encodeURIComponent(fallback)+";end";
+    var query = (digits ? "phone="+digits+"&" : "")+"text="+enc(text);
+    var store = "https://play.google.com/store/apps/details?id=com.whatsapp";
+    return "intent://send?"+query+"#Intent;scheme=whatsapp;action=android.intent.action.VIEW;package=com.whatsapp;S.browser_fallback_url="+enc(store)+";end";
   }
   return fallback;
 }
@@ -5095,7 +5100,20 @@ setInterval(checkEventReminders, 60000);
 </script>
 <script>
 if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
-  window.addEventListener("load", function(){ navigator.serviceWorker.register("sw.js").catch(function(){}); });
+  var tinhaControle = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener("controllerchange", function(){
+    // Versão nova assumiu: recarrega uma vez para sair do cache antigo.
+    try{
+      if(tinhaControle && !sessionStorage.getItem("guig-sw-reload-2.6.2")){
+        sessionStorage.setItem("guig-sw-reload-2.6.2","1");
+        location.reload();
+      }
+    }catch(e){}
+  });
+  window.addEventListener("load", function(){
+    navigator.serviceWorker.register("sw.js?v=2.6.2", {updateViaCache:"none"})
+      .then(function(reg){ return reg.update(); }).catch(function(){});
+  });
 }
 </script>
 <!-- Contador anônimo de acessos (GoatCounter), código palco-na-mao.

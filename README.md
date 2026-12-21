@@ -70,3 +70,10 @@ Pacote **acumulativo**: já leva cifra/partitura + blocos alinhados (v2.5.0) e t
 - Todos os botões de WhatsApp (agenda, lembrete, orçamento, contrato, recibo, repertório e suporte) abrem o **WhatsApp normal** no Android, nunca o WhatsApp Business.
 - Se o WhatsApp normal não estiver instalado, cai para o link comum `wa.me`. iPhone e computador seguem pelo link comum.
 - Cache do service worker atualizado (`guig-music-v2.6.1-whatsapp-normal`).
+
+## Correção WhatsApp normal + atualização forçada — v2.6.2
+
+- O botão **Lembrete equipe** (e todos os de WhatsApp) ainda abria o WhatsApp Business no Redmi: o aparelho estava com a versão anterior em cache e o fallback `wa.me` caía no Business padrão.
+- Android: intent explícito para o **WhatsApp normal** (`com.whatsapp`, ação VIEW, texto com codificação estrita); o fallback deixou de ser `wa.me` — sem o normal instalado, abre a página dele na Play Store. Nunca o Business.
+- Atualização forçada: service worker registrado como `sw.js?v=2.6.2` sem cache HTTP, navegação sem cache HTTP, e a página recarrega uma vez quando a versão nova assume. Versão **v2.6.2** visível no rodapé para conferir.
+- Cache do service worker atualizado (`guig-music-v2.6.2-whatsapp-normal`).
