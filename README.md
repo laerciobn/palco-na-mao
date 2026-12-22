@@ -84,3 +84,12 @@ Pacote **acumulativo**: já leva cifra/partitura + blocos alinhados (v2.5.0) e t
 - **Enviar no WhatsApp** manda texto com informações da banda e links; **Copiar texto e links** copia para colar onde quiser.
 - Vídeos do aparelho ficam salvos neste navegador, podem ser assistidos, compartilhados como arquivo e excluídos; entram no backup, que pode ficar bem maior. Sem login/nuvem, não há página pública da banda.
 - Versão **v2.7.0** visível no rodapé; cache `guig-music-v2.7.0-portfolio`.
+
+## Despesas separadas — v2.8.0
+
+- Nova aba **Despesas** (Início › Despesas, **Mais › Despesas separadas** e **Finanças › Despesas separadas**): gastos avulsos da banda, sem ligar a nenhum show, lançados no dia em que aconteceram.
+- Filtro **Dia · Mês · Ano** com total do período, gastos agrupados (por dia, ou por mês na visão do ano) e gráfico por categoria: Transporte, Equipamento, Manutenção, Divulgação, Figurino, Alimentação, Ensaio e Outros.
+- Opção **Repete todo mês** para gasto fixo (ex.: aluguel do ensaio): aparece todo mês no mesmo dia, entra no saldo de cada mês; os meses futuros aparecem como **previstas** e não entra nos totais. Editar ou excluir vale para todos os meses.
+- **Impacto no saldo**: Financeiro ganha o card **Despesas separadas** e o resumo Entradas dos shows − Gastos dos shows − Despesas separadas = Saldo do ano; o Saldo do Início e o relatório por mês/categoria também descontam. Despesa de show continua lançada dentro do show.
+- Despesas separadas entram no **backup**; backup antigo continua restaurando. Mesma chave de armazenamento, contador anônimo mantido, versão de usuários vazia.
+- Versão **v2.8.0** visível no rodapé; cache `guig-music-v2.8.0-despesas-separadas`.
