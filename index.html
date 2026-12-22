@@ -396,6 +396,15 @@ details.faq-item .faq-a p:last-child{margin-bottom:0}
 .rep-import-block h3{font-size:15px;margin-bottom:8px;color:var(--magenta)}
 .rep-import-block textarea{min-height:110px}
 .rep-import-count{font-weight:800;margin:10px 0 2px}
+/* Portfólio para contratante */
+.portfolio-cover{display:flex;gap:14px;align-items:center}
+.portfolio-cover img{width:84px;height:84px;border-radius:20px;object-fit:cover;flex:0 0 auto;background:var(--surface2)}
+.portfolio-cover h3{font-size:22px;line-height:1.15}
+.portfolio-video{width:100%;max-height:420px;border-radius:16px;background:#000;margin-top:10px}
+.portfolio-item{border-top:1px solid var(--border);padding:14px 0}
+.portfolio-item:first-of-type{border-top:none}
+.portfolio-links{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+@media(max-width:480px){.portfolio-links{grid-template-columns:1fr}.portfolio-cover{align-items:flex-start}}
 #printArea{display:none}
 @media print{
   body{padding:0;background:#fff}
@@ -453,6 +462,7 @@ details.faq-item .faq-a p:last-child{margin-bottom:0}
       <button class="action-btn" type="button" data-goto="recibo"><span class="ic">🧾</span>Recibo</button>
       <button class="action-btn" type="button" data-goto="musicos"><span class="ic">👥</span>Músicos e equipe</button>
       <button class="action-btn" type="button" data-goto="repertorio"><span class="ic">🎼</span>Repertório</button>
+      <button class="action-btn" type="button" data-goto="portfolio"><span class="ic">🎬</span>Portfólio</button>
       <button class="action-btn" type="button" data-goto="ajuda"><span class="ic">❓</span>Ajuda e suporte</button>
     </div>
     <h3 class="section-title">Próximos eventos</h3>
@@ -534,13 +544,14 @@ details.faq-item .faq-a p:last-child{margin-bottom:0}
       <button class="menu-item" type="button" data-goto="ajuda"><span class="ic">❓</span><span><b>Ajuda e suporte</b><small>Perguntas e respostas, com busca por palavra</small></span><span class="chev">›</span></button>
       <button class="menu-item" type="button" data-goto="relatorios"><span class="ic">📊</span><span><b>Relatórios</b><small>Por mês, por pessoa da equipe e por contratante</small></span><span class="chev">›</span></button>
       <button class="menu-item" type="button" data-goto="repertorio"><span class="ic">🎼</span><span><b>Repertório</b><small>Blocos, músicas, tom, links e MP3</small></span><span class="chev">›</span></button>
+      <button class="menu-item" type="button" data-goto="portfolio"><span class="ic">🎬</span><span><b>Portfólio para contratante</b><small>Vídeos, Instagram e YouTube para compartilhar</small></span><span class="chev">›</span></button>
       <button class="menu-item" type="button" data-goto="musicos"><span class="ic">🎸</span><span><b>Músicos e equipe</b><small>Músicos fixos/freelance e staff/roadie</small></span><span class="chev">›</span></button>
       <button class="menu-item" type="button" data-goto="contrato"><span class="ic">📝</span><span><b>Contrato</b><small>Modelo enxuto e editável, pronto para enviar</small></span><span class="chev">›</span></button>
       <button class="menu-item" type="button" data-goto="recibo"><span class="ic">🧾</span><span><b>Recibo</b><small>Sinal, restante ou valor total</small></span><span class="chev">›</span></button>
       <button class="menu-item" type="button" data-goto="perfil"><span class="ic">👤</span><span><b>Perfil e dados</b><small>Nome da banda, foto, tema, backup e apagar dados</small></span><span class="chev">›</span></button>
     </div>
     <div class="notice" style="margin-top:16px"><span>📱</span><span><b>Atalho na tela inicial:</b> no iPhone, toque em Compartilhar no Safari e depois em “Adicionar à Tela de Início”; no Android, abra o menu do Chrome e toque em “Adicionar à tela inicial”. Abre como aplicativo, com nome e logo do Guig Music.</span></div>
-    <p class="creator-credit">Guig Music v2.6.2 · Criado por <b>Laércio Nascimento</b></p>
+    <p class="creator-credit">Guig Music v2.7.0 · Criado por <b>Laércio Nascimento</b></p>
   </section>
 
   <!-- RELATÓRIOS -->
@@ -752,7 +763,7 @@ details.faq-item .faq-a p:last-child{margin-bottom:0}
     <div class="card">
       <h3 style="margin-bottom:8px">Seus dados</h3>
       <p class="hint-text" style="margin-bottom:12px">Agenda, financeiro, orçamentos, equipe e documentos ficam salvos apenas no navegador deste aparelho e não há usuário nem senha. O contador anônimo registra somente a abertura do Guig Music, sem nome da banda, agenda, valores ou documentos.</p>
-      <p class="hint-text" style="margin-bottom:12px"><b>Faça backup antes de trocar de aparelho ou de link.</b> O arquivo leva perfil e foto, tema, eventos, orçamentos, equipe (músicos e staff/roadie) e cachês, despesas, contrato, contratos salvos, recibo e repertório (com os MP3 — o arquivo fica maior). Guarde no seu WhatsApp, e-mail ou nuvem; para voltar, use “Restaurar backup” neste aparelho.</p>
+      <p class="hint-text" style="margin-bottom:12px"><b>Faça backup antes de trocar de aparelho ou de link.</b> O arquivo leva perfil e foto, tema, eventos, orçamentos, equipe (músicos e staff/roadie) e cachês, despesas, contrato, contratos salvos, recibo, repertório e portfólio (com MP3 e vídeos — o arquivo pode ficar bem maior). Guarde no seu WhatsApp, e-mail ou nuvem; para voltar, use “Restaurar backup” neste aparelho.</p>
       <button class="btn btn-gold btn-block" type="button" id="backupBtn">⬇ Baixar backup dos meus dados</button>
       <label class="field full" style="margin-top:12px"><span>Restaurar backup</span><input type="file" id="restoreFile" accept="application/json,.json"></label>
       <button class="btn btn-danger btn-block" type="button" id="eraseBtn" style="margin-top:4px">Apagar todos os dados</button>
@@ -765,6 +776,12 @@ details.faq-item .faq-a p:last-child{margin-bottom:0}
       <p class="hint-text" style="margin-top:10px">Dúvida, erro ou sugestão? Toque para abrir a conversa de suporte.</p>
     </div>
   </section>
+  <!-- PORTFÓLIO -->
+  <section class="view" id="view-portfolio">
+    <button class="back-btn" type="button" data-goto="mais">‹ Voltar</button>
+    <div id="portfolioRoot"></div>
+  </section>
+
   <!-- REPERTÓRIO -->
   <section class="view" id="view-repertorio">
     <button class="back-btn" type="button" data-goto="mais">‹ Voltar</button>
@@ -820,9 +837,10 @@ details.faq-item .faq-a p:last-child{margin-bottom:0}
     </div>
     <div class="faq-group">
       <h3 class="section-title">Dados, atualização e suporte</h3>
-      <details class="faq-item" data-keys="backup baixar salvar dados arquivo seguranca guardar"><summary>Como faço backup dos meus dados?</summary><div class="faq-a"><p>Em <b>Mais › Perfil e dados</b>, toque em <b>Baixar backup dos meus dados</b>. Guarde o arquivo fora do aparelho: no seu WhatsApp, e-mail ou nuvem.</p><p>O arquivo leva perfil e foto, tema, eventos, orçamentos, equipe e cachês, despesas, contrato, contratos salvos e recibo.</p><p>Faça backup <b>antes</b> de trocar de aparelho ou de link, apagar o atalho ou limpar o navegador — e de vez em quando, por segurança.</p></div></details>
+      <details class="faq-item" data-keys="backup baixar salvar dados arquivo seguranca guardar"><summary>Como faço backup dos meus dados?</summary><div class="faq-a"><p>Em <b>Mais › Perfil e dados</b>, toque em <b>Baixar backup dos meus dados</b>. Guarde o arquivo fora do aparelho: no seu WhatsApp, e-mail ou nuvem.</p><p>O arquivo leva perfil e foto, tema, eventos, orçamentos, equipe e cachês, despesas, contrato, contratos salvos, recibo, repertório e portfólio (vídeos podem deixar o arquivo bem maior).</p><p>Faça backup <b>antes</b> de trocar de aparelho ou de link, apagar o atalho ou limpar o navegador — e de vez em quando, por segurança.</p></div></details>
       <details class="faq-item" data-keys="restaurar backup trocar aparelho celular novo importar recuperar dados"><summary>Como restauro um backup (ou passo para outro aparelho)?</summary><div class="faq-a"><p>No aparelho novo, abra o <b>mesmo link</b> do Guig Music. Em <b>Mais › Perfil e dados › Restaurar backup</b>, escolha o arquivo de backup e confirme.</p><p><b>Atenção:</b> restaurar <b>substitui</b> os dados que estão neste aparelho. Se quiser guardar os atuais, baixe um backup deles antes.</p><p>Arquivo que não for backup do Guig Music é recusado e nada muda.</p></div></details>
       <details class="faq-item" data-keys="repertorio musica bloco tom link youtube deezer spotify mp3 ouvir enviar musico pdf cifra partitura tablatura buscar importar colar texto txt arquivo bloco de notas"><summary>Como uso o repertório (blocos, links e MP3)?</summary><div class="faq-a"><p>Em <b>Mais › Repertório</b>, crie um repertório por tipo de festa, monte os <b>blocos alinhados na ordem do show</b> (Bloco 1, Bloco 2…), com tempo de cada bloco e duração alinhada à direita, e adicione músicas com quem canta, tom, ritmo e duração. Arraste pelo <b>☰</b> para mudar a ordem; o tempo total do show aparece no topo.</p><p>Cole o <b>link do YouTube, Deezer ou Spotify</b> para ouvir direto no app (trecho ou música toda depende da plataforma) ou <b>anexe um MP3</b> do aparelho, que toca inteiro até sem internet. MP3 ocupa espaço, fica só neste aparelho e entra no backup.</p><p>Em cada música, <b>Buscar cifra / partitura</b> procura pelo nome e artista nas abas <b>Cifra</b>, <b>Partitura</b> e <b>Tablatura</b> (Cifra Club, Ultimate Guitar, MuseScore, Songsterr e vídeo aula). A busca abre no site de origem; copie o link escolhido e cole no Guig, com o <b>tom da cifra</b>. O Guig guarda só o link junto da música (não copia a cifra/partitura), avisa se o tom for diferente do tom da banda e o link entra no backup e no envio ao músico.</p><p><b>Já tem o repertório pronto?</b> Em <b>Repertório › 📥 Importar</b>, cole o texto do bloco de notas ou envie um arquivo <b>TXT</b> ou <b>PDF com texto selecionável</b>. O Guig reconhece <b>BLOCO 01, BLOCO 02…</b>, monta a prévia para conferir e editar, e salva tudo de uma vez — sem digitar de novo. A opção <b>Separar músicas por “/”</b> transforma cada música da linha em um item; desligada, a linha fica como sequência. PDF só com foto/print não tem texto para ler: nesse caso, cole o texto do bloco de notas.</p><p>Para mandar à equipe: <b>Enviar ao músico</b> abre o WhatsApp dele com ordem, tom e links, sem valores; MP3 vai como arquivo pela tela Compartilhar. Também dá para gerar <b>PDF</b> com links clicáveis e ligar o repertório a um evento da agenda.</p></div></details>
+      <details class="faq-item" data-keys="portfolio video contratante instagram youtube compartilhar divulgar banda festa casamento"><summary>Como mando vídeo e links da banda para quem quer contratar?</summary><div class="faq-a"><p>Em <b>Mais › Portfólio para contratante</b>, salve a apresentação, os tipos de festa, seu WhatsApp, o link do <b>Instagram</b>, o link do <b>YouTube</b> e vídeos do aparelho.</p><p>Depois toque em <b>Enviar no WhatsApp</b> para mandar o texto com as informações e os links, <b>Copiar texto e links</b> para colar onde quiser, ou <b>Compartilhar vídeo</b> em um vídeo salvo para enviar o arquivo pela tela Compartilhar.</p><p>Sem login/nuvem, o Guig não cria uma página pública da banda: o vídeo fica neste aparelho e entra no backup, então o backup pode ficar bem maior. Para link rápido, prefira YouTube/Instagram.</p></div></details>
       <details class="faq-item" data-keys="atualizar atualizacao versao nova fechar abrir f5 tela antiga recarregar"><summary>O Guig Music atualizou e não mudou nada aqui. Como atualizo?</summary><div class="faq-a"><p><b>Feche e abra</b> o atalho do Guig Music. No computador, atualize a página (<b>F5</b>). Se ainda estiver na tela antiga, feche todas as abas do Guig Music e abra de novo pelo link.</p><p>Atualizar <b>não apaga seus dados</b>: eles ficam no navegador, no mesmo link. Só <b>não limpe os dados do navegador</b> tentando atualizar.</p></div></details>
       <details class="faq-item" data-keys="duas bandas mais de uma perfil trocar banda aparelho"><summary>Posso usar duas bandas no mesmo aparelho?</summary><div class="faq-a"><p>Por enquanto é <b>uma banda por aparelho</b> (um perfil por navegador).</p><p>Para outra banda, use outro aparelho ou outro navegador. Também dá para guardar um backup de cada banda e restaurar o que for usar — lembrando que restaurar substitui os dados atuais, então baixe o backup antes de trocar.</p></div></details>
       <details class="faq-item" data-keys="suporte whatsapp ajuda contato nao resolveu erro problema duvida"><summary>Não achei a resposta. Como falo com o suporte?</summary><div class="faq-a"><p>Toque no botão <b>Suporte no WhatsApp</b> aqui embaixo. A mensagem já vai começada — é só completar com a sua dúvida.</p><p>Conte o que você tentou fazer e em qual tela travou. Se mandar print, <b>apague antes</b> qualquer dado sensível: não mande senha, CPF/CNPJ, chave Pix nem contrato de cliente.</p></div></details>
@@ -838,12 +856,12 @@ details.faq-item .faq-a p:last-child{margin-bottom:0}
       <p class="hint-text">Chame o suporte no WhatsApp e conte o que você tentou fazer e em qual tela travou. Não mande senha, CPF/CNPJ, chave Pix nem contrato de cliente.</p>
       <a class="btn btn-primary btn-block" style="margin-top:14px" href="https://wa.me/5586999989999?text=Ol%C3%A1!%20Preciso%20de%20ajuda%20no%20Guig%20Music.%20Minha%20d%C3%BAvida%20%C3%A9%3A%20" target="_blank" rel="noopener">💬 Suporte no WhatsApp · 86 9 9998 9999</a>
     </div>
-    <p class="creator-credit">Guig Music v2.6.2 · Criado por <b>Laércio Nascimento</b></p>
+    <p class="creator-credit">Guig Music v2.7.0 · Criado por <b>Laércio Nascimento</b></p>
   </section>
 </main>
 
 <footer class="creator-footer wrap">
-  <p class="creator-credit">Guig Music v2.6.2 · Criado por <b>Laércio Nascimento</b></p>
+  <p class="creator-credit">Guig Music v2.7.0 · Criado por <b>Laércio Nascimento</b></p>
 </footer>
 
 <nav class="bottom" aria-label="Navegação principal">
@@ -937,7 +955,8 @@ var DEFAULT_TEMPLATE = [
 function defaultState(){
   return {profile:{name:"",type:"Grupo",city:"",photo:""},events:[],quotes:[],musicians:[],
     theme:"",contract:{},contractLogo:"",receipt:{},template:DEFAULT_TEMPLATE,
-    savedContracts:[],currentSavedContractId:"",repertoires:[]};
+    savedContracts:[],currentSavedContractId:"",repertoires:[],
+    portfolio:{description:"",partyTypes:"",contactPhone:"",instagram:"",youtube:"",videos:[]}};
 }
 function load(){
   try{
@@ -950,6 +969,10 @@ function load(){
       return c && typeof c==="object" && !Array.isArray(c); });
     if(typeof s.currentSavedContractId !== "string") s.currentSavedContractId = "";
     if(!Array.isArray(s.musicians)) s.musicians = [];
+    if(!s.portfolio || typeof s.portfolio!=="object" || Array.isArray(s.portfolio)) s.portfolio = d.portfolio;
+    ["description","partyTypes","contactPhone","instagram","youtube"].forEach(function(k){
+      if(typeof s.portfolio[k]!=="string") s.portfolio[k] = s.portfolio[k]==null?"":String(s.portfolio[k]); });
+    if(!Array.isArray(s.portfolio.videos)) s.portfolio.videos = [];
     s.musicians.forEach(function(m){
       if(m && typeof m==="object")
         m.category = m.category==="Staff/Roadie" ? "Staff/Roadie" : "Músico";
@@ -997,7 +1020,7 @@ $("themeBtn").addEventListener("click", toggleTheme);
 $("themeBtn2").addEventListener("click", toggleTheme);
 
 /* ---------- navigation ---------- */
-var NAV_PARENT = {relatorios:"mais",musicos:"inicio",contrato:"mais",recibo:"mais",perfil:"mais",ajuda:"mais",repertorio:"mais"};
+var NAV_PARENT = {relatorios:"mais",musicos:"inicio",contrato:"mais",recibo:"mais",perfil:"mais",ajuda:"mais",repertorio:"mais",portfolio:"mais"};
 function showView(name){
   document.querySelectorAll(".view").forEach(function(v){ v.classList.toggle("active", v.id==="view-"+name); });
   var nav = NAV_PARENT[name] || name;
@@ -1398,7 +1421,7 @@ function renderReports(){
 function renderAll(){
   renderBrand(); renderHome(); renderAgenda(); renderFinance();
   renderQuotes(); renderMusicians(); renderReports(); renderRepertoire();
-  updateContract(); updateReceipt(); renderSavedContracts();
+  updateContract(); updateReceipt(); renderSavedContracts(); renderPortfolio();
 }
 ["agendaYear","agendaStatus","finYear","quoteFilter","repYear","repMonthFilter","repStatus","repPersonCategory","musicianCategoryFilter"].forEach(function(id){
   $(id).addEventListener("change", renderAll);
@@ -3959,6 +3982,7 @@ function validateBackup(parsed){
      (incoming.receipt !== undefined && !isPlainObject(incoming.receipt)) ||
      (incoming.template !== undefined && typeof incoming.template !== "string") ||
      (incoming.repertoires !== undefined && !Array.isArray(incoming.repertoires)) ||
+     (incoming.portfolio !== undefined && !isPlainObject(incoming.portfolio)) ||
      (incoming.theme !== undefined && typeof incoming.theme !== "string"))
     throw new Error("formato");
   ["events","quotes","musicians"].forEach(function(k){
@@ -3990,6 +4014,15 @@ function validateBackup(parsed){
     });
   });
   clean.repertoires = incoming.repertoires || [];
+  clean.portfolio = defaultState().portfolio;
+  if(isPlainObject(incoming.portfolio)){
+    ["description","partyTypes","contactPhone","instagram","youtube"].forEach(function(k){
+      clean.portfolio[k] = typeof incoming.portfolio[k]==="string" ? incoming.portfolio[k] : ""; });
+    clean.portfolio.videos = (Array.isArray(incoming.portfolio.videos)?incoming.portfolio.videos:[])
+      .filter(function(v){ return isPlainObject(v) && typeof v.id==="string" && v.id; })
+      .map(function(v){ return {id:v.id,name:String(v.name||"video.mp4"),
+        title:String(v.title||""),size:parseInt(v.size,10)||0,type:String(v.type||"video/mp4")}; });
+  }
   clean.theme = (incoming.theme==="dark" || incoming.theme==="light") ? incoming.theme : "";
   clean.contract = incoming.contract || {};
   clean.contractLogo = (typeof incoming.contractLogo==="string" &&
@@ -4056,7 +4089,8 @@ $("restoreFile").addEventListener("change", function(){
       "\n" + restored.events.length + " evento(s), " + restored.quotes.length +
       " orçamento(s), " + restored.musicians.length + " pessoa(s) da equipe e " +
       restored.savedContracts.length + " contrato(s) salvo(s) e " +
-      (restored.repertoires||[]).length + " repertório(s)." +
+      (restored.repertoires||[]).length + " repertório(s) e " +
+      ((restored.portfolio&&restored.portfolio.videos)||[]).length + " vídeo(s) do portfólio." +
       "\n\nOs dados atuais deste aparelho serão substituídos. Se quiser guardar os atuais, cancele e baixe um backup antes.",
       function(){
         var previous = state;
@@ -4096,6 +4130,152 @@ document.querySelectorAll("label.field").forEach(function(l){
 });
 
 
+
+
+/* ---------- portfólio para contratante (sem nuvem) ---------- */
+function ensurePortfolio(){
+  if(!state.portfolio || typeof state.portfolio!=="object" || Array.isArray(state.portfolio))
+    state.portfolio = defaultState().portfolio;
+  ["description","partyTypes","contactPhone","instagram","youtube"].forEach(function(k){
+    if(typeof state.portfolio[k]!=="string")
+      state.portfolio[k] = state.portfolio[k]==null?"":String(state.portfolio[k]); });
+  if(!Array.isArray(state.portfolio.videos)) state.portfolio.videos = [];
+  state.portfolio.videos = state.portfolio.videos.filter(function(v){
+    return v && typeof v==="object" && typeof v.id==="string" && v.id; });
+  return state.portfolio;
+}
+function portfolioUrl(v){
+  v = String(v||"").trim(); if(!v) return "";
+  if(/^@[\w.]+$/.test(v)) return "https://www.instagram.com/"+v.slice(1)+"/";
+  if(!/^https?:\/\//i.test(v)) v = "https://"+v;
+  try{ var u = new URL(v); return /^https?:$/.test(u.protocol) ? u.href : ""; }
+  catch(e){ return ""; }
+}
+function portfolioText(){
+  var pf = ensurePortfolio(), name = groupName() || "Nossa banda";
+  var lines = ["🎤 *"+name+"*"];
+  var sub = [state.profile.type,state.profile.city,pf.partyTypes].filter(Boolean).join(" · ");
+  if(sub) lines.push(sub);
+  if(pf.description) lines.push("",pf.description);
+  var yt = portfolioUrl(pf.youtube), ig = portfolioUrl(pf.instagram);
+  if(yt) lines.push("","▶️ *Vídeo no YouTube:*",yt);
+  if(ig) lines.push("","📷 *Instagram:*",ig);
+  if(pf.videos.length && !yt && !ig)
+    lines.push("","🎬 Tenho vídeo da banda para enviar por aqui.");
+  if(pf.contactPhone) lines.push("","💬 *Orçamento pelo WhatsApp:* "+pf.contactPhone);
+  lines.push("","Quer um orçamento? Me passa a data, a cidade e o tipo de festa que eu confirmo a disponibilidade.");
+  return lines.join("\n");
+}
+function renderPortfolio(){
+  var root = $("portfolioRoot"); if(!root) return;
+  var pf = ensurePortfolio();
+  var photo = state.profile.photo || "assets/icon-192.png";
+  var yt = portfolioUrl(pf.youtube), ig = portfolioUrl(pf.instagram);
+  var videos = pf.videos.map(function(v){
+    return '<div class="portfolio-item"><b>🎬 '+esc(v.title||v.name||"Vídeo da banda")+'</b>'+
+      '<p class="hint-text">'+esc(v.name||"")+(v.size?" · "+fmtSize(v.size):"")+'</p>'+
+      '<div id="portfolioVideo-'+esc(v.id)+'"></div>'+
+      '<div class="doc-actions">'+
+      '<button class="btn btn-soft" type="button" data-portfolio-play="'+esc(v.id)+'">▶ Assistir</button>'+
+      '<button class="btn btn-primary" type="button" data-portfolio-share="'+esc(v.id)+'">📤 Compartilhar vídeo</button>'+
+      '<button class="btn btn-danger" type="button" data-portfolio-delete="'+esc(v.id)+'">Excluir</button>'+
+      '</div></div>';
+  }).join("");
+  root.innerHTML =
+    '<div class="view-head"><div><h2>Portfólio para contratante</h2><p>Vídeo e links prontos para compartilhar</p></div></div>'+
+    '<div class="card"><div class="portfolio-cover"><img src="'+esc(photo)+'" alt="Foto ou logo da banda"><div>'+
+    '<h3>'+esc(groupName()||"Nome da banda")+'</h3><p class="hint-text">'+
+    esc([state.profile.type,state.profile.city,pf.partyTypes].filter(Boolean).join(" · ")||"Preencha o perfil e os tipos de festa")+'</p>'+
+    (pf.description?'<p style="margin-top:8px;line-height:1.5">'+esc(pf.description)+'</p>':"")+
+    '</div></div>'+
+    '<div class="portfolio-links">'+
+    (ig?'<a class="btn btn-soft" href="'+esc(ig)+'" target="_blank" rel="noopener">📷 Instagram</a>':"")+
+    (yt?'<a class="btn btn-soft" href="'+esc(yt)+'" target="_blank" rel="noopener">▶️ YouTube</a>':"")+
+    '</div>'+
+    '<div class="doc-actions">'+
+    '<button class="btn btn-primary" type="button" id="portfolioWhats">💬 Enviar no WhatsApp</button>'+
+    '<button class="btn btn-gold" type="button" id="portfolioCopy">📋 Copiar texto e links</button>'+
+    '</div><p class="hint-text">Sem nuvem: o WhatsApp recebe o texto com informações e links. Vídeo salvo no aparelho vai pelo botão <b>Compartilhar vídeo</b>.</p></div>'+
+    '<div class="card"><h3 style="margin-bottom:10px">Montar portfólio</h3><div class="form-grid">'+
+    '<label class="field full"><span>Apresentação da banda</span><textarea id="pfDescription" placeholder="Ex.: Pagode para casamento, aniversário, formatura e corporativo. Som incluso e repertório animado.">'+esc(pf.description)+'</textarea></label>'+
+    '<label class="field full"><span>Tipos de festa</span><input type="text" id="pfPartyTypes" value="'+esc(pf.partyTypes)+'" placeholder="Casamento · aniversário · formatura · corporativo"></label>'+
+    '<label class="field"><span>WhatsApp para orçamento</span><input type="tel" id="pfContactPhone" value="'+esc(pf.contactPhone)+'" placeholder="86 9 9999-9999"></label>'+
+    '<label class="field"><span>Link do Instagram</span><input type="url" id="pfInstagram" value="'+esc(pf.instagram)+'" placeholder="@suabanda ou link completo"></label>'+
+    '<label class="field full"><span>Link do YouTube</span><input type="url" id="pfYoutube" value="'+esc(pf.youtube)+'" placeholder="Cole o link do vídeo ou do canal"></label>'+
+    '</div><button class="btn btn-primary btn-block" type="button" id="portfolioSave" style="margin-top:12px">Salvar portfólio</button></div>'+
+    '<div class="card"><h3 style="margin-bottom:8px">Vídeos salvos</h3>'+
+    '<p class="hint-text">Adicione vídeo do aparelho para assistir e compartilhar. Ele fica só neste aparelho e entra no backup (que pode ficar bem maior). Vídeo grande pode demorar para enviar.</p>'+
+    '<label class="field full" style="margin-top:12px"><span>Adicionar vídeo do aparelho</span><input type="file" id="portfolioVideoFile" accept="video/*" multiple></label>'+
+    (videos || '<div class="empty" style="margin-top:12px"><span class="big-ic">🎬</span><strong>Nenhum vídeo salvo ainda</strong>Adicione um vídeo ou cole os links do YouTube e Instagram acima.</div>')+
+    '</div>';
+  $("portfolioSave").addEventListener("click",function(){
+    pf.description = $("pfDescription").value.trim();
+    pf.partyTypes = $("pfPartyTypes").value.trim();
+    pf.contactPhone = $("pfContactPhone").value.trim();
+    pf.instagram = $("pfInstagram").value.trim();
+    pf.youtube = $("pfYoutube").value.trim();
+    if(pf.instagram && !portfolioUrl(pf.instagram)){ toast("Confira o link do Instagram."); return; }
+    if(pf.youtube && !portfolioUrl(pf.youtube)){ toast("Confira o link do YouTube."); return; }
+    save(); renderPortfolio(); toast("Portfólio salvo ✓");
+  });
+  $("portfolioWhats").addEventListener("click",function(){ openWhats(portfolioText(),""); });
+  $("portfolioCopy").addEventListener("click",function(){ copyText(portfolioText()); });
+  $("portfolioVideoFile").addEventListener("change",function(){
+    var files = Array.prototype.slice.call(this.files||[]); this.value = "";
+    if(!files.length) return;
+    var chain = Promise.resolve(), added = 0;
+    files.forEach(function(file){
+      chain = chain.then(function(){
+        if(file.size > 200*1024*1024){ toast("Vídeo acima de 200 MB não foi adicionado: "+file.name); return; }
+        var id = "video-"+uid();
+        return mp3Put(id,file).then(function(){
+          pf.videos.push({id:id,name:file.name,title:file.name.replace(/\.[^.]+$/,""),
+            size:file.size,type:file.type||"video/mp4"}); added++;
+        });
+      });
+    });
+    chain.then(function(){ save(); renderPortfolio();
+      toast(added ? added+" vídeo(s) salvo(s) ✓" : "Nenhum vídeo foi adicionado."); })
+      .catch(function(){ toast("Não foi possível salvar o vídeo neste aparelho."); });
+  });
+  root.querySelectorAll("[data-portfolio-play]").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      var id = btn.getAttribute("data-portfolio-play"), box = $("portfolioVideo-"+id);
+      mp3Get(id).then(function(blob){
+        if(!blob){ toast("Vídeo não encontrado neste aparelho."); return; }
+        if(box._url) URL.revokeObjectURL(box._url);
+        box._url = URL.createObjectURL(blob);
+        box.innerHTML = '<video class="portfolio-video" controls playsinline src="'+box._url+'"></video>';
+      });
+    });
+  });
+  root.querySelectorAll("[data-portfolio-share]").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      var v = pf.videos.find(function(x){ return x.id===btn.getAttribute("data-portfolio-share"); });
+      if(!v) return;
+      mp3Get(v.id).then(function(blob){
+        if(!blob){ toast("Vídeo não encontrado neste aparelho."); return; }
+        var file = new File([blob],v.name||"video-banda.mp4",{type:v.type||blob.type||"video/mp4"});
+        if(navigator.canShare && navigator.canShare({files:[file]})){
+          navigator.share({files:[file],title:v.title||"Vídeo da banda",text:portfolioText()})
+            .catch(function(err){ if(!err || err.name!=="AbortError") toast("Não foi possível compartilhar o vídeo."); });
+        }else{
+          downloadBlob(file.name,blob);
+          toast("Vídeo baixado. Anexe o arquivo no WhatsApp.");
+        }
+      });
+    });
+  });
+  root.querySelectorAll("[data-portfolio-delete]").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      var id = btn.getAttribute("data-portfolio-delete");
+      confirmDelete("Excluir este vídeo do portfólio neste aparelho?",function(){
+        pf.videos = pf.videos.filter(function(v){ return v.id!==id; });
+        mp3Del(id); save(); renderPortfolio(); toast("Vídeo excluído.");
+      });
+    });
+  });
+}
 
 /* ---------- repertório: blocos, músicas, links, MP3, player ---------- */
 var repOpenId = "", repSearch = "", repFilter = "";
@@ -5104,8 +5284,8 @@ if ("serviceWorker" in navigator && (location.protocol === "https:" || location.
   navigator.serviceWorker.addEventListener("controllerchange", function(){
     // Versão nova assumiu: recarrega uma vez para sair do cache antigo.
     try{
-      if(tinhaControle && !sessionStorage.getItem("guig-sw-reload-2.6.2")){
-        sessionStorage.setItem("guig-sw-reload-2.6.2","1");
+      if(tinhaControle && !sessionStorage.getItem("guig-sw-reload-2.7.0")){
+        sessionStorage.setItem("guig-sw-reload-2.7.0","1");
         location.reload();
       }
     }catch(e){}

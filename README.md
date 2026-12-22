@@ -77,3 +77,10 @@ Pacote **acumulativo**: já leva cifra/partitura + blocos alinhados (v2.5.0) e t
 - Android: intent explícito para o **WhatsApp normal** (`com.whatsapp`, ação VIEW, texto com codificação estrita); o fallback deixou de ser `wa.me` — sem o normal instalado, abre a página dele na Play Store. Nunca o Business.
 - Atualização forçada: service worker registrado como `sw.js?v=2.6.2` sem cache HTTP, navegação sem cache HTTP, e a página recarrega uma vez quando a versão nova assume. Versão **v2.6.2** visível no rodapé para conferir.
 - Cache do service worker atualizado (`guig-music-v2.6.2-whatsapp-normal`).
+
+## Portfólio para contratante — v2.7.0
+
+- **Mais › Portfólio para contratante** (e ação rápida no Início): apresentação, tipos de festa, WhatsApp para orçamento, link do Instagram e link do YouTube.
+- **Enviar no WhatsApp** manda texto com informações da banda e links; **Copiar texto e links** copia para colar onde quiser.
+- Vídeos do aparelho ficam salvos neste navegador, podem ser assistidos, compartilhados como arquivo e excluídos; entram no backup, que pode ficar bem maior. Sem login/nuvem, não há página pública da banda.
+- Versão **v2.7.0** visível no rodapé; cache `guig-music-v2.7.0-portfolio`.
