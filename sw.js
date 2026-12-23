@@ -1,4 +1,4 @@
-const CACHE = "guig-music-v2.9.0-orcamentos-relatorios";
+const CACHE = "guig-music-v2.9.1-relatorio-periodo";
 const CORE = ["./", "./index.html", "./assets/manifest.webmanifest", "./assets/icon-192.png", "./assets/icon-512.png", "./assets/apple-touch-icon.png"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(CORE.map(u => new Request(u, {cache:"reload"})))).then(() => self.skipWaiting()));

@@ -99,3 +99,9 @@ Pacote **acumulativo**: já leva cifra/partitura + blocos alinhados (v2.5.0) e t
 - Orçamentos ganham filtro por ano (todos os anos ou ano específico, inclusive futuros como 2027), próximos primeiro e resumo com quantidade/total. Ao salvar evento/orçamento de ano futuro, agenda, financeiro, relatórios e orçamentos apontam para aquele ano.
 - Relatórios ganham relatório em tela por tipo (eventos, orçamentos, financeiro, equipe e despesas), com filtro de ano/mês/status, e exportação por WhatsApp, PDF, Excel (XLS), CSV e copiar.
 - Versão **v2.9.0** visível no rodapé; cache `guig-music-v2.9.0-orcamentos-relatorios`. Mesma chave de armazenamento; backup inalterado e compatível.
+
+## Relatório por período personalizado — v2.9.1
+
+- Relatórios ganham **data inicial e data final** e botão **Emitir relatório na tela**. Com o período preenchido, ele vale no lugar do ano/mês em todos os tipos (eventos, orçamentos, financeiro, equipe e despesas) e nos quadros por mês, por pessoa, despesas por categoria e por contratante; ano, mês e status continuam disponíveis, e o status segue filtrando.
+- Exportações por WhatsApp, PDF, Excel (XLS), CSV e copiar usam o mesmo período, com o intervalo no título do relatório. Botão **Limpar período** volta para ano/mês.
+- Versão **v2.9.1** visível no rodapé; cache `guig-music-v2.9.1-relatorio-periodo`. Mesma chave de armazenamento; backup inalterado e compatível.

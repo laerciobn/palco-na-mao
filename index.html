@@ -578,7 +578,7 @@ details.faq-item .faq-a p:last-child{margin-bottom:0}
       <button class="menu-item" type="button" data-goto="perfil"><span class="ic">👤</span><span><b>Perfil e dados</b><small>Nome da banda, foto, tema, backup e apagar dados</small></span><span class="chev">›</span></button>
     </div>
     <div class="notice" style="margin-top:16px"><span>📱</span><span><b>Atalho na tela inicial:</b> no iPhone, toque em Compartilhar no Safari e depois em “Adicionar à Tela de Início”; no Android, abra o menu do Chrome e toque em “Adicionar à tela inicial”. Abre como aplicativo, com nome e logo do Guig Music.</span></div>
-    <p class="creator-credit">Guig Music v2.9.0 · Criado por <b>Laércio Nascimento</b></p>
+    <p class="creator-credit">Guig Music v2.9.1 · Criado por <b>Laércio Nascimento</b></p>
   </section>
 
   <!-- RELATÓRIOS -->
@@ -601,6 +601,14 @@ details.faq-item .faq-a p:last-child{margin-bottom:0}
         <option>Confirmado</option><option>Realizado</option><option>Orçamento</option><option>Cancelado</option>
       </select>
     </div>
+    <div class="filters" aria-label="Período personalizado do relatório">
+      <label class="field" style="flex:1 1 150px;margin:0"><span>Data inicial</span><input type="date" id="repDateFrom" aria-label="Data inicial do período"></label>
+      <label class="field" style="flex:1 1 150px;margin:0"><span>Data final</span><input type="date" id="repDateTo" aria-label="Data final do período"></label>
+    </div>
+    <div class="filters">
+      <button class="btn btn-primary" type="button" id="repEmit" style="flex:1 1 180px">📊 Emitir relatório na tela</button>
+      <button class="btn btn-soft" type="button" id="repClearPeriod" style="flex:1 1 140px">Limpar período</button>
+    </div>
     <div class="filters">
       <select id="repType" aria-label="Tipo do relatório">
         <option value="eventos">Relatório: Eventos</option>
@@ -619,7 +627,7 @@ details.faq-item .faq-a p:last-child{margin-bottom:0}
         <button class="btn btn-soft" type="button" id="repExportCsv">📋 CSV</button>
         <button class="btn btn-soft" type="button" id="repExportCopy">Copiar</button>
       </div>
-      <p class="hint-text" style="margin-top:8px">Use ano, mês e status acima — inclusive anos futuros, como 2027. Em <b>Orçamentos</b>, o status filtra a etiqueta (Orçamento, Aprovado, Contrato fechado, Confirmado); deixe em “Confirmados + realizados” para ver todas.</p>
+      <p class="hint-text" style="margin-top:8px">Escolha ano/mês ou informe <b>data inicial e data final</b> e toque em <b>Emitir relatório na tela</b>. Com o período preenchido, ele vale no lugar do ano/mês; o status continua valendo — inclusive anos futuros, como 2027. Em <b>Orçamentos</b>, o status filtra a etiqueta (Orçamento, Aprovado, Contrato fechado, Confirmado); deixe em “Confirmados + realizados” para ver todas.</p>
     </div>
     <div class="card"><h3 style="margin-bottom:6px">Por mês</h3><div id="repMonth"></div></div>
     <div class="card"><h3 style="margin-bottom:6px">Por músico e staff/roadie</h3>
@@ -893,7 +901,7 @@ details.faq-item .faq-a p:last-child{margin-bottom:0}
       <h3 class="section-title">Dinheiro e documentos</h3>
       <details class="faq-item" data-keys="pix chave copiar pagar musico staff cadastro"><summary>Onde cadastro e copio a chave Pix da equipe?</summary><div class="faq-a"><p>No cadastro da pessoa (<b>Mais › Músicos e equipe</b>), preencha o campo <b>Chave Pix</b> — CPF, celular, e-mail ou chave aleatória.</p><p>Depois, o botão <b>Copiar Pix</b> aparece na lista da equipe e no relatório por pessoa. Cole no app do banco e <b>confira o nome</b> antes de pagar.</p><p>A chave Pix <b>não vai</b> na agenda nem na imagem mandadas para a equipe.</p></div></details>
       <details class="faq-item" data-keys="financeiro saldo bruto som despesas a receber sinal calculo dinheiro"><summary>Como o Financeiro e o Saldo são calculados?</summary><div class="faq-a"><p>Na tela <b>Finanças</b>, escolha o ano. Entram os eventos <b>Confirmados</b> e <b>Realizados</b> daquele ano:</p><p><b>Saldo = Bruto</b> (soma dos cachês) <b>− Som − Despesas dos shows − cachês da equipe marcada − Despesas separadas</b> (gastos avulsos da aba <b>Despesas</b>). Quem foi retirado da festa não entra. Despesa que repete todo mês entra no saldo de cada mês; meses futuros são previstos.</p><p>No <b>Início</b>, <b>A receber</b> é o que falta dos próximos eventos (cachê menos o sinal já recebido). O sinal não é somado de novo no Saldo.</p></div></details>
-      <details class="faq-item" data-keys="relatorio musico staff pessoa quanto ganhou total periodo copiar resumo"><summary>Como vejo quanto cada músico ou staff ganhou?</summary><div class="faq-a"><p>Em <b>Mais › Relatórios</b>, escolha ano (inclusive futuro, como 2027), mês (ou ano todo), status e o tipo do relatório (eventos, orçamentos, financeiro, equipe ou despesas). O relatório aparece em tela e dá para exportar por <b>WhatsApp, PDF, Excel (XLS) e CSV</b>. Para cada pessoa, escolha ano, mês e status. No quadro <b>Por músico e staff/roadie</b> aparece, para cada pessoa: número de festas, média por festa, detalhe festa a festa e total no período.</p><p>Só conta a festa em que a pessoa ficou <b>marcada</b>, com o cachê daquela festa. Use <b>Copiar resumo</b> para colar no WhatsApp e o filtro para ver só músicos ou só staff/roadie.</p></div></details>
+      <details class="faq-item" data-keys="relatorio musico staff pessoa quanto ganhou total periodo copiar resumo"><summary>Como vejo quanto cada músico ou staff ganhou?</summary><div class="faq-a"><p>Em <b>Mais › Relatórios</b>, escolha ano (inclusive futuro, como 2027) e mês (ou ano todo), ou informe data inicial e data final do período e toque em Emitir relatório na tela; escolha também status e o tipo do relatório (eventos, orçamentos, financeiro, equipe ou despesas). O relatório aparece em tela e dá para exportar por <b>WhatsApp, PDF, Excel (XLS) e CSV</b>. Para cada pessoa, escolha ano, mês e status. No quadro <b>Por músico e staff/roadie</b> aparece, para cada pessoa: número de festas, média por festa, detalhe festa a festa e total no período.</p><p>Só conta a festa em que a pessoa ficou <b>marcada</b>, com o cachê daquela festa. Use <b>Copiar resumo</b> para colar no WhatsApp e o filtro para ver só músicos ou só staff/roadie.</p></div></details>
       <details class="faq-item" data-keys="orcamento contratante etiqueta aprovado contrato fechado virar evento preco"><summary>Como uso Orçamentos e transformo em festa ou contrato?</summary><div class="faq-a"><p>Em <b>Orçamentos › + Novo</b>, cadastre quem pediu preço, telefone, data, local e valores. Acompanhe pela etiqueta: <b>Orçamento → Aprovado → Contrato fechado</b>.</p><p>No orçamento, <b>WhatsApp</b> manda o texto pronto, <b>Virar evento</b> joga tudo para a agenda e <b>Contrato</b> já preenche o contrato com os dados. Confira antes de enviar.</p></div></details>
       <details class="faq-item" data-keys="contrato pdf gerar baixar compartilhar salvar modelo assinatura"><summary>Como gero o contrato em PDF?</summary><div class="faq-a"><p>Em <b>Mais › Contrato</b>, preencha os campos e confira a pré-visualização. Toque em <b>Baixar PDF</b> ou <b>Compartilhar PDF</b> para mandar no WhatsApp ou e-mail.</p><p>Toque em <b>Salvar contrato</b> para guardar e reabrir depois. O modelo é editável em <b>Editar o modelo do contrato</b>; a logo vem do perfil ou da logomarca que você enviar ali.</p></div></details>
       <details class="faq-item" data-keys="recibo pdf sinal restante total extenso baixar compartilhar"><summary>Como gero o recibo em PDF?</summary><div class="faq-a"><p>Em <b>Mais › Recibo</b>, preencha quem pagou, o valor, o tipo (<b>Sinal</b>, <b>Restante</b> ou <b>Total</b>), a forma de pagamento e o referente.</p><p>O valor por extenso sai sozinho. Toque em <b>Baixar PDF</b> ou <b>Compartilhar PDF</b>. Também dá para copiar o texto ou enviar no WhatsApp.</p></div></details>
@@ -1475,18 +1483,35 @@ function repRows(rows, emptyText){
       (r.subAmt? "<small>"+esc(r.subAmt)+"</small>":"")+"</div></div>";
   }).join("");
 }
+function repCustomRange(){
+  var aEl=$("repDateFrom"), bEl=$("repDateTo");
+  var a=aEl?aEl.value:"", b=bEl?bEl.value:"";
+  if(!isValidISODate(a)||!isValidISODate(b)) return null;
+  if(a>b){ var t=a; a=b; b=t; }
+  return {from:a,to:b,label:fmtDate(a)+" a "+fmtDate(b)};
+}
+function repInPeriod(d,y,mo,range){
+  if(!d) return false;
+  if(range) return d>=range.from && d<=range.to;
+  return d.slice(0,4)===y && (!mo || d.slice(5,7)===mo);
+}
+function repRangeBounds(y,mo,range){
+  if(range) return range;
+  return {from:y+"-"+(mo||"01")+"-01",
+    to:mo?makeISO(+y,+mo,daysInMonth(+y,+mo)):y+"-12-31"};
+}
 function renderReports(){
   fillYears($("repYear"), true);
   var y = $("repYear").value, st = $("repStatus").value;
   var mo = $("repMonthFilter") ? $("repMonthFilter").value : "";
+  var range = repCustomRange();
   var list = state.events.filter(function(e){
-    if(!e.date || e.date.slice(0,4)!==y) return false;
-    if(mo && e.date.slice(5,7)!==mo) return false;
+    if(!repInPeriod(e.date,y,mo,range)) return false;
     return st ? e.status===st : (e.status==="Confirmado"||e.status==="Realizado");
   });
   var byMonth = {}, byClient = {}, byMusician = {}, byExpense = {};
   list.forEach(function(e){
-    var m = parseInt(e.date.slice(5,7),10)-1;
+    var m = e.date.slice(0,7);
     byMonth[m] = byMonth[m] || {count:0, bruto:0, net:0};
     byMonth[m].count++; byMonth[m].bruto += num(e.cache); byMonth[m].net += evNet(e);
     var c = e.contratante || "(sem contratante)";
@@ -1518,26 +1543,25 @@ function renderReports(){
   });
   if(!st){
     /* despesas separadas entram no saldo do mês e no gráfico por categoria */
-    var sepFrom = y+"-"+(mo||"01")+"-01";
-    var sepTo = mo ? makeISO(+y,+mo,daysInMonth(+y,+mo)) : y+"-12-31";
-    expenseOccurrences(sepFrom,sepTo).filter(function(o){ return !o.projected; })
+    var sepBounds = repRangeBounds(y,mo,range);
+    expenseOccurrences(sepBounds.from,sepBounds.to).filter(function(o){ return !o.projected; })
     .forEach(function(o){
-      var mm = parseInt(o.date.slice(5,7),10)-1;
+      var mm = o.date.slice(0,7);
       byMonth[mm] = byMonth[mm] || {count:0, bruto:0, net:0};
       byMonth[mm].net -= o.value;
       byExpense[o.category] = byExpense[o.category] || {count:0,total:0};
       byExpense[o.category].count++; byExpense[o.category].total += o.value;
     });
   }
-  $("repMonth").innerHTML = repRows(Object.keys(byMonth).sort(function(a,b){return a-b;}).map(function(m){
+  $("repMonth").innerHTML = repRows(Object.keys(byMonth).sort().map(function(m){
     var r = byMonth[m];
-    return {name:MONTHS_FULL[m], sub:r.count+(r.count===1?" evento":" eventos")+" · bruto "+money(r.bruto),
+    return {name:MONTHS_FULL[parseInt(m.slice(5,7),10)-1]+(range?" de "+m.slice(0,4):""), sub:r.count+(r.count===1?" evento":" eventos")+" · bruto "+money(r.bruto),
       value:r.net, subAmt:"saldo"};
   }), "Nenhum evento neste ano com esse filtro.");
   var catFilter = $("repPersonCategory") ? $("repPersonCategory").value : "";
   var people = Object.keys(byMusician).map(function(k){return byMusician[k];})
     .filter(function(r){ return !catFilter || r.category===catFilter; });
-  var periodLabel = (mo ? MONTHS_FULL[parseInt(mo,10)-1]+" de " : "Ano de ") + y;
+  var periodLabel = range ? range.label : (mo ? MONTHS_FULL[parseInt(mo,10)-1]+" de " : "Ano de ") + y;
   var repTextLines = ["Relatório por músico e staff/roadie — "+periodLabel];
   if(!people.length){
     $("repMusician").innerHTML = repRows([], catFilter
@@ -1594,17 +1618,19 @@ function repPeriodLabel(y,mo){ return (mo?MONTHS_FULL[parseInt(mo,10)-1]+" de ":
 function buildGeneralReport(){
   var y=$("repYear").value, mo=$("repMonthFilter").value, st=$("repStatus").value;
   var type=$("repType")?$("repType").value:"eventos";
-  var inPeriod=function(d){ return d && d.slice(0,4)===y && (!mo || d.slice(5,7)===mo); };
+  var range=repCustomRange();
+  var periodLabel=range?range.label:repPeriodLabel(y,mo);
+  var inPeriod=function(d){ return repInPeriod(d,y,mo,range); };
   var rows=[], title="", total=0;
   if(type==="orcamentos"){
-    title="Orçamentos — "+repPeriodLabel(y,mo);
+    title="Orçamentos — "+periodLabel;
     rows=sortedEvents(state.quotes.filter(function(q){
       return inPeriod(q.date) && (!st || st==="Confirmado" && q.status==="Confirmado" || q.status===st);
     })).map(function(q){ total+=num(q.cache); return [fmtDate(q.date),q.contratante||"",q.type||"",q.local||"",q.status||"Orçamento",num(q.cache),num(q.sinal),num(q.cache)-num(q.sinal)]; });
     return {title:title,headers:["Data","Contratante","Tipo","Local","Etiqueta","Cachê","Sinal","Restante"],rows:rows,totalLabel:"Total em orçamentos",total:total,moneyCols:[5,6,7]};
   }
   if(type==="equipe"){
-    title="Equipe — "+repPeriodLabel(y,mo);
+    title="Equipe — "+periodLabel;
     var by={};
     state.events.filter(function(e){return inPeriod(e.date)&&(st?e.status===st:(e.status==="Confirmado"||e.status==="Realizado"));})
     .forEach(function(e){ eventEntries(e).forEach(function(en){
@@ -1614,12 +1640,12 @@ function buildGeneralReport(){
     return {title:title,headers:["Nome","Categoria","Instrumento/Função","Festas","Total cachês"],rows:rows,totalLabel:"Total da equipe",total:total,moneyCols:[4]};
   }
   if(type==="despesas"){
-    title="Despesas — "+repPeriodLabel(y,mo);
+    title="Despesas — "+periodLabel;
     state.events.filter(function(e){return inPeriod(e.date)&&(st?e.status===st:(e.status==="Confirmado"||e.status==="Realizado"));})
     .forEach(function(e){ expenseEntries(e).forEach(function(en){total+=en.value;rows.push([fmtDate(e.date),en.category,en.description||"",e.contratante||"Show",en.value]);});
       if(num(e.despesas)){total+=num(e.despesas);rows.push([fmtDate(e.date),"Outras / sem detalhe","",e.contratante||"Show",num(e.despesas)]);} });
-    if(!st){ var from=y+"-"+(mo||"01")+"-01", to=mo?makeISO(+y,+mo,daysInMonth(+y,+mo)):y+"-12-31";
-      expenseOccurrences(from,to).filter(function(o){return !o.projected;}).forEach(function(o){
+    if(!st){ var bounds=repRangeBounds(y,mo,range);
+      expenseOccurrences(bounds.from,bounds.to).filter(function(o){return !o.projected;}).forEach(function(o){
         total+=o.value;rows.push([fmtDate(o.date),o.category,o.description||"","Despesa separada",o.value]); }); }
     rows.sort(function(a,b){return a[0]<b[0]?-1:1;});
     return {title:title,headers:["Data","Categoria","Descrição","Origem","Valor"],rows:rows,totalLabel:"Total em despesas",total:total,moneyCols:[4]};
@@ -1627,16 +1653,16 @@ function buildGeneralReport(){
   var evs=sortedEvents(state.events.filter(function(e){
     return inPeriod(e.date)&&(st?e.status===st:(e.status==="Confirmado"||e.status==="Realizado")); }));
   if(type==="financeiro"){
-    title="Financeiro — "+repPeriodLabel(y,mo);
+    title="Financeiro — "+periodLabel;
     rows=evs.map(function(e){var net=evNet(e);total+=net;
       return [fmtDate(e.date),e.contratante||e.type||"Evento",e.status,num(e.cache),num(e.som),evDespesas(e),feesTotal(e),net];});
-    if(!st){ var from2=y+"-"+(mo||"01")+"-01", to2=mo?makeISO(+y,+mo,daysInMonth(+y,+mo)):y+"-12-31";
-      var sep=expenseOccurrences(from2,to2).filter(function(o){return !o.projected;})
+    if(!st){ var bounds2=repRangeBounds(y,mo,range);
+      var sep=expenseOccurrences(bounds2.from,bounds2.to).filter(function(o){return !o.projected;})
         .reduce(function(a,o){return a+o.value;},0);
       if(sep){rows.push(["","Despesas separadas","","","","","",-sep]);total-=sep;} }
     return {title:title,headers:["Data","Evento","Status","Bruto","Som","Despesas","Equipe","Saldo"],rows:rows,totalLabel:"Saldo do período",total:total,moneyCols:[3,4,5,6,7]};
   }
-  title="Eventos — "+repPeriodLabel(y,mo);
+  title="Eventos — "+periodLabel;
   rows=evs.map(function(e){total+=num(e.cache);
     return [fmtDate(e.date),e.time||"",e.contratante||"",e.type||"",e.local||"",e.status,num(e.cache),num(e.sinal),num(e.cache)-num(e.sinal)];});
   return {title:title,headers:["Data","Hora","Contratante","Tipo","Local","Status","Cachê","Sinal","Restante"],rows:rows,totalLabel:"Total bruto",total:total,moneyCols:[6,7,8]};
@@ -1644,7 +1670,7 @@ function buildGeneralReport(){
 function renderGeneralReport(){
   var r=buildGeneralReport(); window.__repGeneral=r;
   $("repGeneralTitle").textContent=r.title;
-  if(!r.rows.length){ $("repGeneral").innerHTML='<p class="hint-text" style="padding:10px 0">Nada neste período com esse filtro. Confira ano/mês/status — anos futuros aparecem no seletor.</p>'; return; }
+  if(!r.rows.length){ $("repGeneral").innerHTML='<p class="hint-text" style="padding:10px 0">Nada neste período com esse filtro. Confira período/ano/mês/status — anos futuros aparecem no seletor.</p>'; return; }
   $("repGeneral").innerHTML='<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:14px"><thead><tr>'+
     r.headers.map(function(h){return '<th style="text-align:left;padding:8px 6px;border-bottom:2px solid var(--border,#ddd)">'+esc(h)+'</th>';}).join("")+
     '</tr></thead><tbody>'+r.rows.map(function(row){return '<tr>'+row.map(function(c,i){
@@ -1814,8 +1840,23 @@ function renderAll(){
   renderQuotes(); renderMusicians(); renderReports(); renderRepertoire();
   updateContract(); updateReceipt(); renderSavedContracts(); renderPortfolio();
 }
-["agendaYear","agendaStatus","finYear","quoteYear","quoteFilter","repYear","repMonthFilter","repStatus","repType","repPersonCategory","musicianCategoryFilter"].forEach(function(id){
+["agendaYear","agendaStatus","finYear","quoteYear","quoteFilter","repYear","repMonthFilter","repStatus","repType","repPersonCategory","musicianCategoryFilter","repDateFrom","repDateTo"].forEach(function(id){
   $(id).addEventListener("change", renderAll);
+});
+if($("repEmit")) $("repEmit").addEventListener("click", function(){
+  var a=$("repDateFrom").value, b=$("repDateTo").value;
+  if((a&&!b)||(!a&&b)){
+    toast("Preencha a data inicial e a data final do período");
+    $(a?"repDateTo":"repDateFrom").focus(); return;
+  }
+  renderReports();
+  var title=$("repGeneralTitle");
+  if(title&&title.scrollIntoView) title.scrollIntoView({behavior:"smooth",block:"start"});
+  toast("Relatório emitido na tela ✓");
+});
+if($("repClearPeriod")) $("repClearPeriod").addEventListener("click", function(){
+  $("repDateFrom").value=""; $("repDateTo").value=""; renderReports();
+  toast("Período limpo — voltando para ano/mês");
 });
 $("quoteSearch").addEventListener("input", renderQuotes);
 [["repExportWhats","whats"],["repExportPdf","pdf"],["repExportXls","xls"],["repExportCsv","csv"],["repExportCopy","copy"]].forEach(function(pair){
