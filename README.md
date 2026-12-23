@@ -4,6 +4,12 @@ Versão web completa e vazia do **Guig Music**. Cada usuário preenche os própr
 
 Criado por **Laércio Nascimento** · Suporte no WhatsApp: **86 9 9998 9999**
 
+## Correção v2.9.2 — orçamento futuro visível
+
+- Orçamento de ano futuro aparece em Orçamentos, Agenda, Financeiro (sem entrar no saldo) e Relatórios por período, inclusive no tipo Eventos com origem “Orçamento”.
+- Aviso na tela de relatórios para conferir tipo/status/período; relatório vazio mostra quantos orçamentos/eventos existem no período.
+- Correção de cache: service worker registrado como `sw.js?v=2.9.2`, para sair da v2.8.0 presa no atalho.
+
 ## Atualizar no repositório atual (recomendado)
 
 1. Descompacte o ZIP.

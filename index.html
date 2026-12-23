@@ -511,7 +511,7 @@ details.faq-item .faq-a p:last-child{margin-bottom:0}
         <option>Confirmado</option><option>Orçamento</option><option>Realizado</option><option>Cancelado</option>
       </select>
     </div>
-    <div id="agendaList"></div>
+    <p class="hint-text" id="agendaQuoteNotice" style="margin:0 0 10px"></p><div id="agendaList"></div>
     <h3 class="section-title">Compartilhar agenda</h3>
     <div class="doc-actions" style="margin-top:0">
       <button class="btn btn-gold" type="button" id="imgWeekBtn">🖼️ Imagem da semana</button>
@@ -544,6 +544,9 @@ details.faq-item .faq-a p:last-child{margin-bottom:0}
     <div class="card fin-break" style="margin-top:14px"><h3 style="margin-bottom:6px" id="finBreakTitle">Resumo do ano</h3><div id="finBreakdown"></div><p class="hint-text" style="margin-top:8px">Despesa de show continua lançada dentro do show. Aqui entram só os gastos avulsos da aba <b>Despesas</b>; os que repetem todo mês entram no saldo mês a mês, mês a mês.</p></div>
     <h3 class="section-title" id="finListTitle">Eventos do ano</h3>
     <div id="finList"></div>
+    <h3 class="section-title" id="finQuotesTitle">Orçamentos do ano</h3>
+    <p class="hint-text" style="margin:0 0 10px">Orçamentos aparecem aqui para acompanhamento, mas <b>não entram no saldo</b> até virarem evento confirmado.</p>
+    <div id="finQuotes"></div>
   </section>
 
   <!-- ORÇAMENTOS -->
@@ -560,7 +563,7 @@ details.faq-item .faq-a p:last-child{margin-bottom:0}
       </select>
       <input type="text" id="quoteSearch" placeholder="Buscar contratante…" aria-label="Buscar contratante">
     </div>
-    <p class="hint-text" id="quoteSummary" style="margin:0 0 10px"></p><div id="quoteList"></div>
+    <p class="hint-text" id="quoteSummary" style="margin:0 0 10px"></p><div id="quoteNotice"></div><div id="quoteList"></div>
   </section>
 
   <!-- MAIS -->
@@ -578,7 +581,7 @@ details.faq-item .faq-a p:last-child{margin-bottom:0}
       <button class="menu-item" type="button" data-goto="perfil"><span class="ic">👤</span><span><b>Perfil e dados</b><small>Nome da banda, foto, tema, backup e apagar dados</small></span><span class="chev">›</span></button>
     </div>
     <div class="notice" style="margin-top:16px"><span>📱</span><span><b>Atalho na tela inicial:</b> no iPhone, toque em Compartilhar no Safari e depois em “Adicionar à Tela de Início”; no Android, abra o menu do Chrome e toque em “Adicionar à tela inicial”. Abre como aplicativo, com nome e logo do Guig Music.</span></div>
-    <p class="creator-credit">Guig Music v2.9.1 · Criado por <b>Laércio Nascimento</b></p>
+    <p class="creator-credit">Guig Music v2.9.2 · Criado por <b>Laércio Nascimento</b></p>
   </section>
 
   <!-- RELATÓRIOS -->
@@ -597,8 +600,8 @@ details.faq-item .faq-a p:last-child{margin-bottom:0}
         <option value="11">Novembro</option><option value="12">Dezembro</option>
       </select>
       <select id="repStatus" aria-label="Status do relatório">
-        <option value="">Confirmados + realizados</option>
-        <option>Confirmado</option><option>Realizado</option><option>Orçamento</option><option>Cancelado</option>
+        <option value="">Todos: eventos confirmados/realizados + orçamentos</option>
+        <option>Confirmado</option><option>Realizado</option><option>Orçamento</option><option>Aprovado</option><option>Contrato fechado</option><option>Cancelado</option>
       </select>
     </div>
     <div class="filters" aria-label="Período personalizado do relatório">
@@ -618,6 +621,7 @@ details.faq-item .faq-a p:last-child{margin-bottom:0}
         <option value="despesas">Relatório: Despesas</option>
       </select>
     </div>
+    <div class="notice" id="repTypeNotice" style="margin-bottom:12px"><span>⚠️</span><span id="repTypeNoticeText">Confira o <b>tipo do relatório</b>: orçamento gravado aparece em <b>Orçamentos</b> e também em <b>Eventos</b> com a origem “Orçamento”. Se não aparecer, limpe status/período ou troque o tipo.</span></div>
     <div class="card"><h3 style="margin-bottom:6px" id="repGeneralTitle">Relatório em tela</h3>
       <div id="repGeneral"></div>
       <div class="doc-actions">
@@ -627,7 +631,7 @@ details.faq-item .faq-a p:last-child{margin-bottom:0}
         <button class="btn btn-soft" type="button" id="repExportCsv">📋 CSV</button>
         <button class="btn btn-soft" type="button" id="repExportCopy">Copiar</button>
       </div>
-      <p class="hint-text" style="margin-top:8px">Escolha ano/mês ou informe <b>data inicial e data final</b> e toque em <b>Emitir relatório na tela</b>. Com o período preenchido, ele vale no lugar do ano/mês; o status continua valendo — inclusive anos futuros, como 2027. Em <b>Orçamentos</b>, o status filtra a etiqueta (Orçamento, Aprovado, Contrato fechado, Confirmado); deixe em “Confirmados + realizados” para ver todas.</p>
+      <p class="hint-text" style="margin-top:8px">Escolha ano/mês ou informe <b>data inicial e data final</b> e toque em <b>Emitir relatório na tela</b>. Com o período preenchido, ele vale no lugar do ano/mês; o status continua valendo — inclusive anos futuros, como 2027. Em <b>Orçamentos</b>, o status filtra a etiqueta (Orçamento, Aprovado, Contrato fechado, Confirmado); deixe o status em “Todos” para ver todas; em Eventos, orçamentos entram identificados na coluna Origem.</p>
     </div>
     <div class="card"><h3 style="margin-bottom:6px">Por mês</h3><div id="repMonth"></div></div>
     <div class="card"><h3 style="margin-bottom:6px">Por músico e staff/roadie</h3>
@@ -929,12 +933,12 @@ details.faq-item .faq-a p:last-child{margin-bottom:0}
       <p class="hint-text">Chame o suporte no WhatsApp e conte o que você tentou fazer e em qual tela travou. Não mande senha, CPF/CNPJ, chave Pix nem contrato de cliente.</p>
       <a class="btn btn-primary btn-block" style="margin-top:14px" href="https://wa.me/5586999989999?text=Ol%C3%A1!%20Preciso%20de%20ajuda%20no%20Guig%20Music.%20Minha%20d%C3%BAvida%20%C3%A9%3A%20" target="_blank" rel="noopener">💬 Suporte no WhatsApp · 86 9 9998 9999</a>
     </div>
-    <p class="creator-credit">Guig Music v2.8.0 · Criado por <b>Laércio Nascimento</b></p>
+    <p class="creator-credit">Guig Music v2.9.2 · Criado por <b>Laércio Nascimento</b></p>
   </section>
 </main>
 
 <footer class="creator-footer wrap">
-  <p class="creator-credit">Guig Music v2.8.0 · Criado por <b>Laércio Nascimento</b></p>
+  <p class="creator-credit">Guig Music v2.9.2 · Criado por <b>Laércio Nascimento</b></p>
 </footer>
 
 <nav class="bottom" aria-label="Navegação principal">
@@ -1031,6 +1035,24 @@ function defaultState(){
     savedContracts:[],currentSavedContractId:"",repertoires:[],expenses:[],
     portfolio:{description:"",partyTypes:"",contactPhone:"",instagram:"",youtube:"",videos:[]}};
 }
+function normalizeDateValue(v){
+  var t=String(v==null?"":v).trim();
+  if(isValidISODate(t)) return t;
+  var m=t.match(/^(\d{1,2})[\/-](\d{1,2})[\/-](\d{4})$/);
+  if(m){ var iso=m[3]+"-"+m[2].padStart(2,"0")+"-"+m[1].padStart(2,"0"); return isValidISODate(iso)?iso:t; }
+  m=t.match(/^(\d{4})\/(\d{1,2})\/(\d{1,2})$/);
+  if(m){ var iso2=m[1]+"-"+m[2].padStart(2,"0")+"-"+m[3].padStart(2,"0"); return isValidISODate(iso2)?iso2:t; }
+  return t;
+}
+function normalizeDatedItems(list, defaultStatus){
+  if(!Array.isArray(list)) return [];
+  return list.filter(function(it){ return it && typeof it==="object" && !Array.isArray(it); })
+    .map(function(it){
+      it.date=normalizeDateValue(it.date);
+      it.status=String(it.status||defaultStatus).trim()||defaultStatus;
+      return it;
+    });
+}
 function load(){
   try{
     var raw = localStorage.getItem(KEY);
@@ -1048,6 +1070,8 @@ function load(){
     ["description","partyTypes","contactPhone","instagram","youtube"].forEach(function(k){
       if(typeof s.portfolio[k]!=="string") s.portfolio[k] = s.portfolio[k]==null?"":String(s.portfolio[k]); });
     if(!Array.isArray(s.portfolio.videos)) s.portfolio.videos = [];
+    s.events=normalizeDatedItems(s.events,"Confirmado");
+    s.quotes=normalizeDatedItems(s.quotes,"Orçamento");
     s.musicians.forEach(function(m){
       if(m && typeof m==="object")
         m.category = m.category==="Staff/Roadie" ? "Staff/Roadie" : "Músico";
@@ -1349,15 +1373,41 @@ function renderHome(){
     ? upcoming.slice(0,3).map(function(e){ return eventCard(e,false); }).join("")
     : emptyBox("🎤","Nenhum show por aqui ainda","Toque em Novo evento e monte sua agenda.","Novo evento","event");
 }
+function quoteAgendaCard(it, context){
+  var meta=[it.date?fmtDate(it.date):"data a definir",it.time?"às "+it.time:"",it.local,it.type].filter(Boolean).join(" · ");
+  return '<article class="item"><div class="item-top">'+dateBadge(it.date)+
+    '<div class="item-main"><h3>'+esc(it.contratante||"Contratante")+'</h3><p class="meta">'+esc(meta)+'</p>'+
+    '<span class="chip chip-warn">Orçamento</span> '+statusChip(it.status||"Orçamento")+'</div></div>'+
+    '<div class="money-row"><span>Cachê <b>'+money(num(it.cache))+'</b></span><span>Sinal <b>'+money(num(it.sinal))+'</b></span><span>Restante <b>'+money(num(it.cache)-num(it.sinal))+'</b></span></div>'+
+    '<p class="meta" style="margin-top:8px">'+esc(context||"")+'</p>'+
+    '<div class="item-actions"><button class="btn btn-soft btn-sm" type="button" data-q-edit="'+it.id+'">Editar orçamento</button>'+
+    '<button class="btn btn-soft btn-sm" type="button" data-goto="orcamentos">Abrir Orçamentos</button></div></article>';
+}
+function quoteMatchesStatus(q,st){
+  if(!st) return true;
+  if(st==="Orçamento") return true;
+  return (q.status||"Orçamento")===st;
+}
 function renderAgenda(){
   fillYears($("agendaYear"), true);
   var y = $("agendaYear").value, st = $("agendaStatus").value;
-  var list = sortedEvents(state.events.filter(function(e){
+  var evList = state.events.filter(function(e){
     return (!e.date || e.date.slice(0,4)===y) && (!st || e.status===st);
-  }));
+  }).map(function(e){ return {kind:"event",date:e.date||"9999-12-31",time:e.time||"",item:e}; });
+  var qList = state.quotes.filter(function(q){
+    return q.date && q.date.slice(0,4)===y && quoteMatchesStatus(q,st);
+  }).map(function(q){ return {kind:"quote",date:q.date,time:q.time||"",item:q}; });
+  var list = evList.concat(qList).sort(function(a,b){
+    return a.date<b.date?-1:a.date>b.date?1:(a.time<b.time?-1:1);
+  });
+  $("agendaQuoteNotice").innerHTML = qList.length
+    ? "💬 <b>"+qList.length+(qList.length===1?" orçamento":" orçamentos")+" em "+esc(y)+"</b> aparecendo na agenda com a etiqueta Orçamento. O compartilhamento da agenda continua só com shows confirmados."
+    : "";
   $("agendaList").innerHTML = list.length
-    ? list.map(function(e){ return eventCard(e,true); }).join("")
-    : emptyBox("📅","Agenda vazia em "+y,"Cadastre um evento com data, local, tipo de festa e traje.","Novo evento","event");
+    ? list.map(function(x){ return x.kind==="quote"
+        ? quoteAgendaCard(x.item,"Orçamento na agenda — ainda não é show confirmado.")
+        : eventCard(x.item,true); }).join("")
+    : emptyBox("📅","Agenda vazia em "+y,"Cadastre um evento ou orçamento com data, local, tipo de festa e traje.","Novo evento","event");
 }
 function renderFinance(){
   fillYears($("finYear"), true);
@@ -1389,6 +1439,12 @@ function renderFinance(){
   $("finList").innerHTML = list.length
     ? list.map(function(e){ return eventCard(e,true); }).join("")
     : emptyBox("💰","Nada lançado em "+y,"Eventos confirmados ou realizados aparecem aqui com os valores.","Novo evento","event");
+  var quotes = sortedEvents(state.quotes.filter(function(q){ return q.date && q.date.slice(0,4)===y; }));
+  var qTotal = quotes.reduce(function(a,q){ return a+num(q.cache); },0);
+  $("finQuotesTitle").textContent = "Orçamentos de "+y+(quotes.length?" · "+money(qTotal):"");
+  $("finQuotes").innerHTML = quotes.length
+    ? quotes.map(function(q){ return quoteAgendaCard(q,"Não entra no saldo até virar evento confirmado."); }).join("")
+    : emptyBox("💬","Nenhum orçamento em "+y,"Orçamentos gravados neste ano aparecem aqui, sem entrar no saldo.","Novo orçamento","quote");
 }
 function renderQuotes(){
   fillYears($("quoteYear"), true, true);
@@ -1404,6 +1460,14 @@ function renderQuotes(){
     return (a.date||"")>(b.date||"")?-1:1;
   });
   var tot = list.reduce(function(a,it){return a+num(it.cache);},0);
+  var hidden = state.quotes.length-list.length;
+  $("quoteNotice").innerHTML = hidden>0
+    ? '<div class="notice" style="margin-bottom:12px"><span>⚠️</span><span><b>'+hidden+(hidden===1?" orçamento está":" orçamentos estão")+' fora do filtro atual</b> (ano, etiqueta ou busca). <button class="btn btn-soft btn-sm" type="button" id="quoteClearFilters">Mostrar todos</button></span></div>'
+    : "";
+  var qClear=$("quoteClearFilters");
+  if(qClear) qClear.addEventListener("click",function(){
+    $("quoteYear").value=""; $("quoteFilter").value=""; $("quoteSearch").value=""; renderQuotes();
+  });
   $("quoteSummary").textContent = list.length
     ? list.length+(list.length===1?" orçamento":" orçamentos")+(y?" em "+y:" (todos os anos, próximos primeiro)")+" · total "+money(tot)
     : "";
@@ -1625,7 +1689,7 @@ function buildGeneralReport(){
   if(type==="orcamentos"){
     title="Orçamentos — "+periodLabel;
     rows=sortedEvents(state.quotes.filter(function(q){
-      return inPeriod(q.date) && (!st || st==="Confirmado" && q.status==="Confirmado" || q.status===st);
+      return inPeriod(q.date) && quoteMatchesStatus(q,st);
     })).map(function(q){ total+=num(q.cache); return [fmtDate(q.date),q.contratante||"",q.type||"",q.local||"",q.status||"Orçamento",num(q.cache),num(q.sinal),num(q.cache)-num(q.sinal)]; });
     return {title:title,headers:["Data","Contratante","Tipo","Local","Etiqueta","Cachê","Sinal","Restante"],rows:rows,totalLabel:"Total em orçamentos",total:total,moneyCols:[5,6,7]};
   }
@@ -1662,15 +1726,27 @@ function buildGeneralReport(){
       if(sep){rows.push(["","Despesas separadas","","","","","",-sep]);total-=sep;} }
     return {title:title,headers:["Data","Evento","Status","Bruto","Som","Despesas","Equipe","Saldo"],rows:rows,totalLabel:"Saldo do período",total:total,moneyCols:[3,4,5,6,7]};
   }
-  title="Eventos — "+periodLabel;
-  rows=evs.map(function(e){total+=num(e.cache);
-    return [fmtDate(e.date),e.time||"",e.contratante||"",e.type||"",e.local||"",e.status,num(e.cache),num(e.sinal),num(e.cache)-num(e.sinal)];});
-  return {title:title,headers:["Data","Hora","Contratante","Tipo","Local","Status","Cachê","Sinal","Restante"],rows:rows,totalLabel:"Total bruto",total:total,moneyCols:[6,7,8]};
+  title="Eventos e orçamentos — "+periodLabel;
+  var qRows=state.quotes.filter(function(q){ return inPeriod(q.date)&&quoteMatchesStatus(q,st); })
+    .map(function(q){ return {date:q.date,time:q.time||"",row:[fmtDate(q.date),q.time||"",q.contratante||"",q.type||"",q.local||"",q.status||"Orçamento","Orçamento",num(q.cache),num(q.sinal),num(q.cache)-num(q.sinal)]}; });
+  var eRows=evs.map(function(e){ return {date:e.date,time:e.time||"",row:[fmtDate(e.date),e.time||"",e.contratante||"",e.type||"",e.local||"",e.status,"Evento",num(e.cache),num(e.sinal),num(e.cache)-num(e.sinal)]}; });
+  rows=eRows.concat(qRows).sort(function(a,b){ return a.date<b.date?-1:a.date>b.date?1:(a.time<b.time?-1:1); })
+    .map(function(x){ total+=num(x.row[7]); return x.row; });
+  return {title:title,headers:["Data","Hora","Contratante","Tipo","Local","Status/Etiqueta","Origem","Cachê","Sinal","Restante"],rows:rows,totalLabel:"Total bruto (eventos + orçamentos)",total:total,moneyCols:[7,8,9]};
 }
 function renderGeneralReport(){
   var r=buildGeneralReport(); window.__repGeneral=r;
   $("repGeneralTitle").textContent=r.title;
-  if(!r.rows.length){ $("repGeneral").innerHTML='<p class="hint-text" style="padding:10px 0">Nada neste período com esse filtro. Confira período/ano/mês/status — anos futuros aparecem no seletor.</p>'; return; }
+  if(!r.rows.length){
+    var y=$("repYear").value,mo=$("repMonthFilter").value,range=repCustomRange();
+    var qCount=state.quotes.filter(function(q){return repInPeriod(q.date,y,mo,range);}).length;
+    var eCount=state.events.filter(function(e){return repInPeriod(e.date,y,mo,range);}).length;
+    $("repGeneral").innerHTML='<p class="hint-text" style="padding:10px 0"><b>Nada neste tipo/status/período.</b> No período escolhido existem <b>'+qCount+' orçamento(s)</b> e <b>'+eCount+' evento(s)</b> gravados. Confira o tipo do relatório — para orçamento, escolha <b>Relatório: Orçamentos</b> ou <b>Eventos</b> — e deixe o status em Todos.</p>'+
+      (qCount?'<button class="btn btn-primary btn-sm" type="button" id="repShowQuotes">Mostrar orçamentos do período</button>':"");
+    var b=$("repShowQuotes");
+    if(b) b.addEventListener("click",function(){ $("repType").value="orcamentos"; $("repStatus").value=""; renderReports(); });
+    return;
+  }
   $("repGeneral").innerHTML='<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:14px"><thead><tr>'+
     r.headers.map(function(h){return '<th style="text-align:left;padding:8px 6px;border-bottom:2px solid var(--border,#ddd)">'+esc(h)+'</th>';}).join("")+
     '</tr></thead><tbody>'+r.rows.map(function(row){return '<tr>'+row.map(function(c,i){
@@ -1679,7 +1755,7 @@ function renderGeneralReport(){
     '</tbody></table></div><div class="rep-total"><span>'+esc(r.totalLabel)+'</span><span class="amt">'+money(r.total)+'</span></div>';
 }
 function repGeneralText(){
-  var r=window.__repGeneral||buildGeneralReport();
+  var r=buildGeneralReport(); window.__repGeneral=r;
   var lines=["📊 *"+r.title+"*"+(groupName()?" — "+groupName():""),""];
   r.rows.forEach(function(row){ lines.push(row.map(function(c,i){
     return r.moneyCols.indexOf(i)>=0?money(num(c)):String(c==null?"":c); }).filter(Boolean).join(" · ")); });
@@ -1688,7 +1764,7 @@ function repGeneralText(){
 }
 function repCsvCell(v){ v=String(v==null?"":v); return /[";\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v; }
 function exportGeneral(kind){
-  var r=window.__repGeneral||buildGeneralReport();
+  var r=buildGeneralReport(); window.__repGeneral=r;
   var base="guig-relatorio-"+r.title.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-");
   if(kind==="whats"){ openWhats(repGeneralText(),""); return; }
   if(kind==="copy"){ copyText(repGeneralText()); return; }
@@ -2315,6 +2391,14 @@ $("sheetForm").addEventListener("submit", function(e){
     var el = e.target.querySelector('[name="'+f.k+'"]');
     data[f.k] = f.type==="checkbox" ? !!(el && el.checked) : (el ? el.value.trim() : "");
   });
+  if(editing.kind==="event"||editing.kind==="quote"){
+    data.date=normalizeDateValue(data.date);
+    data.status=String(data.status||(editing.kind==="quote"?"Orçamento":"Confirmado")).trim();
+    if(editing.kind==="quote" && !isValidISODate(data.date)){
+      toast("Informe a data da festa do orçamento para ele aparecer na agenda e no relatório.");
+      return;
+    }
+  }
   if(editing.kind==="expense"){
     if(!isValidISODate(data.date)){ toast("Informe a data do gasto."); return; }
     if(!(num(data.value)>0)){ toast("Informe o valor da despesa."); return; }
@@ -2329,13 +2413,23 @@ $("sheetForm").addEventListener("submit", function(e){
   } else {
     data.id = uid(); coll.push(data);
   }
+  var savedKind=editing.kind;
   save(); closeForm();
   if(data.date && /^\d{4}-/.test(data.date)){
     var yy=data.date.slice(0,4);
     ["agendaYear","finYear","repYear"].forEach(function(id){ var el=$(id); if(el){ fillYears(el,true); el.value=yy; } });
     var qy=$("quoteYear"); if(qy){ fillYears(qy,true,true); qy.value=yy; }
+    if(savedKind==="quote"){
+      $("quoteFilter").value=""; $("quoteSearch").value="";
+      $("agendaStatus").value=""; $("repType").value="orcamentos"; $("repStatus").value="";
+      $("repMonthFilter").value=data.date.slice(5,7);
+      $("repDateFrom").value=data.date.slice(0,8)+"01";
+      $("repDateTo").value=makeISO(+yy,+data.date.slice(5,7),daysInMonth(+yy,+data.date.slice(5,7)));
+    }
   }
-  renderAll(); toast("Salvo neste navegador ✓");
+  renderAll();
+  if(savedKind==="quote"){ showView("orcamentos"); toast("Orçamento salvo para "+fmtDate(data.date)+" ✓ Aparece em Orçamentos, Agenda, Financeiro e Relatórios."); }
+  else toast("Salvo neste navegador ✓");
 });
 function confirmAction(text, fn, opts){
   opts = opts || {};
@@ -4465,8 +4559,8 @@ function validateBackup(parsed){
     photo: (typeof incoming.profile.photo==="string" &&
       incoming.profile.photo.indexOf("data:image/")===0) ? incoming.profile.photo : ""
   };
-  clean.events = incoming.events;
-  clean.quotes = incoming.quotes || [];
+  clean.events = normalizeDatedItems(incoming.events,"Confirmado");
+  clean.quotes = normalizeDatedItems(incoming.quotes || [],"Orçamento");
   clean.musicians = incoming.musicians;
   clean.musicians.forEach(function(m){
     m.category = m.category==="Staff/Roadie" ? "Staff/Roadie" : "Músico";
@@ -5749,18 +5843,23 @@ setInterval(checkEventReminders, 60000);
 <script>
 if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
   var tinhaControle = !!navigator.serviceWorker.controller;
+  var recarregou=false;
   navigator.serviceWorker.addEventListener("controllerchange", function(){
-    // Versão nova assumiu: recarrega uma vez para sair do cache antigo.
+    if(!tinhaControle || recarregou) return;
     try{
-      if(tinhaControle && !sessionStorage.getItem("guig-sw-reload-2.8.0")){
-        sessionStorage.setItem("guig-sw-reload-2.8.0","1");
-        location.reload();
-      }
+      if(sessionStorage.getItem("guig-sw-reload-v2.9.2")) return;
+      sessionStorage.setItem("guig-sw-reload-v2.9.2","1");
     }catch(e){}
+    recarregou=true; location.reload();
   });
   window.addEventListener("load", function(){
-    navigator.serviceWorker.register("sw.js?v=2.8.0", {updateViaCache:"none"})
-      .then(function(reg){ return reg.update(); }).catch(function(){});
+    navigator.serviceWorker.register("sw.js?v=2.9.2", {updateViaCache:"none"})
+      .then(function(reg){
+        reg.update();
+        document.addEventListener("visibilitychange",function(){
+          if(document.visibilityState==="visible") reg.update();
+        });
+      }).catch(function(){});
   });
 }
 </script>
