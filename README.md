@@ -93,3 +93,9 @@ Pacote **acumulativo**: já leva cifra/partitura + blocos alinhados (v2.5.0) e t
 - **Impacto no saldo**: Financeiro ganha o card **Despesas separadas** e o resumo Entradas dos shows − Gastos dos shows − Despesas separadas = Saldo do ano; o Saldo do Início e o relatório por mês/categoria também descontam. Despesa de show continua lançada dentro do show.
 - Despesas separadas entram no **backup**; backup antigo continua restaurando. Mesma chave de armazenamento, contador anônimo mantido, versão de usuários vazia.
 - Versão **v2.8.0** visível no rodapé; cache `guig-music-v2.8.0-despesas-separadas`.
+
+## Orçamentos futuros e relatórios exportáveis — v2.9.0
+
+- Orçamentos ganham filtro por ano (todos os anos ou ano específico, inclusive futuros como 2027), próximos primeiro e resumo com quantidade/total. Ao salvar evento/orçamento de ano futuro, agenda, financeiro, relatórios e orçamentos apontam para aquele ano.
+- Relatórios ganham relatório em tela por tipo (eventos, orçamentos, financeiro, equipe e despesas), com filtro de ano/mês/status, e exportação por WhatsApp, PDF, Excel (XLS), CSV e copiar.
+- Versão **v2.9.0** visível no rodapé; cache `guig-music-v2.9.0-orcamentos-relatorios`. Mesma chave de armazenamento; backup inalterado e compatível.
